@@ -1,0 +1,4074 @@
+{
+  "experiment_id": "Fig5HepaticImpairment",
+  "engine": "core",
+  "base_path": "../../../src/pkdb_models/models/apixaban",
+  "data_path": [
+    "../../../src/pkdb_models/models/apixaban/data/apixaban",
+    "../../../src/pkdb_models/models/apixaban/data/edoxaban"
+  ],
+  "models": {
+    "model": {
+      "sid": null,
+      "name": null,
+      "language": "SBML",
+      "language_type": "SBML",
+      "source": {
+        "source": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
+        "content": null
+      },
+      "base_path": null,
+      "changes": {},
+      "selections": [
+        "Afeces_api",
+        "Afeces_api_m1",
+        "Afeces_api_m2",
+        "Afeces_api_m7",
+        "Aurine_api",
+        "Aurine_api_m1",
+        "Aurine_api_m7",
+        "BSA",
+        "BW",
+        "COAG__INR",
+        "COAG__INR_change",
+        "COAG__INR_ratio",
+        "COAG__INR_relchange",
+        "COAG__PT",
+        "COAG__PT_change",
+        "COAG__PT_ratio",
+        "COAG__PT_relchange",
+        "COAG__aPTT",
+        "COAG__aPTT_change",
+        "COAG__aPTT_ratio",
+        "COAG__aPTT_relchange",
+        "COAG__antiXa_activity",
+        "COAG__antiXa_activity_gram",
+        "COAG__mPT",
+        "COAG__mPT_change",
+        "COAG__mPT_ratio",
+        "COAG__mPT_relchange",
+        "CP_severity",
+        "Carm_api",
+        "Carm_api_m1",
+        "Carm_api_m7",
+        "FED",
+        "Fa_api",
+        "GFR",
+        "GU__f_abcb1",
+        "LI__f_cyp3a4",
+        "PODOSE_api",
+        "Rabs_api",
+        "Reff_api",
+        "Rfeces_api",
+        "SOLDOSE_api",
+        "f_renal_function",
+        "time"
+      ],
+      "parameters": {}
+    }
+  },
+  "tasks": {
+    "task_scan_po_hepatic_scan": {
+      "sid": "model__scan_po_hepatic_scan",
+      "name": null,
+      "model": "model",
+      "simulation": "scan_po_hepatic_scan",
+      "observables": []
+    },
+    "task_Frost2021a__healthy": {
+      "sid": "model__Frost2021a__healthy",
+      "name": null,
+      "model": "model",
+      "simulation": "Frost2021a__healthy",
+      "observables": []
+    },
+    "task_Frost2021a__mild": {
+      "sid": "model__Frost2021a__mild",
+      "name": null,
+      "model": "model",
+      "simulation": "Frost2021a__mild",
+      "observables": []
+    },
+    "task_Frost2021a__moderate": {
+      "sid": "model__Frost2021a__moderate",
+      "name": null,
+      "model": "model",
+      "simulation": "Frost2021a__moderate",
+      "observables": []
+    }
+  },
+  "observables": {},
+  "simulations": {
+    "scan_po_hepatic_scan": {
+      "type": "Scan",
+      "simulation": {
+        "type": "Simulation",
+        "time_unit": "hr",
+        "start": 0.0,
+        "end": 96,
+        "preinit_changes": {
+          "PODOSE_api": {
+            "value": 5,
+            "unit": "milligram"
+          }
+        },
+        "changes": [],
+        "presimulation": null,
+        "times": null,
+        "steps": null,
+        "time_shift": 0.0
+      },
+      "dimensions": [
+        {
+          "id": "dim_scan",
+          "kind": "values",
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "values": {
+            "CP_severity": {
+              "value": [
+                0.0,
+                0.25,
+                0.5,
+                0.75,
+                1.0,
+                1.25,
+                1.5,
+                1.75,
+                2.0,
+                2.25,
+                2.5,
+                2.75,
+                3.0
+              ],
+              "unit": "dimensionless"
+            }
+          },
+          "simulations": {},
+          "models": {},
+          "at": null,
+          "design": null,
+          "coordinates": {}
+        }
+      ]
+    },
+    "Frost2021a__healthy": {
+      "type": "Simulation",
+      "time_unit": "hr",
+      "start": 0.0,
+      "end": 100,
+      "preinit_changes": {
+        "PODOSE_api": {
+          "value": 5,
+          "unit": "milligram"
+        },
+        "BW": {
+          "value": 77.6,
+          "unit": "kilogram"
+        },
+        "CP_severity": {
+          "value": 0,
+          "unit": "dimensionless"
+        },
+        "HEIGHT": {
+          "value": 168.28894165455935,
+          "unit": "centimeter"
+        },
+        "COAG__INR_ref": {
+          "value": 1.04,
+          "unit": "dimensionless"
+        },
+        "COAG__aPTT_ref": {
+          "value": 29.9,
+          "unit": "second"
+        },
+        "f_renal_function": {
+          "value": 0.9228686066231607,
+          "unit": "dimensionless"
+        }
+      },
+      "changes": [],
+      "presimulation": null,
+      "times": null,
+      "steps": null,
+      "time_shift": 0.0
+    },
+    "Frost2021a__mild": {
+      "type": "Simulation",
+      "time_unit": "hr",
+      "start": 0.0,
+      "end": 100,
+      "preinit_changes": {
+        "PODOSE_api": {
+          "value": 5,
+          "unit": "milligram"
+        },
+        "BW": {
+          "value": 86.1,
+          "unit": "kilogram"
+        },
+        "CP_severity": {
+          "value": 1,
+          "unit": "dimensionless"
+        },
+        "HEIGHT": {
+          "value": 172.30686339323165,
+          "unit": "centimeter"
+        },
+        "COAG__INR_ref": {
+          "value": 1.17,
+          "unit": "dimensionless"
+        },
+        "COAG__aPTT_ref": {
+          "value": 32.8,
+          "unit": "second"
+        },
+        "f_renal_function": {
+          "value": 0.9239809340913434,
+          "unit": "dimensionless"
+        }
+      },
+      "changes": [],
+      "presimulation": null,
+      "times": null,
+      "steps": null,
+      "time_shift": 0.0
+    },
+    "Frost2021a__moderate": {
+      "type": "Simulation",
+      "time_unit": "hr",
+      "start": 0.0,
+      "end": 100,
+      "preinit_changes": {
+        "PODOSE_api": {
+          "value": 5,
+          "unit": "milligram"
+        },
+        "BW": {
+          "value": 83.8,
+          "unit": "kilogram"
+        },
+        "CP_severity": {
+          "value": 2,
+          "unit": "dimensionless"
+        },
+        "HEIGHT": {
+          "value": 171.7761399424295,
+          "unit": "centimeter"
+        },
+        "COAG__INR_ref": {
+          "value": 1.15,
+          "unit": "dimensionless"
+        },
+        "COAG__aPTT_ref": {
+          "value": 30.8,
+          "unit": "second"
+        },
+        "f_renal_function": {
+          "value": 0.8575264520787214,
+          "unit": "dimensionless"
+        }
+      },
+      "changes": [],
+      "presimulation": null,
+      "times": null,
+      "steps": null,
+      "time_shift": 0.0
+    }
+  },
+  "data": {
+    "task_scan_po_hepatic_scan__time": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__PODOSE_api": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__PODOSE_api",
+      "index": "PODOSE_api",
+      "selection": "PODOSE_api",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__SOLDOSE_api": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__SOLDOSE_api",
+      "index": "SOLDOSE_api",
+      "selection": "SOLDOSE_api",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Carm_api": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Carm_api",
+      "index": "Carm_api",
+      "selection": "Carm_api",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Carm_api_m1": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Carm_api_m1",
+      "index": "Carm_api_m1",
+      "selection": "Carm_api_m1",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Carm_api_m7": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Carm_api_m7",
+      "index": "Carm_api_m7",
+      "selection": "Carm_api_m7",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Aurine_api": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Aurine_api",
+      "index": "Aurine_api",
+      "selection": "Aurine_api",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Aurine_api_m1": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Aurine_api_m1",
+      "index": "Aurine_api_m1",
+      "selection": "Aurine_api_m1",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Aurine_api_m7": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Aurine_api_m7",
+      "index": "Aurine_api_m7",
+      "selection": "Aurine_api_m7",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Afeces_api": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Afeces_api",
+      "index": "Afeces_api",
+      "selection": "Afeces_api",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Afeces_api_m1": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Afeces_api_m1",
+      "index": "Afeces_api_m1",
+      "selection": "Afeces_api_m1",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Afeces_api_m2": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Afeces_api_m2",
+      "index": "Afeces_api_m2",
+      "selection": "Afeces_api_m2",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Afeces_api_m7": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Afeces_api_m7",
+      "index": "Afeces_api_m7",
+      "selection": "Afeces_api_m7",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Rabs_api": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Rabs_api",
+      "index": "Rabs_api",
+      "selection": "Rabs_api",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Reff_api": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Reff_api",
+      "index": "Reff_api",
+      "selection": "Reff_api",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Rfeces_api": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Rfeces_api",
+      "index": "Rfeces_api",
+      "selection": "Rfeces_api",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__Fa_api": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__Fa_api",
+      "index": "Fa_api",
+      "selection": "Fa_api",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__GFR": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__GFR",
+      "index": "GFR",
+      "selection": "GFR",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__CP_severity": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__LI__f_cyp3a4": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__LI__f_cyp3a4",
+      "index": "LI__f_cyp3a4",
+      "selection": "LI__f_cyp3a4",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__GU__f_abcb1": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__GU__f_abcb1",
+      "index": "GU__f_abcb1",
+      "selection": "GU__f_abcb1",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__INR": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__INR",
+      "index": "COAG__INR",
+      "selection": "COAG__INR",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__INR_change": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__INR_change",
+      "index": "COAG__INR_change",
+      "selection": "COAG__INR_change",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__INR_ratio": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__INR_ratio",
+      "index": "COAG__INR_ratio",
+      "selection": "COAG__INR_ratio",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__INR_relchange": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__INR_relchange",
+      "index": "COAG__INR_relchange",
+      "selection": "COAG__INR_relchange",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__PT": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__PT",
+      "index": "COAG__PT",
+      "selection": "COAG__PT",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__PT_change": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__PT_change",
+      "index": "COAG__PT_change",
+      "selection": "COAG__PT_change",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__PT_ratio": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__PT_ratio",
+      "index": "COAG__PT_ratio",
+      "selection": "COAG__PT_ratio",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__PT_relchange": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__PT_relchange",
+      "index": "COAG__PT_relchange",
+      "selection": "COAG__PT_relchange",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__mPT": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__mPT",
+      "index": "COAG__mPT",
+      "selection": "COAG__mPT",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__mPT_change": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__mPT_change",
+      "index": "COAG__mPT_change",
+      "selection": "COAG__mPT_change",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__mPT_ratio": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__mPT_ratio",
+      "index": "COAG__mPT_ratio",
+      "selection": "COAG__mPT_ratio",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__mPT_relchange": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__mPT_relchange",
+      "index": "COAG__mPT_relchange",
+      "selection": "COAG__mPT_relchange",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__aPTT": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__aPTT",
+      "index": "COAG__aPTT",
+      "selection": "COAG__aPTT",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__aPTT_change": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__aPTT_change",
+      "index": "COAG__aPTT_change",
+      "selection": "COAG__aPTT_change",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__aPTT_ratio": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__aPTT_ratio",
+      "index": "COAG__aPTT_ratio",
+      "selection": "COAG__aPTT_ratio",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__aPTT_relchange": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__aPTT_relchange",
+      "index": "COAG__aPTT_relchange",
+      "selection": "COAG__aPTT_relchange",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__antiXa_activity": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__antiXa_activity",
+      "index": "COAG__antiXa_activity",
+      "selection": "COAG__antiXa_activity",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__COAG__antiXa_activity_gram": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__COAG__antiXa_activity_gram",
+      "index": "COAG__antiXa_activity_gram",
+      "selection": "COAG__antiXa_activity_gram",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__BW": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__BW",
+      "index": "BW",
+      "selection": "BW",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__BSA": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__BSA",
+      "index": "BSA",
+      "selection": "BSA",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_scan_po_hepatic_scan__FED": {
+      "type": "TASK",
+      "sid": "task_scan_po_hepatic_scan__FED",
+      "index": "FED",
+      "selection": "FED",
+      "unit": null,
+      "task": "task_scan_po_hepatic_scan",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__time": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__PODOSE_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__PODOSE_api",
+      "index": "PODOSE_api",
+      "selection": "PODOSE_api",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__SOLDOSE_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__SOLDOSE_api",
+      "index": "SOLDOSE_api",
+      "selection": "SOLDOSE_api",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Carm_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Carm_api",
+      "index": "Carm_api",
+      "selection": "Carm_api",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Carm_api_m1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Carm_api_m1",
+      "index": "Carm_api_m1",
+      "selection": "Carm_api_m1",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Carm_api_m7": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Carm_api_m7",
+      "index": "Carm_api_m7",
+      "selection": "Carm_api_m7",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Aurine_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Aurine_api",
+      "index": "Aurine_api",
+      "selection": "Aurine_api",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Aurine_api_m1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Aurine_api_m1",
+      "index": "Aurine_api_m1",
+      "selection": "Aurine_api_m1",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Aurine_api_m7": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Aurine_api_m7",
+      "index": "Aurine_api_m7",
+      "selection": "Aurine_api_m7",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Afeces_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Afeces_api",
+      "index": "Afeces_api",
+      "selection": "Afeces_api",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Afeces_api_m1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Afeces_api_m1",
+      "index": "Afeces_api_m1",
+      "selection": "Afeces_api_m1",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Afeces_api_m2": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Afeces_api_m2",
+      "index": "Afeces_api_m2",
+      "selection": "Afeces_api_m2",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Afeces_api_m7": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Afeces_api_m7",
+      "index": "Afeces_api_m7",
+      "selection": "Afeces_api_m7",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Rabs_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Rabs_api",
+      "index": "Rabs_api",
+      "selection": "Rabs_api",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Reff_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Reff_api",
+      "index": "Reff_api",
+      "selection": "Reff_api",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Rfeces_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Rfeces_api",
+      "index": "Rfeces_api",
+      "selection": "Rfeces_api",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__Fa_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__Fa_api",
+      "index": "Fa_api",
+      "selection": "Fa_api",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__GFR": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__GFR",
+      "index": "GFR",
+      "selection": "GFR",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__CP_severity": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__LI__f_cyp3a4": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__LI__f_cyp3a4",
+      "index": "LI__f_cyp3a4",
+      "selection": "LI__f_cyp3a4",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__GU__f_abcb1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__GU__f_abcb1",
+      "index": "GU__f_abcb1",
+      "selection": "GU__f_abcb1",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__INR": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__INR",
+      "index": "COAG__INR",
+      "selection": "COAG__INR",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__INR_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__INR_change",
+      "index": "COAG__INR_change",
+      "selection": "COAG__INR_change",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__INR_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__INR_ratio",
+      "index": "COAG__INR_ratio",
+      "selection": "COAG__INR_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__INR_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__INR_relchange",
+      "index": "COAG__INR_relchange",
+      "selection": "COAG__INR_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__PT": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__PT",
+      "index": "COAG__PT",
+      "selection": "COAG__PT",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__PT_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__PT_change",
+      "index": "COAG__PT_change",
+      "selection": "COAG__PT_change",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__PT_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__PT_ratio",
+      "index": "COAG__PT_ratio",
+      "selection": "COAG__PT_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__PT_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__PT_relchange",
+      "index": "COAG__PT_relchange",
+      "selection": "COAG__PT_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__mPT": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__mPT",
+      "index": "COAG__mPT",
+      "selection": "COAG__mPT",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__mPT_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__mPT_change",
+      "index": "COAG__mPT_change",
+      "selection": "COAG__mPT_change",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__mPT_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__mPT_ratio",
+      "index": "COAG__mPT_ratio",
+      "selection": "COAG__mPT_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__mPT_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__mPT_relchange",
+      "index": "COAG__mPT_relchange",
+      "selection": "COAG__mPT_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__aPTT": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__aPTT",
+      "index": "COAG__aPTT",
+      "selection": "COAG__aPTT",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__aPTT_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__aPTT_change",
+      "index": "COAG__aPTT_change",
+      "selection": "COAG__aPTT_change",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__aPTT_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__aPTT_ratio",
+      "index": "COAG__aPTT_ratio",
+      "selection": "COAG__aPTT_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__aPTT_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__aPTT_relchange",
+      "index": "COAG__aPTT_relchange",
+      "selection": "COAG__aPTT_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__antiXa_activity": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__antiXa_activity",
+      "index": "COAG__antiXa_activity",
+      "selection": "COAG__antiXa_activity",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__COAG__antiXa_activity_gram": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__COAG__antiXa_activity_gram",
+      "index": "COAG__antiXa_activity_gram",
+      "selection": "COAG__antiXa_activity_gram",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__BW": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__BW",
+      "index": "BW",
+      "selection": "BW",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__BSA": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__BSA",
+      "index": "BSA",
+      "selection": "BSA",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__healthy__FED": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__healthy__FED",
+      "index": "FED",
+      "selection": "FED",
+      "unit": null,
+      "task": "task_Frost2021a__healthy",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__time": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__PODOSE_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__PODOSE_api",
+      "index": "PODOSE_api",
+      "selection": "PODOSE_api",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__SOLDOSE_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__SOLDOSE_api",
+      "index": "SOLDOSE_api",
+      "selection": "SOLDOSE_api",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Carm_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Carm_api",
+      "index": "Carm_api",
+      "selection": "Carm_api",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Carm_api_m1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Carm_api_m1",
+      "index": "Carm_api_m1",
+      "selection": "Carm_api_m1",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Carm_api_m7": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Carm_api_m7",
+      "index": "Carm_api_m7",
+      "selection": "Carm_api_m7",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Aurine_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Aurine_api",
+      "index": "Aurine_api",
+      "selection": "Aurine_api",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Aurine_api_m1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Aurine_api_m1",
+      "index": "Aurine_api_m1",
+      "selection": "Aurine_api_m1",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Aurine_api_m7": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Aurine_api_m7",
+      "index": "Aurine_api_m7",
+      "selection": "Aurine_api_m7",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Afeces_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Afeces_api",
+      "index": "Afeces_api",
+      "selection": "Afeces_api",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Afeces_api_m1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Afeces_api_m1",
+      "index": "Afeces_api_m1",
+      "selection": "Afeces_api_m1",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Afeces_api_m2": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Afeces_api_m2",
+      "index": "Afeces_api_m2",
+      "selection": "Afeces_api_m2",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Afeces_api_m7": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Afeces_api_m7",
+      "index": "Afeces_api_m7",
+      "selection": "Afeces_api_m7",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Rabs_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Rabs_api",
+      "index": "Rabs_api",
+      "selection": "Rabs_api",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Reff_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Reff_api",
+      "index": "Reff_api",
+      "selection": "Reff_api",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Rfeces_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Rfeces_api",
+      "index": "Rfeces_api",
+      "selection": "Rfeces_api",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__Fa_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__Fa_api",
+      "index": "Fa_api",
+      "selection": "Fa_api",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__GFR": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__GFR",
+      "index": "GFR",
+      "selection": "GFR",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__CP_severity": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__LI__f_cyp3a4": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__LI__f_cyp3a4",
+      "index": "LI__f_cyp3a4",
+      "selection": "LI__f_cyp3a4",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__GU__f_abcb1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__GU__f_abcb1",
+      "index": "GU__f_abcb1",
+      "selection": "GU__f_abcb1",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__INR": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__INR",
+      "index": "COAG__INR",
+      "selection": "COAG__INR",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__INR_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__INR_change",
+      "index": "COAG__INR_change",
+      "selection": "COAG__INR_change",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__INR_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__INR_ratio",
+      "index": "COAG__INR_ratio",
+      "selection": "COAG__INR_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__INR_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__INR_relchange",
+      "index": "COAG__INR_relchange",
+      "selection": "COAG__INR_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__PT": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__PT",
+      "index": "COAG__PT",
+      "selection": "COAG__PT",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__PT_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__PT_change",
+      "index": "COAG__PT_change",
+      "selection": "COAG__PT_change",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__PT_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__PT_ratio",
+      "index": "COAG__PT_ratio",
+      "selection": "COAG__PT_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__PT_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__PT_relchange",
+      "index": "COAG__PT_relchange",
+      "selection": "COAG__PT_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__mPT": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__mPT",
+      "index": "COAG__mPT",
+      "selection": "COAG__mPT",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__mPT_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__mPT_change",
+      "index": "COAG__mPT_change",
+      "selection": "COAG__mPT_change",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__mPT_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__mPT_ratio",
+      "index": "COAG__mPT_ratio",
+      "selection": "COAG__mPT_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__mPT_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__mPT_relchange",
+      "index": "COAG__mPT_relchange",
+      "selection": "COAG__mPT_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__aPTT": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__aPTT",
+      "index": "COAG__aPTT",
+      "selection": "COAG__aPTT",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__aPTT_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__aPTT_change",
+      "index": "COAG__aPTT_change",
+      "selection": "COAG__aPTT_change",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__aPTT_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__aPTT_ratio",
+      "index": "COAG__aPTT_ratio",
+      "selection": "COAG__aPTT_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__aPTT_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__aPTT_relchange",
+      "index": "COAG__aPTT_relchange",
+      "selection": "COAG__aPTT_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__antiXa_activity": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__antiXa_activity",
+      "index": "COAG__antiXa_activity",
+      "selection": "COAG__antiXa_activity",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__COAG__antiXa_activity_gram": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__COAG__antiXa_activity_gram",
+      "index": "COAG__antiXa_activity_gram",
+      "selection": "COAG__antiXa_activity_gram",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__BW": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__BW",
+      "index": "BW",
+      "selection": "BW",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__BSA": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__BSA",
+      "index": "BSA",
+      "selection": "BSA",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__mild__FED": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__mild__FED",
+      "index": "FED",
+      "selection": "FED",
+      "unit": null,
+      "task": "task_Frost2021a__mild",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__time": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__time",
+      "index": "time",
+      "selection": "time",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__PODOSE_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__PODOSE_api",
+      "index": "PODOSE_api",
+      "selection": "PODOSE_api",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__SOLDOSE_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__SOLDOSE_api",
+      "index": "SOLDOSE_api",
+      "selection": "SOLDOSE_api",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Carm_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Carm_api",
+      "index": "Carm_api",
+      "selection": "Carm_api",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Carm_api_m1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Carm_api_m1",
+      "index": "Carm_api_m1",
+      "selection": "Carm_api_m1",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Carm_api_m7": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Carm_api_m7",
+      "index": "Carm_api_m7",
+      "selection": "Carm_api_m7",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Aurine_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Aurine_api",
+      "index": "Aurine_api",
+      "selection": "Aurine_api",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Aurine_api_m1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Aurine_api_m1",
+      "index": "Aurine_api_m1",
+      "selection": "Aurine_api_m1",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Aurine_api_m7": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Aurine_api_m7",
+      "index": "Aurine_api_m7",
+      "selection": "Aurine_api_m7",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Afeces_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Afeces_api",
+      "index": "Afeces_api",
+      "selection": "Afeces_api",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Afeces_api_m1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Afeces_api_m1",
+      "index": "Afeces_api_m1",
+      "selection": "Afeces_api_m1",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Afeces_api_m2": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Afeces_api_m2",
+      "index": "Afeces_api_m2",
+      "selection": "Afeces_api_m2",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Afeces_api_m7": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Afeces_api_m7",
+      "index": "Afeces_api_m7",
+      "selection": "Afeces_api_m7",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Rabs_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Rabs_api",
+      "index": "Rabs_api",
+      "selection": "Rabs_api",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Reff_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Reff_api",
+      "index": "Reff_api",
+      "selection": "Reff_api",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Rfeces_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Rfeces_api",
+      "index": "Rfeces_api",
+      "selection": "Rfeces_api",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__Fa_api": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__Fa_api",
+      "index": "Fa_api",
+      "selection": "Fa_api",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__GFR": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__GFR",
+      "index": "GFR",
+      "selection": "GFR",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__f_renal_function": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__f_renal_function",
+      "index": "f_renal_function",
+      "selection": "f_renal_function",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__CP_severity": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__CP_severity",
+      "index": "CP_severity",
+      "selection": "CP_severity",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__LI__f_cyp3a4": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__LI__f_cyp3a4",
+      "index": "LI__f_cyp3a4",
+      "selection": "LI__f_cyp3a4",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__GU__f_abcb1": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__GU__f_abcb1",
+      "index": "GU__f_abcb1",
+      "selection": "GU__f_abcb1",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__INR": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__INR",
+      "index": "COAG__INR",
+      "selection": "COAG__INR",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__INR_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__INR_change",
+      "index": "COAG__INR_change",
+      "selection": "COAG__INR_change",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__INR_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__INR_ratio",
+      "index": "COAG__INR_ratio",
+      "selection": "COAG__INR_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__INR_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__INR_relchange",
+      "index": "COAG__INR_relchange",
+      "selection": "COAG__INR_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__PT": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__PT",
+      "index": "COAG__PT",
+      "selection": "COAG__PT",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__PT_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__PT_change",
+      "index": "COAG__PT_change",
+      "selection": "COAG__PT_change",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__PT_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__PT_ratio",
+      "index": "COAG__PT_ratio",
+      "selection": "COAG__PT_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__PT_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__PT_relchange",
+      "index": "COAG__PT_relchange",
+      "selection": "COAG__PT_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__mPT": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__mPT",
+      "index": "COAG__mPT",
+      "selection": "COAG__mPT",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__mPT_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__mPT_change",
+      "index": "COAG__mPT_change",
+      "selection": "COAG__mPT_change",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__mPT_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__mPT_ratio",
+      "index": "COAG__mPT_ratio",
+      "selection": "COAG__mPT_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__mPT_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__mPT_relchange",
+      "index": "COAG__mPT_relchange",
+      "selection": "COAG__mPT_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__aPTT": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__aPTT",
+      "index": "COAG__aPTT",
+      "selection": "COAG__aPTT",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__aPTT_change": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__aPTT_change",
+      "index": "COAG__aPTT_change",
+      "selection": "COAG__aPTT_change",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__aPTT_ratio": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__aPTT_ratio",
+      "index": "COAG__aPTT_ratio",
+      "selection": "COAG__aPTT_ratio",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__aPTT_relchange": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__aPTT_relchange",
+      "index": "COAG__aPTT_relchange",
+      "selection": "COAG__aPTT_relchange",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__antiXa_activity": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__antiXa_activity",
+      "index": "COAG__antiXa_activity",
+      "selection": "COAG__antiXa_activity",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__COAG__antiXa_activity_gram": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__COAG__antiXa_activity_gram",
+      "index": "COAG__antiXa_activity_gram",
+      "selection": "COAG__antiXa_activity_gram",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__BW": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__BW",
+      "index": "BW",
+      "selection": "BW",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__BSA": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__BSA",
+      "index": "BSA",
+      "selection": "BSA",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    },
+    "task_Frost2021a__moderate__FED": {
+      "type": "TASK",
+      "sid": "task_Frost2021a__moderate__FED",
+      "index": "FED",
+      "selection": "FED",
+      "unit": null,
+      "task": "task_Frost2021a__moderate",
+      "dataset": null,
+      "function": null,
+      "variables": null,
+      "parameters": {},
+      "sel": null
+    }
+  },
+  "figures": {
+    "Frost2021a__PK": {
+      "sid": "Frost2021a__PK",
+      "name": "Frost2021a",
+      "num_rows": 1,
+      "num_cols": 2,
+      "width": 15.4,
+      "height": 5.7,
+      "settings": {},
+      "caption": "Apixaban plasma [\u03bcM] and apixaban urine [\u03bcmol] over time [h] in 2 panels. Lines are the simulations of the model and markers the measured data with their error bars.",
+      "subplots": [
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "PK__plot0",
+            "name": null,
+            "xaxis": {
+              "sid": "PK__plot0_xaxis",
+              "name": "time [h]",
+              "label": "time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "PK__plot0_yaxis",
+              "name": "apixaban plasma [\u03bcM]",
+              "label": "apixaban plasma",
+              "unit": "\u00b5M",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "PK__plot0_curve0",
+                "name": "sim healthy: 5mg PO",
+                "x": "task_Frost2021a__healthy__time",
+                "y": "task_Frost2021a__healthy__Carm_api",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#000000ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 0
+              },
+              {
+                "sid": "PK__plot0_curve1",
+                "name": "exp healthy: 5mg PO \u00b1 SD (n=16)",
+                "x": "Frost2021a__apixaban_healthy_log__time",
+                "y": "Frost2021a__apixaban_healthy_log__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__apixaban_healthy_log__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#000000ff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 1
+              },
+              {
+                "sid": "PK__plot0_curve2",
+                "name": "sim MiHI: 5mg PO",
+                "x": "task_Frost2021a__mild__time",
+                "y": "task_Frost2021a__mild__Carm_api",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#74a9cfff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 2
+              },
+              {
+                "sid": "PK__plot0_curve3",
+                "name": "exp MiHI: 5mg PO \u00b1 SD (n=8)",
+                "x": "Frost2021a__apixaban_mild_log__time",
+                "y": "Frost2021a__apixaban_mild_log__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__apixaban_mild_log__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#74a9cfff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 3
+              },
+              {
+                "sid": "PK__plot0_curve4",
+                "name": "sim MoHI: 5mg PO",
+                "x": "task_Frost2021a__moderate__time",
+                "y": "task_Frost2021a__moderate__Carm_api",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#2b8cbeff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 4
+              },
+              {
+                "sid": "PK__plot0_curve5",
+                "name": "exp MoHI: 5mg PO \u00b1 SD (n=8)",
+                "x": "Frost2021a__apixaban_moderate_log__time",
+                "y": "Frost2021a__apixaban_moderate_log__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__apixaban_moderate_log__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#2b8cbeff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
+          },
+          "row": 1,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "PK__plot1",
+            "name": null,
+            "xaxis": {
+              "sid": "PK__plot1_xaxis",
+              "name": "time [h]",
+              "label": "time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "PK__plot1_yaxis",
+              "name": "apixaban urine [\u03bcmol]",
+              "label": "apixaban urine",
+              "unit": "\u00b5mole",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "PK__plot1_curve0",
+                "name": "sim healthy: 5mg PO",
+                "x": "task_Frost2021a__healthy__time",
+                "y": "task_Frost2021a__healthy__Aurine_api",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#000000ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 0
+              },
+              {
+                "sid": "PK__plot1_curve1",
+                "name": "exp healthy: 5mg PO (n=16)",
+                "x": "Frost2021a__cumulative_amount_healthy__time",
+                "y": "Frost2021a__cumulative_amount_healthy__gmean",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "NONE",
+                    "color": "#000000ff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 1
+              },
+              {
+                "sid": "PK__plot1_curve2",
+                "name": "sim MiHI: 5mg PO",
+                "x": "task_Frost2021a__mild__time",
+                "y": "task_Frost2021a__mild__Aurine_api",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#74a9cfff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 2
+              },
+              {
+                "sid": "PK__plot1_curve3",
+                "name": "exp MiHI: 5mg PO (n=8)",
+                "x": "Frost2021a__cumulative_amount_mild__time",
+                "y": "Frost2021a__cumulative_amount_mild__gmean",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "NONE",
+                    "color": "#74a9cfff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 3
+              },
+              {
+                "sid": "PK__plot1_curve4",
+                "name": "sim MoHI: 5mg PO",
+                "x": "task_Frost2021a__moderate__time",
+                "y": "task_Frost2021a__moderate__Aurine_api",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#2b8cbeff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 4
+              },
+              {
+                "sid": "PK__plot1_curve5",
+                "name": "exp MoHI: 5mg PO (n=8)",
+                "x": "Frost2021a__cumulative_amount_moderate__time",
+                "y": "Frost2021a__cumulative_amount_moderate__gmean",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "NONE",
+                    "color": "#2b8cbeff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
+          },
+          "row": 1,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1
+        }
+      ],
+      "rules": []
+    },
+    "Frost2021a__PD": {
+      "sid": "Frost2021a__PD",
+      "name": "Frost2021a",
+      "num_rows": 1,
+      "num_cols": 3,
+      "width": 24.255000000000003,
+      "height": 5.7,
+      "settings": {
+        "legend_scope": "row",
+        "legend_fontsize": 13
+      },
+      "caption": "INR relative change [%], aPTT relative change [%] and anti-Xa (IU) [1/ml] over time [h] in 3 panels. Lines are the simulations of the model and markers the measured data with their error bars.",
+      "subplots": [
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "PD__plot0",
+            "name": null,
+            "xaxis": {
+              "sid": "PD__plot0_xaxis",
+              "name": "time [h]",
+              "label": "time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "PD__plot0_yaxis",
+              "name": "INR relative change [%]",
+              "label": "INR relative change",
+              "unit": "%",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "PD__plot0_curve0",
+                "name": "sim healthy: 5mg PO",
+                "x": "task_Frost2021a__healthy__time",
+                "y": "task_Frost2021a__healthy__COAG__INR_relchange",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#000000ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 0
+              },
+              {
+                "sid": "PD__plot0_curve1",
+                "name": "exp healthy: 5mg PO \u00b1 SD (n=16)",
+                "x": "Frost2021a__inr_healthy__time",
+                "y": "Frost2021a__inr_healthy__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__inr_healthy__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#000000ff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 1
+              },
+              {
+                "sid": "PD__plot0_curve2",
+                "name": "sim MiHI: 5mg PO",
+                "x": "task_Frost2021a__mild__time",
+                "y": "task_Frost2021a__mild__COAG__INR_relchange",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#74a9cfff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 2
+              },
+              {
+                "sid": "PD__plot0_curve3",
+                "name": "exp MiHI: 5mg PO \u00b1 SD (n=8)",
+                "x": "Frost2021a__inr_mild__time",
+                "y": "Frost2021a__inr_mild__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__inr_mild__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#74a9cfff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 3
+              },
+              {
+                "sid": "PD__plot0_curve4",
+                "name": "sim MoHI: 5mg PO",
+                "x": "task_Frost2021a__moderate__time",
+                "y": "task_Frost2021a__moderate__COAG__INR_relchange",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#2b8cbeff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 4
+              },
+              {
+                "sid": "PD__plot0_curve5",
+                "name": "exp MoHI: 5mg PO \u00b1 SD (n=8)",
+                "x": "Frost2021a__inr_moderate__time",
+                "y": "Frost2021a__inr_moderate__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__inr_moderate__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#2b8cbeff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
+          },
+          "row": 1,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "PD__plot1",
+            "name": null,
+            "xaxis": {
+              "sid": "PD__plot1_xaxis",
+              "name": "time [h]",
+              "label": "time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "PD__plot1_yaxis",
+              "name": "aPTT relative change [%]",
+              "label": "aPTT relative change",
+              "unit": "%",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "PD__plot1_curve0",
+                "name": "sim healthy: 5mg PO",
+                "x": "task_Frost2021a__healthy__time",
+                "y": "task_Frost2021a__healthy__COAG__aPTT_relchange",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#000000ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 0
+              },
+              {
+                "sid": "PD__plot1_curve1",
+                "name": "exp healthy: 5mg PO \u00b1 SD (n=16)",
+                "x": "Frost2021a__aPTT_healthy__time",
+                "y": "Frost2021a__aPTT_healthy__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__aPTT_healthy__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#000000ff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 1
+              },
+              {
+                "sid": "PD__plot1_curve2",
+                "name": "sim MiHI: 5mg PO",
+                "x": "task_Frost2021a__mild__time",
+                "y": "task_Frost2021a__mild__COAG__aPTT_relchange",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#74a9cfff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 2
+              },
+              {
+                "sid": "PD__plot1_curve3",
+                "name": "exp MiHI: 5mg PO \u00b1 SD (n=8)",
+                "x": "Frost2021a__aPTT_mild__time",
+                "y": "Frost2021a__aPTT_mild__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__aPTT_mild__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#74a9cfff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 3
+              },
+              {
+                "sid": "PD__plot1_curve4",
+                "name": "sim MoHI: 5mg PO",
+                "x": "task_Frost2021a__moderate__time",
+                "y": "task_Frost2021a__moderate__COAG__aPTT_relchange",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#2b8cbeff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 4
+              },
+              {
+                "sid": "PD__plot1_curve5",
+                "name": "exp MoHI: 5mg PO \u00b1 SD (n=8)",
+                "x": "Frost2021a__aPTT_moderate__time",
+                "y": "Frost2021a__aPTT_moderate__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__aPTT_moderate__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#2b8cbeff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
+          },
+          "row": 1,
+          "col": 2,
+          "row_span": 1,
+          "col_span": 1
+        },
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "PD__plot2",
+            "name": null,
+            "xaxis": {
+              "sid": "PD__plot2_xaxis",
+              "name": "time [h]",
+              "label": "time",
+              "unit": "hr",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "PD__plot2_yaxis",
+              "name": "anti-Xa (IU) [1/ml]",
+              "label": "anti-Xa (IU)",
+              "unit": "1/ml",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "PD__plot2_curve0",
+                "name": "sim healthy: 5mg PO",
+                "x": "task_Frost2021a__healthy__time",
+                "y": "task_Frost2021a__healthy__COAG__antiXa_activity",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#000000ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 0
+              },
+              {
+                "sid": "PD__plot2_curve1",
+                "name": "exp healthy: 5mg PO \u00b1 SD (n=16)",
+                "x": "Frost2021a__xa_healthy__time",
+                "y": "Frost2021a__xa_healthy__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__xa_healthy__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#000000ff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 1
+              },
+              {
+                "sid": "PD__plot2_curve2",
+                "name": "sim MiHI: 5mg PO",
+                "x": "task_Frost2021a__mild__time",
+                "y": "task_Frost2021a__mild__COAG__antiXa_activity",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#74a9cfff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 2
+              },
+              {
+                "sid": "PD__plot2_curve3",
+                "name": "exp MiHI: 5mg PO \u00b1 SD (n=8)",
+                "x": "Frost2021a__xa_mild__time",
+                "y": "Frost2021a__xa_mild__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__xa_mild__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#74a9cfff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#74a9cfff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#74a9cfff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 3
+              },
+              {
+                "sid": "PD__plot2_curve4",
+                "name": "sim MoHI: 5mg PO",
+                "x": "task_Frost2021a__moderate__time",
+                "y": "task_Frost2021a__moderate__COAG__antiXa_activity",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#2b8cbeff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 4
+              },
+              {
+                "sid": "PD__plot2_curve5",
+                "name": "exp MoHI: 5mg PO \u00b1 SD (n=8)",
+                "x": "Frost2021a__xa_moderate__time",
+                "y": "Frost2021a__xa_moderate__mean",
+                "xerr": null,
+                "yerr": "Frost2021a__xa_moderate__mean_sd",
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "DASH",
+                    "color": "#2b8cbeff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "SQUARE",
+                    "fill": "#2b8cbeff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#2b8cbeff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
+          },
+          "row": 1,
+          "col": 3,
+          "row_span": 1,
+          "col_span": 1
+        }
+      ],
+      "rules": []
+    },
+    "Frost2021a__PD_scatter": {
+      "sid": "Frost2021a__PD_scatter",
+      "name": "Frost2021a",
+      "num_rows": 1,
+      "num_cols": 1,
+      "width": 6.699,
+      "height": 5.7,
+      "settings": {},
+      "caption": "Anti-Xa (IU) [1/ml] over apixaban plasma [\u03bcM]. Lines are the simulations of the model and markers the measured data.",
+      "subplots": [
+        {
+          "sid": null,
+          "name": null,
+          "plot": {
+            "sid": "PD_scatter__plot0",
+            "name": null,
+            "xaxis": {
+              "sid": "PD_scatter__plot0_xaxis",
+              "name": "apixaban plasma [\u03bcM]",
+              "label": "apixaban plasma",
+              "unit": "\u00b5M",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis": {
+              "sid": "PD_scatter__plot0_yaxis",
+              "name": "anti-Xa (IU) [1/ml]",
+              "label": "anti-Xa (IU)",
+              "unit": "1/ml",
+              "scale": "LINEAR",
+              "min": null,
+              "max": null,
+              "grid": false,
+              "label_visible": true,
+              "ticks_visible": true
+            },
+            "yaxis_right": null,
+            "legend": true,
+            "facecolor": "#ffffffff",
+            "title_visible": true,
+            "curves": [
+              {
+                "sid": "PD_scatter__plot0_curve0",
+                "name": "sim: 5mg PO",
+                "x": "task_Frost2021a__healthy__Carm_api",
+                "y": "task_Frost2021a__healthy__COAG__antiXa_activity",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#000000ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 0
+              },
+              {
+                "sid": "PD_scatter__plot0_curve1",
+                "name": "exp individ healthy: 5mg PO (n=1)",
+                "x": "Frost2021a__apixaban_vs_xa_healthy__x",
+                "y": "Frost2021a__apixaban_vs_xa_healthy__y",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "NONE",
+                    "color": "#ffffffff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "CIRCLE",
+                    "fill": "#ffffffff",
+                    "line_color": "#7f7f7fff",
+                    "line_thickness": 1
+                  },
+                  "fill": {
+                    "color": "#ffffffff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 1
+              },
+              {
+                "sid": "PD_scatter__plot0_curve2",
+                "name": "",
+                "x": "task_Frost2021a__mild__Carm_api",
+                "y": "task_Frost2021a__mild__COAG__antiXa_activity",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#000000ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 2
+              },
+              {
+                "sid": "PD_scatter__plot0_curve3",
+                "name": "exp individ MiHI: 5mg PO (n=1)",
+                "x": "Frost2021a__apixaban_vs_xa_mild__x",
+                "y": "Frost2021a__apixaban_vs_xa_mild__y",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "NONE",
+                    "color": "#ffffffff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "STAR",
+                    "fill": "#ffffffff",
+                    "line_color": "#74a9cfff",
+                    "line_thickness": 1
+                  },
+                  "fill": {
+                    "color": "#ffffffff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 3
+              },
+              {
+                "sid": "PD_scatter__plot0_curve4",
+                "name": "",
+                "x": "task_Frost2021a__moderate__Carm_api",
+                "y": "task_Frost2021a__moderate__COAG__antiXa_activity",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "SOLID",
+                    "color": "#000000ff",
+                    "thickness": 2.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "NONE",
+                    "fill": "#000000ff",
+                    "line_color": "#000000ff",
+                    "line_thickness": null
+                  },
+                  "fill": {
+                    "color": "#000000ff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 4
+              },
+              {
+                "sid": "PD_scatter__plot0_curve5",
+                "name": "exp individ MoHI: 5mg PO (n=1)",
+                "x": "Frost2021a__apixaban_vs_xa_moderate__x",
+                "y": "Frost2021a__apixaban_vs_xa_moderate__y",
+                "xerr": null,
+                "yerr": null,
+                "over": [],
+                "yaxis_position": null,
+                "style": {
+                  "sid": null,
+                  "name": null,
+                  "base_style": null,
+                  "line": {
+                    "type": "NONE",
+                    "color": "#ffffffff",
+                    "thickness": 1.0
+                  },
+                  "marker": {
+                    "size": null,
+                    "type": "TRIANGLEUP",
+                    "fill": "#ffffffff",
+                    "line_color": "#2b8cbeff",
+                    "line_thickness": 1
+                  },
+                  "fill": {
+                    "color": "#ffffffff",
+                    "second_color": null
+                  }
+                },
+                "band": null,
+                "capsize": null,
+                "order": 5
+              }
+            ],
+            "areas": [],
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
+          },
+          "row": 1,
+          "col": 1,
+          "row_span": 1,
+          "col_span": 1
+        }
+      ],
+      "rules": []
+    }
+  }
+}

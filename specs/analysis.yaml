@@ -1,0 +1,42 @@
+# The analyses of the release as a workflow of simrun, the same analyses
+# as the specs beside this file; run them on this machine with
+#
+#   uv run --group simrun simrun submit specs/analysis.yaml --source model=. --local
+#
+# see docs/running.md.
+name: apixaban
+tasks:
+  - id: factory
+    type: sbmlsim.factory
+    settings:
+      project: pkdb_models.models.apixaban:MODEL
+  - id: simulate
+    type: sbmlsim.simulate
+    settings:
+      project: pkdb_models.models.apixaban:MODEL
+  - id: uncertainty
+    type: sbmlsim.simulate
+    settings:
+      project: pkdb_models.models.apixaban:MODEL
+      uncertainty:
+        draws: 100
+        quantiles:
+          - 0.05
+          - 0.95
+        seed: 1234
+  - id: report
+    type: sbmlsim.report
+    settings:
+      adopted: true
+      project: pkdb_models.models.apixaban:MODEL
+      subset: all
+  - id: figures_manuscript
+    type: sbmlsim.action
+    settings:
+      name: manuscript
+      project: pkdb_models.models.apixaban:MODEL
+  - id: credibility
+    type: sbmlsim.credibility
+    settings:
+      project: pkdb_models.models.apixaban:MODEL
+      source_commit: 2302502652d6fba284bc6106fb152ec7bcfe797e

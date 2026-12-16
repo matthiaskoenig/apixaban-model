@@ -27,8 +27,8 @@ model.
 from collections.abc import Mapping
 from types import MappingProxyType
 
-import roadrunner
 from pkpdsim.pbpk import derive_regional_absorption, release_auc_ratios
+from sbmlsim.model import SBMLModel
 
 from pkdb_models.models.apixaban import MODEL
 
@@ -41,12 +41,22 @@ TARGET: Mapping[str, float] = MappingProxyType({"ile2": 0.40, "asc": 0.16})
 DOSE = 2.5
 
 
-def load() -> roadrunner.RoadRunner:
-    """Load the male build of the model with the tolerances of the derivation."""
-    r = MODEL.load_roadrunner()
-    r.integrator.absolute_tolerance = 1e-14
-    r.integrator.relative_tolerance = 1e-10
-    return r
+#: the tolerances of the derivation
+ABSOLUTE_TOLERANCE = 1e-14
+RELATIVE_TOLERANCE = 1e-10
+
+
+def load() -> SBMLModel:
+    """Load the male build of the model with the tolerances of the derivation.
+
+    The model keeps the settings of its integrator, which the derivation
+    simulates it with (`pkpdsim.timecourse.simulator_of`).
+    """
+    model = MODEL.load_model()
+    model.set_integrator_settings(
+        absolute_tolerance=ABSOLUTE_TOLERANCE, relative_tolerance=RELATIVE_TOLERANCE
+    )
+    return model
 
 
 if __name__ == "__main__":

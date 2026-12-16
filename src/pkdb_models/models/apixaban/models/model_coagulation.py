@@ -83,7 +83,7 @@ _m.parameters = [
 names = {
     "INR": "INR",
     "PT": "prothrombin time",
-    "aPTT": "activated partial thromboplastin",
+    "aPTT": "activated partial thromboplastin time",
     "mPT": "modified prothrombin time",
     "antiXa_activity": "anti-FXa activity",
     "antiXa_activity_gram": "anti-FXa activity (apixaban calibrated)",

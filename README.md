@@ -11,15 +11,17 @@
 
 This repository provides the apixaban physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model: the absorption, the hepatic metabolism by CYP3A4, the renal excretion and the intestinal secretion of apixaban, its metabolites and the anticoagulant effects (anti-factor Xa activity, INR, PT, aPTT).
 
+Open the app of the model in your browser, every simulation runs there: <https://matthiaskoenig.github.io/apixaban-model/apixaban_app.html> (one file, also [`models/apixaban_app.html`](models/apixaban_app.html))
+
 Documentation: <https://matthiaskoenig.github.io/apixaban-model/>
 
 Credibility of the model for its contexts of use: [https://matthiaskoenig.github.io/apixaban-model/credibility.html](https://matthiaskoenig.github.io/apixaban-model/credibility.html)
 
 ## Model
 
-![apixaban_body](models/apixaban_body.svg)
-
 ![apixaban_body_body](models/apixaban_body_body.svg)
+
+![apixaban_body](models/apixaban_body.svg)
 
 ## Quick start
 
@@ -27,6 +29,12 @@ Credibility of the model for its contexts of use: [https://matthiaskoenig.github
 git clone https://github.com/matthiaskoenig/apixaban-model.git && cd apixaban-model
 uv sync
 uv run python -m sbmlsim.run simulate specs/simulate.json --out results/simulate
+```
+
+All analyses of the release in one workflow of [simrun](https://github.com/matthiaskoenig/simrun) on this machine (Linux), see [Running the model](https://matthiaskoenig.github.io/apixaban-model/running.html#simrun):
+
+```bash
+uv run --group simrun simrun submit specs/analysis.yaml --source model=. --local
 ```
 
 ## How to cite

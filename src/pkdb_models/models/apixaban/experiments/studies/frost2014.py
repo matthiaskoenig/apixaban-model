@@ -240,7 +240,7 @@ class Frost2014(ApixabanSimulationExperiment):
                         color="black",
                     )
 
-        # keyword arguments of `Plot.add_data`, passed on to matplotlib
+        # keyword arguments of `Plot.add_data`, in the names of matplotlib
         style_mean: dict[str, dict[str, Any]] = {
             "kwargs_sim": {
                 "color": self.fasting_colors["fasted"],

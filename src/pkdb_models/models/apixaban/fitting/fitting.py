@@ -22,8 +22,11 @@ their identifiability is analysed without fitting again with the
     run_identifiability pkdb_models.models.apixaban --subset=PK results/fit/PK_<fit id>/parameters.json
 """
 
+from dataclasses import replace
+
 from pkpdsim.fit import default_fit_settings
 from sbmlsim.fit.cli import FitDefinition
+from sbmlsim.fit.options import CountWeightingType, ObjectiveType
 
 from pkdb_models.models.apixaban import APIXABAN_PATH, DATA_PATHS
 from pkdb_models.models.apixaban.fitting.mapping_collections import (
@@ -42,6 +45,17 @@ FIT_SETTINGS = default_fit_settings(
     absolute_tolerance=absolute_tolerance(1e-6, species=1e-12)
 )
 
+#: the adopted fits were made under the smallest count weighting
+FIT_SETTINGS = replace(FIT_SETTINGS, count_weighting=CountWeightingType.SMALLEST)
+
+#: the settings of the fits of the pharmacodynamics: the weighted least
+#: squares, since the noise of an effect is not the log-normal one of the
+#: pharmacokinetics, and an effect, e.g. a change of a baseline, can be 0 or
+#: negative, which a log-normal noise does not take (sbmlsim#921)
+FIT_SETTINGS_PD = replace(
+    FIT_SETTINGS, objective=ObjectiveType.LEAST_SQUARES, error_model=None
+)
+
 #: the fit problems of the apixaban model, the keys are the `--subset` argument
 FIT_DEFINITIONS: dict[str, FitDefinition] = {
     # the pharmacokinetics of apixaban and its metabolites
@@ -58,6 +72,6 @@ FIT_DEFINITIONS: dict[str, FitDefinition] = {
         parameters=parameters_pd,
         base_path=APIXABAN_PATH,
         data_path=DATA_PATHS,
-        settings=FIT_SETTINGS,
+        settings=FIT_SETTINGS_PD,
     ),
 }

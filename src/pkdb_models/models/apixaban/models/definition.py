@@ -340,7 +340,7 @@ SEXES: tuple[Sex, ...] = (Sex.MALE, Sex.FEMALE)
 #: factor of the lower ileum (`f_ka_ile2_api`) and of the segments of the
 #: large intestine (`f_ka_colon_api`), derived with the model from the
 #: regional absorption study CV185007 (Byon2018)
-REGIONAL_ABSORPTION: dict[str, float] = {"ile2": 0.149, "colon": 0.0567}
+REGIONAL_ABSORPTION: dict[str, float] = {"ile2": 0.159, "colon": 0.0596}
 
 #: the notes of the factors of the regional absorption
 _REGIONAL_NOTES = (

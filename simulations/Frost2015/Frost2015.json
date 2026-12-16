@@ -1,10 +1,10 @@
 {
   "experiment_id": "Frost2015",
-  "engine": "roadrunner",
-  "base_path": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban",
+  "engine": "core",
+  "base_path": "../../../src/pkdb_models/models/apixaban",
   "data_path": [
-    "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/data/apixaban",
-    "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/data/edoxaban"
+    "../../../src/pkdb_models/models/apixaban/data/apixaban",
+    "../../../src/pkdb_models/models/apixaban/data/edoxaban"
   ],
   "models": {
     "model": {
@@ -13,8 +13,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
-        "path": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -71,8 +71,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/models/output/models/apixaban_body_female_flat.xml",
-        "path": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/models/output/models/apixaban_body_female_flat.xml",
+        "source": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_female_flat.xml",
+        "path": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_female_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -4828,6 +4828,7 @@
       "width": 24.255000000000003,
       "height": 34.199999999999996,
       "settings": {},
+      "caption": "Apixaban plasma [\u03bcM], apixaban urine [\u03bcmol], INR [-], mPT [s], anti-Xa [ng/ml] and anti-Xa (IU) [1/ml] over time [h] and apixaban plasma [\u03bcM] in 15 panels. Lines are the simulations of the model and markers the measured data with their error bars.",
       "subplots": [
         {
           "sid": null,
@@ -4894,6 +4895,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -4926,6 +4929,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -4958,6 +4963,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -4990,6 +4997,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -5022,6 +5031,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -5054,6 +5065,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -5086,6 +5099,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -5118,11 +5133,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 1,
@@ -5194,6 +5213,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -5226,6 +5247,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -5258,6 +5281,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -5290,6 +5315,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -5322,6 +5349,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -5354,6 +5383,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -5386,6 +5417,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -5418,11 +5451,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 2,
@@ -5494,6 +5531,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -5526,6 +5565,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -5558,6 +5599,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -5590,11 +5633,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 3,
@@ -5666,6 +5713,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -5698,6 +5747,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -5730,6 +5781,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -5762,11 +5815,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 2,
           "col": 1,
@@ -5838,6 +5895,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -5870,6 +5929,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -5902,6 +5963,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -5934,11 +5997,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 2,
           "col": 2,
@@ -6010,6 +6077,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -6042,6 +6111,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -6074,6 +6145,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -6106,11 +6179,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 2,
           "col": 3,
@@ -6182,6 +6259,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -6214,6 +6293,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -6246,6 +6327,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -6278,11 +6361,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 3,
           "col": 1,
@@ -6354,6 +6441,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -6386,6 +6475,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -6418,6 +6509,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -6450,11 +6543,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 3,
           "col": 2,
@@ -6526,6 +6623,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -6558,6 +6657,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -6590,6 +6691,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -6622,11 +6725,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 3,
           "col": 3,
@@ -6698,6 +6805,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -6730,6 +6839,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -6762,6 +6873,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -6794,11 +6907,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 4,
           "col": 1,
@@ -6870,6 +6987,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -6902,6 +7021,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -6934,6 +7055,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -6966,6 +7089,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -6998,6 +7123,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -7030,6 +7157,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -7062,6 +7191,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -7094,11 +7225,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 4,
           "col": 2,
@@ -7170,6 +7305,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -7202,6 +7339,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -7234,6 +7373,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -7266,6 +7407,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -7298,6 +7441,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -7330,6 +7475,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -7362,6 +7509,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -7394,11 +7543,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 4,
           "col": 3,
@@ -7470,6 +7623,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -7502,6 +7657,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -7534,6 +7691,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -7566,6 +7725,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -7598,6 +7759,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -7630,6 +7793,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -7662,6 +7827,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -7694,11 +7861,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 5,
           "col": 1,
@@ -7770,6 +7941,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -7802,6 +7975,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -7834,6 +8009,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -7866,6 +8043,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -7898,6 +8077,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -7930,6 +8111,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -7962,6 +8145,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -7994,11 +8179,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 5,
           "col": 2,
@@ -8070,6 +8259,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -8102,6 +8293,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -8134,6 +8327,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -8166,6 +8361,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -8198,6 +8395,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -8230,6 +8429,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -8262,6 +8463,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -8294,18 +8497,23 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 5,
           "col": 3,
           "row_span": 1,
           "col_span": 1
         }
-      ]
+      ],
+      "rules": []
     }
   }
 }

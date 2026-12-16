@@ -1,10 +1,10 @@
 {
   "experiment_id": "Vakkalagadda2016",
-  "engine": "roadrunner",
-  "base_path": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban",
+  "engine": "core",
+  "base_path": "../../../src/pkdb_models/models/apixaban",
   "data_path": [
-    "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/data/apixaban",
-    "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/data/edoxaban"
+    "../../../src/pkdb_models/models/apixaban/data/apixaban",
+    "../../../src/pkdb_models/models/apixaban/data/edoxaban"
   ],
   "models": {
     "model": {
@@ -13,8 +13,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
-        "path": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -2421,6 +2421,7 @@
         "legend_scope": "row",
         "legend_fontsize": 13
       },
+      "caption": "Apixaban plasma [\u03bcM] and apixaban urine [\u03bcmol] over time [h] in 3 panels. Lines are the simulations of the model and markers the measured data with their error bars.",
       "subplots": [
         {
           "sid": null,
@@ -2487,6 +2488,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -2519,6 +2522,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -2551,6 +2556,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -2583,6 +2590,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -2615,6 +2624,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -2647,6 +2658,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -2679,6 +2692,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -2711,11 +2726,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 1,
@@ -2787,6 +2806,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -2819,6 +2840,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -2851,6 +2874,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -2883,6 +2908,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -2915,6 +2942,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -2947,6 +2976,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -2979,6 +3010,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -3011,11 +3044,15 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 2,
@@ -3087,6 +3124,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 0
               },
               {
@@ -3119,6 +3158,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 1
               },
               {
@@ -3151,6 +3192,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 2
               },
               {
@@ -3183,6 +3226,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 3
               },
               {
@@ -3215,6 +3260,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 4
               },
               {
@@ -3247,6 +3294,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 5
               },
               {
@@ -3279,6 +3328,8 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 6
               },
               {
@@ -3311,18 +3362,23 @@
                     "second_color": null
                   }
                 },
+                "band": null,
+                "capsize": null,
                 "order": 7
               }
             ],
             "areas": [],
-            "bands": []
+            "bands": [],
+            "rules": [],
+            "legend_entries": []
           },
           "row": 1,
           "col": 3,
           "row_span": 1,
           "col_span": 1
         }
-      ]
+      ],
+      "rules": []
     }
   }
 }

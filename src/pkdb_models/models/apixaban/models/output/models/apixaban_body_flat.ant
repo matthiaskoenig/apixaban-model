@@ -1153,7 +1153,7 @@ model *apixaban_body()
   fage_HCT has dimensionless;
   HCT_ref = 0.43 dimensionless*fage_HCT;
   HCT_ref has dimensionless;
-  fimp_HCT = fcp_hematocrit*fckd_hematocrit;
+  fimp_HCT = fcp_hematocrit*fckd_hematocrit*fca_hematocrit;
   fimp_HCT has dimensionless;
   Mlu_ref = 0.5;
   Mlu_ref has kg;
@@ -1381,6 +1381,8 @@ model *apixaban_body()
   CP_severity has dimensionless;
   HF_severity = 0;
   HF_severity has dimensionless;
+  CA_severity = 0;
+  CA_severity has dimensionless;
   CKD_hepatic = 0;
   CKD_hepatic has dimensionless;
   fcp_hepatic_artery_flow = piecewise(1 dimensionless, CP_severity <= 0 dimensionless, 1 dimensionless + 0.3 dimensionless*(CP_severity - 0 dimensionless), CP_severity < 1 dimensionless, 1.3 dimensionless + 1 dimensionless*(CP_severity - 1 dimensionless), CP_severity < 2 dimensionless, 2.3 dimensionless + 1.1 dimensionless*(CP_severity - 2 dimensionless), CP_severity < 3 dimensionless, 3.4 dimensionless);
@@ -1423,9 +1425,17 @@ model *apixaban_body()
   fhf_kidney_flow has dimensionless;
   fhf_peripheral_flow = piecewise(1 dimensionless, HF_severity <= 0 dimensionless, 1 dimensionless + -0.1756 dimensionless*(HF_severity - 0 dimensionless), HF_severity < 1 dimensionless, 0.8244 dimensionless + -0.1756 dimensionless*(HF_severity - 1 dimensionless), HF_severity < 2 dimensionless, 0.6488 dimensionless + -0.0779000000000001 dimensionless*(HF_severity - 2 dimensionless), HF_severity < 3 dimensionless, 0.5709 dimensionless + -0.1055 dimensionless*(HF_severity - 3 dimensionless), HF_severity < 4 dimensionless, 0.4654 dimensionless);
   fhf_peripheral_flow has dimensionless;
-  fimp_albumin = fcp_albumin;
+  fca_albumin = piecewise(1 dimensionless, CA_severity <= 0 dimensionless, 1 dimensionless + -0.2 dimensionless*(CA_severity - 0 dimensionless), CA_severity < 1 dimensionless, 0.8 dimensionless);
+  fca_albumin has dimensionless;
+  fca_agp = piecewise(1 dimensionless, CA_severity <= 0 dimensionless, 1 dimensionless + 0.77 dimensionless*(CA_severity - 0 dimensionless), CA_severity < 1 dimensionless, 1.77 dimensionless);
+  fca_agp has dimensionless;
+  fca_hematocrit = piecewise(1 dimensionless, CA_severity <= 0 dimensionless, 1 dimensionless + -0.1 dimensionless*(CA_severity - 0 dimensionless), CA_severity < 1 dimensionless, 0.9 dimensionless);
+  fca_hematocrit has dimensionless;
+  fca_li_cyp3a4 = piecewise(1 dimensionless, CA_severity <= 0 dimensionless, 1 dimensionless + -0.3 dimensionless*(CA_severity - 0 dimensionless), CA_severity < 1 dimensionless, 0.7 dimensionless);
+  fca_li_cyp3a4 has dimensionless;
+  fimp_albumin = fcp_albumin*fca_albumin;
   fimp_albumin has dimensionless;
-  fimp_agp = fcp_agp;
+  fimp_agp = fcp_agp*fca_agp;
   fimp_agp has dimensionless;
   fimp_plasma_protein = fckd_plasma_protein;
   fimp_plasma_protein has dimensionless;
@@ -1433,7 +1443,7 @@ model *apixaban_body()
   fimp_t_stomach has dimensionless;
   fimp_t_si = fckd_si_transit_time;
   fimp_t_si has dimensionless;
-  fimp_li_cyp3a4 = fcp_cyp3a4*(1 dimensionless + CKD_hepatic*(fckd_cyp3a4 - 1 dimensionless));
+  fimp_li_cyp3a4 = fcp_cyp3a4*(1 dimensionless + CKD_hepatic*(fckd_cyp3a4 - 1 dimensionless))*fca_li_cyp3a4;
   fimp_li_cyp3a4 has dimensionless;
   Mr_api = 459.5;
   Mr_api has g_per_mole;
@@ -1443,9 +1453,9 @@ model *apixaban_body()
   fu_api has dimensionless;
   f_reabsorbed_api = 0;
   f_reabsorbed_api has dimensionless;
-  Kp_api = 0.226161223801224;
+  Kp_api = 0.224903417199846;
   Kp_api has dimensionless;
-  ftissue_api = 12.9388974695916;
+  ftissue_api = 12.636563843207;
   ftissue_api has l_per_min;
   Vti_total_ref_api = 62.7281724463884;
   Vti_total_ref_api has litre;
@@ -1453,7 +1463,7 @@ model *apixaban_body()
   BP_api has dimensionless;
   Mr_api_m1 = 525.5;
   Mr_api_m1 has g_per_mole;
-  fu_ref_api_m1 = 0.0417291817985422;
+  fu_ref_api_m1 = 0.0412259524938852;
   fu_ref_api_m1 has dimensionless;
   fu_api_m1 = fu_ref_api_m1;
   fu_api_m1 has dimensionless;
@@ -1473,7 +1483,7 @@ model *apixaban_body()
   BP_api_m2 has dimensionless;
   Mr_api_m7 = 475.5;
   Mr_api_m7 has g_per_mole;
-  fu_ref_api_m7 = 0.001284996162871;
+  fu_ref_api_m7 = 0.00128845941511292;
   fu_ref_api_m7 has dimensionless;
   fu_api_m7 = fu_ref_api_m7;
   fu_api_m7 has dimensionless;
@@ -1485,7 +1495,7 @@ model *apixaban_body()
   BP_api_m7 has dimensionless;
   k_bile = 0.01;
   k_bile has per_min;
-  ka_api = 2.77585725524381;
+  ka_api = 2.6294280698017;
   ka_api has per_hr;
   ka_api_m1 = 0;
   ka_api_m1 has per_hr;
@@ -1493,11 +1503,11 @@ model *apixaban_body()
   ka_api_m2 has per_hr;
   ka_api_m7 = 0;
   ka_api_m7 has per_hr;
-  fabs_api = 0.682971030762384;
+  fabs_api = 0.710698794166246;
   fabs_api has dimensionless;
-  f_ka_colon_api = 0.0567;
+  f_ka_colon_api = 0.0596;
   f_ka_colon_api has dimensionless;
-  f_ka_ile2_api = 0.149;
+  f_ka_ile2_api = 0.159;
   f_ka_ile2_api has dimensionless;
   FED = 0;
   FED has dimensionless;
@@ -1510,9 +1520,9 @@ model *apixaban_body()
   Kiv_api has per_min;
   PODOSE_api = 0;
   PODOSE_api has mg;
-  Ka_dis_api = 1.08228543237278;
+  Ka_dis_api = 1.02086517580183;
   Ka_dis_api has per_hr;
-  D50_dis_api = 9.09559808800995;
+  D50_dis_api = 9.50349809753644;
   D50_dis_api has mg;
   SOLDOSE_api = 0;
   SOLDOSE_api has mg;
@@ -1650,15 +1660,15 @@ model *apixaban_body()
   LI__f_cyp3a4 has dimensionless;
   LI__f_sult1a1 = 1;
   LI__f_sult1a1 has dimensionless;
-  LI__API2M_k = 0.0787734166916452;
+  LI__API2M_k = 0.0764108922722716;
   LI__API2M_k has per_min;
-  LI__M22M1_k = 0.00568318344918954;
+  LI__M22M1_k = 0.00573026769897382;
   LI__M22M1_k has per_min;
-  LI__M1EXBI_k = 0.0372352214739955;
+  LI__M1EXBI_k = 0.0372602781714648;
   LI__M1EXBI_k has per_min;
   LI__M2EXBI_k = 0.0369505577062053;
   LI__M2EXBI_k has per_min;
-  LI__M7EXBI_k = 0.132283842466316;
+  LI__M7EXBI_k = 0.132275525750413;
   LI__M7EXBI_k has per_min;
   Cout_ki_api has mM;
   KI__PS_api = ftissue_api*Vki*(1 dimensionless - f_vas_ki)/Vti_total_ref_api;
@@ -1782,7 +1792,7 @@ model *apixaban_body()
   GU__f_abcb1 has dimensionless;
   GU__w_uniform_du = GU__Vmu_du/(GU__Vmu_du + GU__Vmu_jej1 + GU__Vmu_jej2 + GU__Vmu_ile1 + GU__Vmu_ile2);
   GU__w_uniform_du has dimensionless;
-  GU__APISEC_k = 0.269457165189852;
+  GU__APISEC_k = 0.305388862882908;
   GU__APISEC_k has per_min;
   GU__w_uniform_jej1 = GU__Vmu_jej1/(GU__Vmu_du + GU__Vmu_jej1 + GU__Vmu_jej2 + GU__Vmu_ile1 + GU__Vmu_ile2);
   GU__w_uniform_jej1 has dimensionless;
@@ -1852,26 +1862,26 @@ model *apixaban_body()
   COAG__mPT_ref = 53.4;
   COAG__mPT_ref has second;
   COAG__INR has dimensionless;
-  COAG__slope_api_INR = 485.385979198431;
+  COAG__slope_api_INR = 481.216203861704;
   COAG__slope_api_INR has COAG__per_mM;
   COAG__PT has second;
-  COAG__slope_api_PT = 974.831512812244;
+  COAG__slope_api_PT = 966.972847198413;
   COAG__slope_api_PT has COAG__per_mM;
   COAG__aPTT has second;
-  COAG__Emax_aPTT = 0.359659187476217;
+  COAG__Emax_aPTT = 0.363299367781369;
   COAG__Emax_aPTT has dimensionless;
-  COAG__EC50_api_aPTT = 0.000720649954915313;
+  COAG__EC50_api_aPTT = 0.000740970894224179;
   COAG__EC50_api_aPTT has mM;
   COAG__mPT has second;
-  COAG__Emax_mPT = 6.05368718520111;
+  COAG__Emax_mPT = 6.11996994196409;
   COAG__Emax_mPT has dimensionless;
-  COAG__EC50_api_mPT = 0.00191219547173888;
+  COAG__EC50_api_mPT = 0.0019539221986815;
   COAG__EC50_api_mPT has mM;
   COAG__antiXa_activity has COAG__IU_per_ml;
-  COAG__antiXa_slope = 5429.38716208968;
+  COAG__antiXa_slope = 5399.68222239465;
   COAG__antiXa_slope has COAG__IU_per_ml_mM;
   COAG__antiXa_activity_gram has COAG__ng_per_ml;
-  COAG__antiXa_gram_slope = 430016.929599535;
+  COAG__antiXa_gram_slope = 427920.89198922;
   COAG__antiXa_gram_slope has COAG__ng_per_ml_mM;
   COAG__INR_change has dimensionless;
   COAG__INR_ratio has dimensionless;
@@ -1951,40 +1961,40 @@ model *apixaban_body()
   const Qli, fimp_Qli, Qki, fimp_Qki, Qst, fimp_Qst, Qsi, fimp_Qsi, Qla, fimp_Qla;
   const Qsp, fimp_Qsp, Qpa, fimp_Qpa, Qmu, fimp_Qmu, Qsk, fimp_Qsk, Qad, fimp_Qad;
   const Qbo, fimp_Qbo, Qgo, fimp_Qgo, Qha, Qpo, Qh, fage_GFR, GFR_base, fimp_GFR;
-  const GFR, CP_severity, HF_severity, CKD_hepatic, fcp_hepatic_artery_flow;
+  const GFR, CP_severity, HF_severity, CA_severity, CKD_hepatic, fcp_hepatic_artery_flow;
   const fcp_kidney_flow, fcp_cardiac_index, fcp_gfr, fcp_albumin, fcp_agp;
   const fcp_hematocrit, fcp_cyp3a4, fcp_rest_flow, eGFR, fckd_plasma_protein;
   const fckd_hematocrit, fckd_kidney_volume, fckd_kidney_flow, fckd_gastric_emptying_time;
   const fckd_si_transit_time, fckd_cyp3a4, fhf_liver_flow, fhf_kidney_flow;
-  const fhf_peripheral_flow, fimp_albumin, fimp_agp, fimp_plasma_protein;
-  const fimp_t_stomach, fimp_t_si, fimp_li_cyp3a4, Mr_api, fu_ref_api, fu_api;
-  const f_reabsorbed_api, Kp_api, ftissue_api, Vti_total_ref_api, BP_api;
-  const Mr_api_m1, fu_ref_api_m1, fu_api_m1, f_reabsorbed_api_m1, Kp_api_m1;
-  const BP_api_m1, Mr_api_m2, fu_ref_api_m2, fu_api_m2, BP_api_m2, Mr_api_m7;
-  const fu_ref_api_m7, fu_api_m7, f_reabsorbed_api_m7, Kp_api_m7, BP_api_m7;
-  const k_bile, ka_api, ka_api_m1, ka_api_m2, ka_api_m7, fabs_api, f_ka_colon_api;
-  const f_ka_ile2_api, FED, Ri_api, ti_api, Ka_dis_api, D50_dis_api, Ka_sol_api;
-  const w_arm_sk, w_arm_mu, LU__PS_api, HE__PS_api, BR__PS_api, LI__kps_api;
-  const LI__PS_api, LI__f_water_int, LI__f_water_pls, LI__r_protein_int_pls;
-  const LI__K_int_pls_api_m1, LI__K_cell_pls_api_m1, LI__k_vas, LI__PS_vas;
-  const LI__kps_api_m1, LI__PS_api_m1, LI__K_int_pls_api_m2, LI__K_cell_pls_api_m2;
-  const LI__PS_api_m2, LI__K_int_pls_api_m7, LI__K_cell_pls_api_m7, LI__kps_api_m7;
-  const LI__PS_api_m7, LI__f_cyp3a4, LI__f_sult1a1, LI__API2M_k, LI__M22M1_k;
-  const LI__M1EXBI_k, LI__M2EXBI_k, LI__M7EXBI_k, KI__PS_api, ST__PS_api;
-  const GU__Vmu_total, GU__T_st, GU__T_du, GU__f_area_du, GU__T_jej1, GU__f_area_jej1;
-  const GU__T_jej2, GU__f_area_jej2, GU__T_ile1, GU__f_area_ile1, GU__T_ile2;
-  const GU__f_area_ile2, GU__T_cae, GU__f_area_cae, GU__T_asc, GU__f_area_asc;
-  const GU__T_tra, GU__f_area_tra, GU__T_des, GU__f_area_des, GU__T_sig, GU__f_area_sig;
-  const GU__T_rec, GU__f_area_rec, GU__T_st_fed, GU__f_mucosa_flow, GU__Qmu_du;
-  const GU__Qmu_jej1, GU__Qmu_jej2, GU__Qmu_ile1, GU__Qmu_ile2, GU__Qmu_cae;
-  const GU__Qmu_asc, GU__Qmu_tra, GU__Qmu_des, GU__Qmu_sig, GU__Qmu_rec, GU__Qmu_total;
-  const GU__Qgu, GU__Qgu_wall, GU__PS_api, GU__K_mu_api, GU__f_abcb1, GU__w_uniform_du;
-  const GU__APISEC_k, GU__w_uniform_jej1, GU__w_uniform_jej2, GU__w_uniform_ile1;
-  const GU__w_uniform_ile2, T_st_eff, SP__PS_api, PA__PS_api, MU__PS_api;
-  const SK__PS_api, AD__PS_api, BO__PS_api, GO__PS_api, COAG__INR_ref, COAG__PT_ref;
-  const COAG__aPTT_ref, COAG__mPT_ref, COAG__slope_api_INR, COAG__slope_api_PT;
-  const COAG__Emax_aPTT, COAG__EC50_api_aPTT, COAG__Emax_mPT, COAG__EC50_api_mPT;
-  const COAG__antiXa_slope, COAG__antiXa_gram_slope;
+  const fhf_peripheral_flow, fca_albumin, fca_agp, fca_hematocrit, fca_li_cyp3a4;
+  const fimp_albumin, fimp_agp, fimp_plasma_protein, fimp_t_stomach, fimp_t_si;
+  const fimp_li_cyp3a4, Mr_api, fu_ref_api, fu_api, f_reabsorbed_api, Kp_api;
+  const ftissue_api, Vti_total_ref_api, BP_api, Mr_api_m1, fu_ref_api_m1;
+  const fu_api_m1, f_reabsorbed_api_m1, Kp_api_m1, BP_api_m1, Mr_api_m2, fu_ref_api_m2;
+  const fu_api_m2, BP_api_m2, Mr_api_m7, fu_ref_api_m7, fu_api_m7, f_reabsorbed_api_m7;
+  const Kp_api_m7, BP_api_m7, k_bile, ka_api, ka_api_m1, ka_api_m2, ka_api_m7;
+  const fabs_api, f_ka_colon_api, f_ka_ile2_api, FED, Ri_api, ti_api, Ka_dis_api;
+  const D50_dis_api, Ka_sol_api, w_arm_sk, w_arm_mu, LU__PS_api, HE__PS_api;
+  const BR__PS_api, LI__kps_api, LI__PS_api, LI__f_water_int, LI__f_water_pls;
+  const LI__r_protein_int_pls, LI__K_int_pls_api_m1, LI__K_cell_pls_api_m1;
+  const LI__k_vas, LI__PS_vas, LI__kps_api_m1, LI__PS_api_m1, LI__K_int_pls_api_m2;
+  const LI__K_cell_pls_api_m2, LI__PS_api_m2, LI__K_int_pls_api_m7, LI__K_cell_pls_api_m7;
+  const LI__kps_api_m7, LI__PS_api_m7, LI__f_cyp3a4, LI__f_sult1a1, LI__API2M_k;
+  const LI__M22M1_k, LI__M1EXBI_k, LI__M2EXBI_k, LI__M7EXBI_k, KI__PS_api;
+  const ST__PS_api, GU__Vmu_total, GU__T_st, GU__T_du, GU__f_area_du, GU__T_jej1;
+  const GU__f_area_jej1, GU__T_jej2, GU__f_area_jej2, GU__T_ile1, GU__f_area_ile1;
+  const GU__T_ile2, GU__f_area_ile2, GU__T_cae, GU__f_area_cae, GU__T_asc;
+  const GU__f_area_asc, GU__T_tra, GU__f_area_tra, GU__T_des, GU__f_area_des;
+  const GU__T_sig, GU__f_area_sig, GU__T_rec, GU__f_area_rec, GU__T_st_fed;
+  const GU__f_mucosa_flow, GU__Qmu_du, GU__Qmu_jej1, GU__Qmu_jej2, GU__Qmu_ile1;
+  const GU__Qmu_ile2, GU__Qmu_cae, GU__Qmu_asc, GU__Qmu_tra, GU__Qmu_des;
+  const GU__Qmu_sig, GU__Qmu_rec, GU__Qmu_total, GU__Qgu, GU__Qgu_wall, GU__PS_api;
+  const GU__K_mu_api, GU__f_abcb1, GU__w_uniform_du, GU__APISEC_k, GU__w_uniform_jej1;
+  const GU__w_uniform_jej2, GU__w_uniform_ile1, GU__w_uniform_ile2, T_st_eff;
+  const SP__PS_api, PA__PS_api, MU__PS_api, SK__PS_api, AD__PS_api, BO__PS_api;
+  const GO__PS_api, COAG__INR_ref, COAG__PT_ref, COAG__aPTT_ref, COAG__mPT_ref;
+  const COAG__slope_api_INR, COAG__slope_api_PT, COAG__Emax_aPTT, COAG__EC50_api_aPTT;
+  const COAG__Emax_mPT, COAG__EC50_api_mPT, COAG__antiXa_slope, COAG__antiXa_gram_slope;
 
   // Unit definitions:
   unit cm = 0.01 metre;
@@ -2454,6 +2464,7 @@ model *apixaban_body()
   GFR is "glomerular filtration rate [l/min]";
   CP_severity is "severity of liver cirrhosis";
   HF_severity is "severity of heart failure";
+  CA_severity is "severity of cancer";
   CKD_hepatic is "hepatic changes of chronic kidney disease";
   fcp_hepatic_artery_flow is "cirrhosis factor hepatic_artery_flow";
   fcp_kidney_flow is "cirrhosis factor kidney_flow";
@@ -2475,6 +2486,10 @@ model *apixaban_body()
   fhf_liver_flow is "heart failure factor liver flow";
   fhf_kidney_flow is "heart failure factor kidney flow";
   fhf_peripheral_flow is "heart failure factor peripheral flow";
+  fca_albumin is "cancer factor albumin";
+  fca_agp is "cancer factor agp";
+  fca_hematocrit is "cancer factor hematocrit";
+  fca_li_cyp3a4 is "cancer factor li_cyp3a4";
   fimp_albumin is "impairment factor albumin";
   fimp_agp is "impairment factor agp";
   fimp_plasma_protein is "impairment factor plasma_protein";
@@ -2795,15 +2810,15 @@ model *apixaban_body()
   Cout_go_api_m7 is "outflow plasma concentration api_m7 gonads [mM]";
   COAG__INR_ref is "INR reference";
   COAG__PT_ref is "prothrombin time reference";
-  COAG__aPTT_ref is "activated partial thromboplastin reference";
+  COAG__aPTT_ref is "activated partial thromboplastin time reference";
   COAG__mPT_ref is "modified prothrombin time reference";
   COAG__INR is "INR";
   COAG__slope_api_INR is "relative increase of the INR per apixaban concentration";
   COAG__PT is "prothrombin time";
   COAG__slope_api_PT is "relative increase of the prothrombin time per apixaban concentration";
-  COAG__aPTT is "activated partial thromboplastin";
-  COAG__Emax_aPTT is "maximal relative increase of the activated partial thromboplastin";
-  COAG__EC50_api_aPTT is "apixaban concentration of the half-maximal effect on the activated partial thromboplastin";
+  COAG__aPTT is "activated partial thromboplastin time";
+  COAG__Emax_aPTT is "maximal relative increase of the activated partial thromboplastin time";
+  COAG__EC50_api_aPTT is "apixaban concentration of the half-maximal effect on the activated partial thromboplastin time";
   COAG__mPT is "modified prothrombin time";
   COAG__Emax_mPT is "maximal relative increase of the modified prothrombin time";
   COAG__EC50_api_mPT is "apixaban concentration of the half-maximal effect on the modified prothrombin time";
@@ -2817,9 +2832,9 @@ model *apixaban_body()
   COAG__PT_change is "prothrombin time change";
   COAG__PT_ratio is "prothrombin time ratio";
   COAG__PT_relchange is "prothrombin time relative change";
-  COAG__aPTT_change is "activated partial thromboplastin change";
-  COAG__aPTT_ratio is "activated partial thromboplastin ratio";
-  COAG__aPTT_relchange is "activated partial thromboplastin relative change";
+  COAG__aPTT_change is "activated partial thromboplastin time change";
+  COAG__aPTT_ratio is "activated partial thromboplastin time ratio";
+  COAG__aPTT_relchange is "activated partial thromboplastin time relative change";
   COAG__mPT_change is "modified prothrombin time change";
   COAG__mPT_ratio is "modified prothrombin time ratio";
   COAG__mPT_relchange is "modified prothrombin time relative change";
@@ -3505,6 +3520,7 @@ model *apixaban_body()
   GFR.sboTerm = 2
   CP_severity.sboTerm = 2
   HF_severity.sboTerm = 2
+  CA_severity.sboTerm = 2
   CKD_hepatic.sboTerm = 2
   fcp_hepatic_artery_flow.sboTerm = 2
   fcp_kidney_flow.sboTerm = 2
@@ -3526,6 +3542,10 @@ model *apixaban_body()
   fhf_liver_flow.sboTerm = 2
   fhf_kidney_flow.sboTerm = 2
   fhf_peripheral_flow.sboTerm = 2
+  fca_albumin.sboTerm = 2
+  fca_agp.sboTerm = 2
+  fca_hematocrit.sboTerm = 2
+  fca_li_cyp3a4.sboTerm = 2
   fimp_albumin.sboTerm = 2
   fimp_agp.sboTerm = 2
   fimp_plasma_protein.sboTerm = 2
@@ -6009,6 +6029,8 @@ model *apixaban_body()
                        "https://identifiers.org/ncit:C121007"
   HF_severity identity "https://bioregistry.io/PBPKO:00006"
   HF_severity isPropertyOf "https://identifiers.org/ncit:C50577"
+  CA_severity identity "https://bioregistry.io/PBPKO:00006"
+  CA_severity isPropertyOf "https://identifiers.org/ncit:C9305"
   CKD_hepatic identity "https://bioregistry.io/PBPKO:00006"
   CKD_hepatic isPropertyOf "https://identifiers.org/ncit:C80078"
   fcp_hepatic_artery_flow identity "https://bioregistry.io/PBPKO:00006"
@@ -6059,6 +6081,20 @@ model *apixaban_body()
   fhf_kidney_flow isPropertyOf "https://identifiers.org/ncit:C50577"
   fhf_peripheral_flow identity "https://bioregistry.io/PBPKO:00006"
   fhf_peripheral_flow isPropertyOf "https://identifiers.org/ncit:C50577"
+  fca_albumin identity "https://bioregistry.io/PBPKO:00006"
+  fca_albumin isPropertyOf "https://identifiers.org/ncit:C9305"
+  fca_agp identity "https://bioregistry.io/PBPKO:00006"
+  fca_agp isPropertyOf "https://identifiers.org/ncit:C9305"
+  fca_hematocrit identity "https://bioregistry.io/PBPKO:00006"
+  fca_hematocrit isPropertyOf "https://identifiers.org/ncit:C9305"
+  fca_li_cyp3a4 identity "https://bioregistry.io/PBPKO:00006"
+  fca_li_cyp3a4 isPropertyOf "https://identifiers.org/ncit:C9305",
+                             "https://identifiers.org/FMA:7197",
+                             "https://identifiers.org/BTO:0000759",
+                             "https://identifiers.org/ncit:C12392",
+                             "https://identifiers.org/UBERON:0002107",
+                             "https://identifiers.org/uniprot:P08684",
+                             "https://identifiers.org/ncit:C17573"
   fimp_albumin identity "https://bioregistry.io/PBPKO:00006"
   fimp_agp identity "https://bioregistry.io/PBPKO:00006"
   fimp_plasma_protein identity "https://bioregistry.io/PBPKO:00006"
@@ -9115,8 +9151,8 @@ model *apixaban_body()
   model hasTaxon "https://identifiers.org/taxonomy:9606"
   model hasProperty "https://identifiers.org/mamo:MAMO_0000046",
                     "https://identifiers.org/ncit:C15299"
-  model created "2026-11-13T09:33:54Z"
-  model modified "2026-11-13T09:33:54Z"
+  model created "2026-12-16T10:52:32Z"
+  model modified "2026-12-16T10:52:32Z"
   model creator1.givenName "Mariia"
   model creator1.familyName "Myshkina"
   model creator1.organization "Humboldt-Universität zu Berlin, Institute for Theoretical Biology"
@@ -10148,11 +10184,11 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_HCT notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the hematocrit of
-the sex of the build; the anaemia of cirrhosis and of chronic kidney disease combine
-multiplicatively.
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the hematocrit
+of the sex of the build; the anaemia of cirrhosis, of chronic kidney disease and
+of cancer combine multiplicatively.
 
-`fimp_HCT = fcp_hematocrit * fckd_hematocrit`
+`fimp_HCT = fcp_hematocrit * fckd_hematocrit * fca_hematocrit`
 ```
   Mlu_ref notes ```
 Mass of the organ tissue without its blood of the reference individual of the age.
@@ -10791,8 +10827,8 @@ Sources:
 - Huisinga W, Solms A, Fronton L, Pilari S. Modeling interindividual variability in physiologically based pharmacokinetics and its link to mechanistic covariate modeling. CPT Pharmacometrics Syst Pharmacol 1(9):e4, 2012. doi:10.1038/psp.2012.3
 ```
   fimp_Mki notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the kidney mass
-(adipose, the remainder, takes the difference).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the kidney
+mass (adipose, the remainder, takes the difference).
 
 `fimp_Mki = fckd_kidney_volume`
 ```
@@ -11116,10 +11152,10 @@ Sources:
 - Huisinga W, Solms A, Fronton L, Pilari S. Modeling interindividual variability in physiologically based pharmacokinetics and its link to mechanistic covariate modeling. CPT Pharmacometrics Syst Pharmacol 1(9):e4, 2012. doi:10.1038/psp.2012.3
 ```
   fimp_CO notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the cardiac output:
-the sum of the blood flows of the organs with their factors as fractions of the healthy
-cardiac output (cirrhosis: the cardiac index; heart failure: the sum of the reduced
-flows, Gu 2025).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the cardiac
+output: the sum of the blood flows of the organs with their factors as fractions
+of the healthy cardiac output (cirrhosis: the cardiac index; heart failure: the sum
+of the reduced flows, Gu 2025).
 
 `fimp_CO = 1 dimensionless + fQbr * (fimp_Qbr - 1 dimensionless) + fQli * (fimp_Qli - 1 dimensionless) + fQki * (fimp_Qki - 1 dimensionless) + fQst * (fimp_Qst - 1 dimensionless) + fQsi * (fimp_Qsi - 1 dimensionless) + fQla * (fimp_Qla - 1 dimensionless) + fQsp * (fimp_Qsp - 1 dimensionless) + fQpa * (fimp_Qpa - 1 dimensionless) + (fQhe + fQbo + fQgo) * (fcp_rest_flow - 1 dimensionless) + (fQmu + fQsk + fQad) * (fcp_rest_flow * fhf_peripheral_flow - 1 dimensionless)` 
 
@@ -11147,8 +11183,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qhe notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qhe`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qhe`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qhe = fcp_rest_flow`
 ```
@@ -11163,8 +11199,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qbr notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qbr`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qbr`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qbr = 1 dimensionless`
 ```
@@ -11179,8 +11215,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qli notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qli`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qli`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qli = fcp_hepatic_artery_flow * fhf_liver_flow`
 ```
@@ -11195,8 +11231,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qki notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qki`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qki`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qki = fcp_kidney_flow * fckd_kidney_flow * fhf_kidney_flow`
 ```
@@ -11211,8 +11247,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qst notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qst`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qst`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qst = fhf_liver_flow`
 ```
@@ -11227,8 +11263,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qsi notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qsi`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qsi`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qsi = fhf_liver_flow`
 ```
@@ -11243,8 +11279,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qla notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qla`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qla`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qla = fhf_liver_flow`
 ```
@@ -11259,8 +11295,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qsp notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qsp`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qsp`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qsp = fhf_liver_flow`
 ```
@@ -11275,8 +11311,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qpa notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qpa`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qpa`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qpa = fhf_liver_flow`
 ```
@@ -11291,8 +11327,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qmu notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qmu`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qmu`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qmu = fcp_rest_flow * fhf_peripheral_flow`
 ```
@@ -11307,8 +11343,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qsk notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qsk`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qsk`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qsk = fcp_rest_flow * fhf_peripheral_flow`
 ```
@@ -11323,8 +11359,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qad notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qad`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qad`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qad = fcp_rest_flow * fhf_peripheral_flow`
 ```
@@ -11339,8 +11375,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qbo notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qbo`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qbo`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qbo = fcp_rest_flow`
 ```
@@ -11355,8 +11391,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_Qgo notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the blood flow `Qgo`;
-the cardiac output is the sum of the flows (`fimp_CO`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the blood
+flow `Qgo`; the cardiac output is the sum of the flows (`fimp_CO`).
 
 `fimp_Qgo = fcp_rest_flow`
 ```
@@ -11434,8 +11470,8 @@ Sources:
 - Valentin J (ed). Basic anatomical and physiological data for use in radiological protection: reference values. ICRP Publication 89. Ann ICRP 32(3-4), 2002. doi:10.1016/S0146-6453(03)00002-2
 ```
   fimp_GFR notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the GFR (heart failure:
-the GFR follows the renal blood flow; chronic kidney disease is `f_renal_function`).
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the GFR
+(heart failure: the GFR follows the renal blood flow; chronic kidney disease is `f_renal_function`).
 
 `fimp_GFR = fcp_gfr * fhf_kidney_flow`
 ```
@@ -11455,6 +11491,11 @@ interpolates linearly. An initial value, as the covariates.
   HF_severity notes ```
 0 healthy, 1 to 4 the NYHA classes I to IV; between the classes every factor interpolates
 linearly. An initial value, as the covariates.
+```
+  CA_severity notes ```
+0 healthy, 1 the typical patient with advanced solid cancer against healthy volunteers;
+every factor interpolates linearly in between and is constant above 1. An initial
+value, as the covariates.
 ```
   CKD_hepatic notes ```
 Switch (0 off, 1 on) of the reduced activity of the hepatic CYP2D6 and OATP1B of
@@ -11861,41 +11902,112 @@ Sources:
 - Leithe ME, Margorien RD, Hermiller JB, Unverferth DV, Leier CV. Relationship between central hemodynamics and regional blood flow in normal subjects and in patients with congestive heart failure. Circulation 69(1):57-64, 1984. doi:10.1161/01.CIR.69.1.57
 - Choice of a library of pkpdsim (PBPK or machine perfusion), not a value of the literature; the notes of the value give the reasoning.
 ```
-  fimp_albumin notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the plasma albumin.
+  fca_albumin notes ```
+Factor of cancer on the plasma albumin (CA_severity 1 the typical patient with advanced
+solid cancer, linear from healthy at 0, constant above 1), the values of the classes:
+advanced 0.8; plasma albumin of patients with advanced solid cancer relative to healthy
+volunteers, the binding protein factor of fu: the oncology population of Cheeti 2013
+(not read), human serum albumin 20 % lower in patients with cancer; the cancer population
+of Simcyp V21 (after Cheeti 2013) has 15 % less (Yang 2023, Methods 2.4.1); interval
+0.80 to 0.85
 
-`fimp_albumin = fcp_albumin`
+`fca_albumin = piecewise(1.0 dimensionless, CA_severity <= 0 dimensionless, 1.0 dimensionless + -0.19999999999999996 dimensionless * (CA_severity - 0 dimensionless), CA_severity < 1 dimensionless, 0.8 dimensionless)` 
+
+Sources:
+
+- Pilla Reddy V, Walker M, Sharma P, Ballard P, Vishwanathan K. Development, verification, and prediction of osimertinib drug-drug interactions using PBPK modeling approach to inform drug label. CPT Pharmacometrics Syst Pharmacol 7(5):321-330, 2018. doi:10.1002/psp4.12289
+- Yang X, Grimstein M, Pressly M, Fletcher EP, Shord S, Leong R. Utility of physiologically based pharmacokinetic modeling to investigate the impact of physiological changes of pregnancy and cancer on oncology drug pharmacokinetics. Pharmaceutics 15(12):2727, 2023. doi:10.3390/pharmaceutics15122727
+```
+  fca_agp notes ```
+Factor of cancer on the plasma alpha-1-acid glycoprotein (CA_severity 1 the typical
+patient with advanced solid cancer, linear from healthy at 0, constant above 1),
+the values of the classes: advanced 1.77; plasma alpha-1-acid glycoprotein of patients
+with advanced solid cancer relative to healthy volunteers (acute-phase protein),
+the binding protein factor of fu: the oncology population of Cheeti 2013 (not read),
+77 % higher in patients with cancer; the cancer population of Simcyp V21 (after Cheeti
+2013) has 100 % more (Yang 2023, Methods 2.4.1); interval 1.77 to 2.0
+
+`fca_agp = piecewise(1.0 dimensionless, CA_severity <= 0 dimensionless, 1.0 dimensionless + 0.77 dimensionless * (CA_severity - 0 dimensionless), CA_severity < 1 dimensionless, 1.77 dimensionless)` 
+
+Sources:
+
+- Pilla Reddy V, Walker M, Sharma P, Ballard P, Vishwanathan K. Development, verification, and prediction of osimertinib drug-drug interactions using PBPK modeling approach to inform drug label. CPT Pharmacometrics Syst Pharmacol 7(5):321-330, 2018. doi:10.1002/psp4.12289
+- Yang X, Grimstein M, Pressly M, Fletcher EP, Shord S, Leong R. Utility of physiologically based pharmacokinetic modeling to investigate the impact of physiological changes of pregnancy and cancer on oncology drug pharmacokinetics. Pharmaceutics 15(12):2727, 2023. doi:10.3390/pharmaceutics15122727
+```
+  fca_hematocrit notes ```
+Factor of cancer on the hematocrit (CA_severity 1 the typical patient with advanced
+solid cancer, linear from healthy at 0, constant above 1), the values of the classes:
+advanced 0.9; hematocrit of patients with advanced solid cancer relative to healthy
+volunteers (the anaemia of cancer): the oncology population of Cheeti 2013 (not read),
+10 % lower in patients with cancer; no other publication read gives it
+
+`fca_hematocrit = piecewise(1.0 dimensionless, CA_severity <= 0 dimensionless, 1.0 dimensionless + -0.09999999999999998 dimensionless * (CA_severity - 0 dimensionless), CA_severity < 1 dimensionless, 0.9 dimensionless)` 
+
+Sources:
+
+- Pilla Reddy V, Walker M, Sharma P, Ballard P, Vishwanathan K. Development, verification, and prediction of osimertinib drug-drug interactions using PBPK modeling approach to inform drug label. CPT Pharmacometrics Syst Pharmacol 7(5):321-330, 2018. doi:10.1002/psp4.12289
+```
+  fca_li_cyp3a4 notes ```
+Factor of cancer on the activity of CYP3A4 in the liver (CA_severity 1 the typical
+patient with advanced solid cancer, linear from healthy at 0, constant above 1),
+the values of the classes: advanced 0.7; activity of hepatic CYP3A4 in patients with
+cancer relative to healthy volunteers: Methods (Eq. 2), the cancer-induced reduction
+of the basal hepatic CYP3A4 abundance by 30 % of Schwenger 2018 (not read), from
+the meta-analysis of the clearance of midazolam and simvastatin; the erythromycin
+breath test of 40 patients with advanced cancer (Rivory 2002) is 30 % lower in those
+with an acute-phase response (CRP > 10 mg/l, n = 26, 1/Tmax 0.049 +- 0.022 against
+0.070 +- 0.024 1/min of the patients without, n = 14), and falls with CRP and AAG;
+the midazolam of 44 patients with advanced solid tumours before treatment needs a
+40 % lower hepatic CYP3A4 in a PBPK model at low and at high inflammation (Coutant
+2025, abstract: CL/F 33 l/h at a neutrophil-to-lymphocyte ratio < 5, 20 l/h at
+>= 5); Cheeti 2013 (abstract) predict an unchanged midazolam exposure with unchanged
+CYP3A; interval 0.60 to 1.0
+
+`fca_li_cyp3a4 = piecewise(1.0 dimensionless, CA_severity <= 0 dimensionless, 1.0 dimensionless + -0.30000000000000004 dimensionless * (CA_severity - 0 dimensionless), CA_severity < 1 dimensionless, 0.7 dimensionless)` 
+
+Sources:
+
+- Wang L, Chen Y, Zhou W, Miao X, Zhou H. Utilization of physiologically-based pharmacokinetic model to assess disease-mediated therapeutic protein-disease-drug interaction in immune-mediated inflammatory diseases. Clin Transl Sci 15(2):464-476, 2022. doi:10.1111/cts.13164
+- Rivory LP, Slaviero KA, Clarke SJ. Hepatic cytochrome P450 3A drug metabolism is reduced in cancer patients who have an acute-phase response. Br J Cancer 87(3):277-280, 2002. doi:10.1038/sj.bjc.6600448
+- Coutant DE, Rehmel J, Edwards DM, Hall SD. A novel physiologically-based pharmacokinetic model to estimate reduced CYP3A4 activity in cancer patients utilizing the neutrophil-to-lymphocyte ratio as an inflammatory marker. Eur J Clin Pharmacol 81(6):853-862, 2025. doi:10.1007/s00228-025-03839-1
+```
+  fimp_albumin notes ```
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the plasma
+albumin.
+
+`fimp_albumin = fcp_albumin * fca_albumin`
 ```
   fimp_agp notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the plasma alpha-1-acid
-glycoprotein.
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the plasma
+alpha-1-acid glycoprotein.
 
-`fimp_agp = fcp_agp`
+`fimp_agp = fcp_agp * fca_agp`
 ```
   fimp_plasma_protein notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the binding capacity
-of the plasma proteins: it divides the binding factor of fu, so fu of a strongly
-bound drug rises by it.
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the binding
+capacity of the plasma proteins: it divides the binding factor of fu, so fu of a
+strongly bound drug rises by it.
 
 `fimp_plasma_protein = fckd_plasma_protein`
 ```
   fimp_t_stomach notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the gastric emptying
-time.
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the gastric
+emptying time.
 
 `fimp_t_stomach = fckd_gastric_emptying_time`
 ```
   fimp_t_si notes ```
-The factor of all impairments (cirrhosis, CKD, heart failure) on the transit times
-of the small intestine.
+The factor of all impairments (cirrhosis, CKD, heart failure, cancer) on the transit
+times of the small intestine.
 
 `fimp_t_si = fckd_si_transit_time`
 ```
   fimp_li_cyp3a4 notes ```
-The factor of the individual (the impairments, the age and the sex) on the activity
-of CYP3A4 in the liver, the input `fimp_cyp3a4` of the organ; its rates run with `f_cyp3a4` times it.
+The factor of the individual (the impairments, cancer, the age and the sex) on the
+activity of CYP3A4 in the liver, the input `fimp_cyp3a4` of the organ; its rates run with `f_cyp3a4`
+times it.
 
-`fimp_li_cyp3a4 = fcp_cyp3a4 * (1 dimensionless + CKD_hepatic * (fckd_cyp3a4 - 1 dimensionless))`
+`fimp_li_cyp3a4 = fcp_cyp3a4 * (1 dimensionless + CKD_hepatic * (fckd_cyp3a4 - 1 dimensionless)) * fca_li_cyp3a4`
 ```
   fu_ref_api notes ```
 Fraction unbound in plasma of the reference individual (binding protein albumin).
@@ -12096,8 +12208,8 @@ US prescribing information, 12.3 Absorption). The distal small bowel is the lowe
 ileum (`ile2`) of the library, the colon one factor of its segments (caecum to rectum,
 the group `colon`). The factors are derived with the model, not fitted: a solution of
 2.5 mg put into the lumen of the lower ileum and of the colon ascendens gives the
-AUC of `Carm_api` relative to an oral solution of 0.40 and 0.16 with the factors 0.149 (lower
-ileum) and 0.0567 (colon) (`regional_absorption.py` of the model, which derives them again after a refit;
+AUC of `Carm_api` relative to an oral solution of 0.40 and 0.16 with the factors 0.159 (lower
+ileum) and 0.0596 (colon) (`regional_absorption.py` of the model, which derives them again after a refit;
 `test_the_regional_absorption_is_that_of_byon2018` of `tests/models/test_apixaban.py`), without them 0.99 and 0.93. The factors depend on the fitted absorption
 (`ka_api`, `fabs_api`, the efflux `GU__APISEC_k`), so they and the fit were iterated to a common point: the
 factors derived on the adopted fit give the same factors. The colon factor replaces
@@ -12122,8 +12234,8 @@ US prescribing information, 12.3 Absorption). The distal small bowel is the lowe
 ileum (`ile2`) of the library, the colon one factor of its segments (caecum to rectum,
 the group `colon`). The factors are derived with the model, not fitted: a solution of
 2.5 mg put into the lumen of the lower ileum and of the colon ascendens gives the
-AUC of `Carm_api` relative to an oral solution of 0.40 and 0.16 with the factors 0.149 (lower
-ileum) and 0.0567 (colon) (`regional_absorption.py` of the model, which derives them again after a refit;
+AUC of `Carm_api` relative to an oral solution of 0.40 and 0.16 with the factors 0.159 (lower
+ileum) and 0.0596 (colon) (`regional_absorption.py` of the model, which derives them again after a refit;
 `test_the_regional_absorption_is_that_of_byon2018` of `tests/models/test_apixaban.py`), without them 0.99 and 0.93. The factors depend on the fitted absorption
 (`ka_api`, `fabs_api`, the efflux `GU__APISEC_k`), so they and the fit were iterated to a common point: the
 factors derived on the adopted fit give the same factors. The colon factor replaces
@@ -13776,9 +13888,9 @@ Fitted, the anti-FXa activity in ng/ml (apixaban calibrated) per total concentra
   COAG__PT_change notes "Absolute change to baseline prothrombin time"
   COAG__PT_ratio notes "Ratio relative to baseline prothrombin time"
   COAG__PT_relchange notes "Change relative to baseline prothrombin time"
-  COAG__aPTT_change notes "Absolute change to baseline activated partial thromboplastin"
-  COAG__aPTT_ratio notes "Ratio relative to baseline activated partial thromboplastin"
-  COAG__aPTT_relchange notes "Change relative to baseline activated partial thromboplastin"
+  COAG__aPTT_change notes "Absolute change to baseline activated partial thromboplastin time"
+  COAG__aPTT_ratio notes "Ratio relative to baseline activated partial thromboplastin time"
+  COAG__aPTT_relchange notes "Change relative to baseline activated partial thromboplastin time"
   COAG__mPT_change notes "Absolute change to baseline modified prothrombin time"
   COAG__mPT_ratio notes "Ratio relative to baseline modified prothrombin time"
   COAG__mPT_relchange notes "Change relative to baseline modified prothrombin time"
@@ -13789,131 +13901,832 @@ Fitted, the anti-FXa activity in ng/ml (apixaban calibrated) per total concentra
   LI__M7EXBI notes "Apical efflux between the cell and the bile on the unbound concentration `fu_api_m7 / K_cell_pls_api_m7 * Cic_api_m7`."
 
   // Uncertainty parameters:
-  Kp_api.confidenceInterval = {0.198721558891281, 0.258353036934314}
+  Var_pl.range = {0, inf}
+  Var.range = {0, inf}
+  HCT.range = {0, 1}
+  Var_bc.range = {0, inf}
+  Vve_pl.range = {0, inf}
+  Vve.range = {0, inf}
+  Vve_bc.range = {0, inf}
+  Vpo_pl.range = {0, inf}
+  Vpo.range = {0, inf}
+  Vpo_bc.range = {0, inf}
+  Vurine.range = {0, inf}
+  Vfeces.range = {0, inf}
+  Vbile.range = {0, inf}
+  LU__Vpl.range = {0, inf}
+  Vlu.range = {0, inf}
+  f_vas_lu.range = {0, 1}
+  LU__Vti.range = {0, inf}
+  HE__Vpl.range = {0, inf}
+  Vhe.range = {0, inf}
+  f_vas_he.range = {0, 1}
+  HE__Vti.range = {0, inf}
+  BR__Vpl.range = {0, inf}
+  Vbr.range = {0, inf}
+  f_vas_br.range = {0, 1}
+  BR__Vti.range = {0, inf}
+  LI__Vpl.range = {0, inf}
+  Vli.range = {0, inf}
+  f_vas_li.range = {0, 1}
+  LI__Vis.range = {0, inf}
+  f_int_li.range = {0, 1}
+  f_functional.range = {0, inf}
+  LI__Vic.range = {0, inf}
+  LI__Vti.range = {0, inf}
+  KI__Vpl.range = {0, inf}
+  Vki.range = {0, inf}
+  f_vas_ki.range = {0, 1}
+  KI__Vti.range = {0, inf}
+  ST__Vpl.range = {0, inf}
+  Vst.range = {0, inf}
+  f_vas_st.range = {0, 1}
+  ST__Vti.range = {0, inf}
+  GU__Vpl.range = {0, inf}
+  GU__Vgu.range = {0, inf}
+  GU__f_vas_gu.range = {0, 1}
+  GU__Vti.range = {0, inf}
+  GU__Vti_wall.range = {0, inf}
+  GU__f_wall.range = {0, inf}
+  GU__Vlumen_st.range = {0, inf}
+  GU__Vlumen_du.range = {0, inf}
+  GU__Vlumen_jej1.range = {0, inf}
+  GU__Vlumen_jej2.range = {0, inf}
+  GU__Vlumen_ile1.range = {0, inf}
+  GU__Vlumen_ile2.range = {0, inf}
+  GU__Vlumen_cae.range = {0, inf}
+  GU__Vlumen_asc.range = {0, inf}
+  GU__Vlumen_tra.range = {0, inf}
+  GU__Vlumen_des.range = {0, inf}
+  GU__Vlumen_sig.range = {0, inf}
+  GU__Vlumen_rec.range = {0, inf}
+  GU__Vmu_du.range = {0, inf}
+  GU__f_mucosa_volume.range = {0, inf}
+  Vsi.range = {0, inf}
+  f_vas_si.range = {0, 1}
+  GU__Vmu_jej1.range = {0, inf}
+  GU__Vmu_jej2.range = {0, inf}
+  GU__Vmu_ile1.range = {0, inf}
+  GU__Vmu_ile2.range = {0, inf}
+  GU__Vmu_cae.range = {0, inf}
+  Vla.range = {0, inf}
+  f_vas_la.range = {0, 1}
+  GU__Vmu_asc.range = {0, inf}
+  GU__Vmu_tra.range = {0, inf}
+  GU__Vmu_des.range = {0, inf}
+  GU__Vmu_sig.range = {0, inf}
+  GU__Vmu_rec.range = {0, inf}
+  SP__Vpl.range = {0, inf}
+  Vsp.range = {0, inf}
+  f_vas_sp.range = {0, 1}
+  SP__Vti.range = {0, inf}
+  PA__Vpl.range = {0, inf}
+  Vpa.range = {0, inf}
+  f_vas_pa.range = {0, 1}
+  PA__Vti.range = {0, inf}
+  MU__Vpl.range = {0, inf}
+  Vmu.range = {0, inf}
+  f_vas_mu.range = {0, 1}
+  MU__Vti.range = {0, inf}
+  SK__Vpl.range = {0, inf}
+  Vsk.range = {0, inf}
+  f_vas_sk.range = {0, 1}
+  SK__Vti.range = {0, inf}
+  AD__Vpl.range = {0, inf}
+  Vad.range = {0, inf}
+  f_vas_ad.range = {0, 1}
+  AD__Vti.range = {0, inf}
+  BO__Vpl.range = {0, inf}
+  Vbo.range = {0, inf}
+  f_vas_bo.range = {0, 1}
+  BO__Vti.range = {0, inf}
+  GO__Vpl.range = {0, inf}
+  Vgo.range = {0, inf}
+  f_vas_go.range = {0, 1}
+  GO__Vti.range = {0, inf}
+  Car_api.range = {0, inf}
+  Car_api_m1.range = {0, inf}
+  Car_api_m2.range = {0, inf}
+  Car_api_m7.range = {0, inf}
+  Cve_api.range = {0, inf}
+  Cve_api_m1.range = {0, inf}
+  Cve_api_m2.range = {0, inf}
+  Cve_api_m7.range = {0, inf}
+  Cpo_api.range = {0, inf}
+  Cpo_api_m1.range = {0, inf}
+  Cpo_api_m2.range = {0, inf}
+  Cpo_api_m7.range = {0, inf}
+  Aurine_api.range = {0, inf}
+  Afeces_api.range = {0, inf}
+  Cbile_api.range = {0, inf}
+  Aurine_api_m1.range = {0, inf}
+  Afeces_api_m1.range = {0, inf}
+  Cbile_api_m1.range = {0, inf}
+  Aurine_api_m2.range = {0, inf}
+  Afeces_api_m2.range = {0, inf}
+  Cbile_api_m2.range = {0, inf}
+  Aurine_api_m7.range = {0, inf}
+  Afeces_api_m7.range = {0, inf}
+  Cbile_api_m7.range = {0, inf}
+  LU__Cpl_api.range = {0, inf}
+  LU__Cti_api.range = {0, inf}
+  LU__Cpl_api_m1.range = {0, inf}
+  LU__Cpl_api_m2.range = {0, inf}
+  LU__Cpl_api_m7.range = {0, inf}
+  HE__Cpl_api.range = {0, inf}
+  HE__Cti_api.range = {0, inf}
+  HE__Cpl_api_m1.range = {0, inf}
+  HE__Cpl_api_m2.range = {0, inf}
+  HE__Cpl_api_m7.range = {0, inf}
+  BR__Cpl_api.range = {0, inf}
+  BR__Cti_api.range = {0, inf}
+  BR__Cpl_api_m1.range = {0, inf}
+  BR__Cpl_api_m2.range = {0, inf}
+  BR__Cpl_api_m7.range = {0, inf}
+  LI__Cpl_api.range = {0, inf}
+  LI__Cti_api.range = {0, inf}
+  LI__Cpl_api_m1.range = {0, inf}
+  LI__Cis_api_m1.range = {0, inf}
+  LI__Cic_api_m1.range = {0, inf}
+  LI__Cpl_api_m2.range = {0, inf}
+  LI__Cis_api_m2.range = {0, inf}
+  LI__Cic_api_m2.range = {0, inf}
+  LI__Cpl_api_m7.range = {0, inf}
+  LI__Cis_api_m7.range = {0, inf}
+  LI__Cic_api_m7.range = {0, inf}
+  KI__Cpl_api.range = {0, inf}
+  KI__Cti_api.range = {0, inf}
+  KI__Cpl_api_m1.range = {0, inf}
+  KI__Cpl_api_m2.range = {0, inf}
+  KI__Cpl_api_m7.range = {0, inf}
+  ST__Cpl_api.range = {0, inf}
+  ST__Cti_api.range = {0, inf}
+  ST__Cpl_api_m1.range = {0, inf}
+  ST__Cpl_api_m2.range = {0, inf}
+  ST__Cpl_api_m7.range = {0, inf}
+  GU__Cpl_api.range = {0, inf}
+  GU__Cti_api.range = {0, inf}
+  GU__Cmu_du_api.range = {0, inf}
+  GU__Cmu_jej1_api.range = {0, inf}
+  GU__Cmu_jej2_api.range = {0, inf}
+  GU__Cmu_ile1_api.range = {0, inf}
+  GU__Cmu_ile2_api.range = {0, inf}
+  GU__Cmu_cae_api.range = {0, inf}
+  GU__Cmu_asc_api.range = {0, inf}
+  GU__Cmu_tra_api.range = {0, inf}
+  GU__Cmu_des_api.range = {0, inf}
+  GU__Cmu_sig_api.range = {0, inf}
+  GU__Cmu_rec_api.range = {0, inf}
+  GU__Clumen_st_api.range = {0, inf}
+  GU__Clumen_du_api.range = {0, inf}
+  GU__Clumen_jej1_api.range = {0, inf}
+  GU__Clumen_jej2_api.range = {0, inf}
+  GU__Clumen_ile1_api.range = {0, inf}
+  GU__Clumen_ile2_api.range = {0, inf}
+  GU__Clumen_cae_api.range = {0, inf}
+  GU__Clumen_asc_api.range = {0, inf}
+  GU__Clumen_tra_api.range = {0, inf}
+  GU__Clumen_des_api.range = {0, inf}
+  GU__Clumen_sig_api.range = {0, inf}
+  GU__Clumen_rec_api.range = {0, inf}
+  GU__Asolid_du_api.range = {0, inf}
+  GU__Asolid_jej1_api.range = {0, inf}
+  GU__Asolid_jej2_api.range = {0, inf}
+  GU__Asolid_ile1_api.range = {0, inf}
+  GU__Asolid_ile2_api.range = {0, inf}
+  GU__Asolid_cae_api.range = {0, inf}
+  GU__Asolid_asc_api.range = {0, inf}
+  GU__Asolid_tra_api.range = {0, inf}
+  GU__Asolid_des_api.range = {0, inf}
+  GU__Asolid_sig_api.range = {0, inf}
+  GU__Asolid_rec_api.range = {0, inf}
+  GU__Cpl_api_m1.range = {0, inf}
+  GU__Clumen_st_api_m1.range = {0, inf}
+  GU__Clumen_du_api_m1.range = {0, inf}
+  GU__Clumen_jej1_api_m1.range = {0, inf}
+  GU__Clumen_jej2_api_m1.range = {0, inf}
+  GU__Clumen_ile1_api_m1.range = {0, inf}
+  GU__Clumen_ile2_api_m1.range = {0, inf}
+  GU__Clumen_cae_api_m1.range = {0, inf}
+  GU__Clumen_asc_api_m1.range = {0, inf}
+  GU__Clumen_tra_api_m1.range = {0, inf}
+  GU__Clumen_des_api_m1.range = {0, inf}
+  GU__Clumen_sig_api_m1.range = {0, inf}
+  GU__Clumen_rec_api_m1.range = {0, inf}
+  GU__Cpl_api_m2.range = {0, inf}
+  GU__Clumen_st_api_m2.range = {0, inf}
+  GU__Clumen_du_api_m2.range = {0, inf}
+  GU__Clumen_jej1_api_m2.range = {0, inf}
+  GU__Clumen_jej2_api_m2.range = {0, inf}
+  GU__Clumen_ile1_api_m2.range = {0, inf}
+  GU__Clumen_ile2_api_m2.range = {0, inf}
+  GU__Clumen_cae_api_m2.range = {0, inf}
+  GU__Clumen_asc_api_m2.range = {0, inf}
+  GU__Clumen_tra_api_m2.range = {0, inf}
+  GU__Clumen_des_api_m2.range = {0, inf}
+  GU__Clumen_sig_api_m2.range = {0, inf}
+  GU__Clumen_rec_api_m2.range = {0, inf}
+  GU__Cpl_api_m7.range = {0, inf}
+  GU__Clumen_st_api_m7.range = {0, inf}
+  GU__Clumen_du_api_m7.range = {0, inf}
+  GU__Clumen_jej1_api_m7.range = {0, inf}
+  GU__Clumen_jej2_api_m7.range = {0, inf}
+  GU__Clumen_ile1_api_m7.range = {0, inf}
+  GU__Clumen_ile2_api_m7.range = {0, inf}
+  GU__Clumen_cae_api_m7.range = {0, inf}
+  GU__Clumen_asc_api_m7.range = {0, inf}
+  GU__Clumen_tra_api_m7.range = {0, inf}
+  GU__Clumen_des_api_m7.range = {0, inf}
+  GU__Clumen_sig_api_m7.range = {0, inf}
+  GU__Clumen_rec_api_m7.range = {0, inf}
+  SP__Cpl_api.range = {0, inf}
+  SP__Cti_api.range = {0, inf}
+  SP__Cpl_api_m1.range = {0, inf}
+  SP__Cpl_api_m2.range = {0, inf}
+  SP__Cpl_api_m7.range = {0, inf}
+  PA__Cpl_api.range = {0, inf}
+  PA__Cti_api.range = {0, inf}
+  PA__Cpl_api_m1.range = {0, inf}
+  PA__Cpl_api_m2.range = {0, inf}
+  PA__Cpl_api_m7.range = {0, inf}
+  MU__Cpl_api.range = {0, inf}
+  MU__Cti_api.range = {0, inf}
+  MU__Cpl_api_m1.range = {0, inf}
+  MU__Cpl_api_m2.range = {0, inf}
+  MU__Cpl_api_m7.range = {0, inf}
+  SK__Cpl_api.range = {0, inf}
+  SK__Cti_api.range = {0, inf}
+  SK__Cpl_api_m1.range = {0, inf}
+  SK__Cpl_api_m2.range = {0, inf}
+  SK__Cpl_api_m7.range = {0, inf}
+  AD__Cpl_api.range = {0, inf}
+  AD__Cti_api.range = {0, inf}
+  AD__Cpl_api_m1.range = {0, inf}
+  AD__Cpl_api_m2.range = {0, inf}
+  AD__Cpl_api_m7.range = {0, inf}
+  BO__Cpl_api.range = {0, inf}
+  BO__Cti_api.range = {0, inf}
+  BO__Cpl_api_m1.range = {0, inf}
+  BO__Cpl_api_m2.range = {0, inf}
+  BO__Cpl_api_m7.range = {0, inf}
+  GO__Cpl_api.range = {0, inf}
+  GO__Cti_api.range = {0, inf}
+  GO__Cpl_api_m1.range = {0, inf}
+  GO__Cpl_api_m2.range = {0, inf}
+  GO__Cpl_api_m7.range = {0, inf}
+  BW.range = {0, inf}
+  HEIGHT.range = {0, inf}
+  f_renal_function.range = {0, inf}
+  f_cardiac_function.range = {0, inf}
+  f_shunt.range = {0, 1}
+  fcp_shunt.range = {0, inf}
+  fcp_functional_liver.range = {0, inf}
+  BW_ref.range = {0, inf}
+  HEIGHT_ref.range = {0, inf}
+  BSA_ref.range = {0, inf}
+  fage_FFM.range = {0, inf}
+  FFM_ref.range = {0, inf}
+  CO_ref.range = {0, inf}
+  GFR_ref.range = {0, inf}
+  Vblood_ref.range = {0, inf}
+  fage_HCT.range = {0, inf}
+  HCT_ref.range = {0, 1}
+  fimp_HCT.range = {0, inf}
+  Mlu_ref.range = {0, inf}
+  Mhe_ref.range = {0, inf}
+  Mbr_ref.range = {0, inf}
+  Mli_ref.range = {0, inf}
+  Mki_ref.range = {0, inf}
+  Mst_ref.range = {0, inf}
+  Msi_ref.range = {0, inf}
+  Mla_ref.range = {0, inf}
+  Msp_ref.range = {0, inf}
+  Mpa_ref.range = {0, inf}
+  Mmu_ref.range = {0, inf}
+  Msk_ref.range = {0, inf}
+  Mbo_ref.range = {0, inf}
+  Mgo_ref.range = {0, inf}
+  fage_Qbr.range = {0, inf}
+  fage_Qli.range = {0, inf}
+  fage_Qki.range = {0, inf}
+  fage_Qrest.range = {0, inf}
+  fage_Qother.range = {0, inf}
+  fQhe.range = {0, 1}
+  fQbr.range = {0, 1}
+  fQli.range = {0, 1}
+  fQki.range = {0, 1}
+  fQst.range = {0, 1}
+  fQsi.range = {0, 1}
+  fQla.range = {0, 1}
+  fQsp.range = {0, 1}
+  fQpa.range = {0, 1}
+  fQmu.range = {0, 1}
+  fQsk.range = {0, 1}
+  fQad.range = {0, 1}
+  fQbo.range = {0, 1}
+  fQgo.range = {0, 1}
+  fVar.range = {0, 1}
+  fVve.range = {0, 1}
+  fVpo.range = {0, 1}
+  BMI.range = {0, inf}
+  BSA.range = {0, inf}
+  FFM.range = {0, inf}
+  SV_tis.range = {0, inf}
+  Mbr.range = {0, inf}
+  Msk.range = {0, inf}
+  Vblood.range = {0, inf}
+  Mlu.range = {0, inf}
+  Mhe.range = {0, inf}
+  Mli.range = {0, inf}
+  Mki.range = {0, inf}
+  fimp_Mki.range = {0, inf}
+  Mst.range = {0, inf}
+  Msi.range = {0, inf}
+  Mla.range = {0, inf}
+  Msp.range = {0, inf}
+  Mpa.range = {0, inf}
+  Mmu.range = {0, inf}
+  Mbo.range = {0, inf}
+  Mgo.range = {0, inf}
+  Mlean.range = {0, inf}
+  Mad.range = {0, inf}
+  f_int_lu.range = {0, 1}
+  f_int_he.range = {0, 1}
+  f_int_br.range = {0, 1}
+  f_int_ki.range = {0, 1}
+  f_int_st.range = {0, 1}
+  f_int_si.range = {0, 1}
+  f_int_la.range = {0, 1}
+  f_int_sp.range = {0, 1}
+  f_int_pa.range = {0, 1}
+  f_int_mu.range = {0, 1}
+  f_int_sk.range = {0, 1}
+  f_int_ad.range = {0, 1}
+  f_int_bo.range = {0, 1}
+  f_int_go.range = {0, 1}
+  CO_base.range = {0, inf}
+  CO.range = {0, inf}
+  fimp_CO.range = {0, inf}
+  Qlu.range = {0, inf}
+  Qhe.range = {0, inf}
+  fimp_Qhe.range = {0, inf}
+  Qbr.range = {0, inf}
+  fimp_Qbr.range = {0, inf}
+  Qli.range = {0, inf}
+  fimp_Qli.range = {0, inf}
+  Qki.range = {0, inf}
+  fimp_Qki.range = {0, inf}
+  Qst.range = {0, inf}
+  fimp_Qst.range = {0, inf}
+  Qsi.range = {0, inf}
+  fimp_Qsi.range = {0, inf}
+  Qla.range = {0, inf}
+  fimp_Qla.range = {0, inf}
+  Qsp.range = {0, inf}
+  fimp_Qsp.range = {0, inf}
+  Qpa.range = {0, inf}
+  fimp_Qpa.range = {0, inf}
+  Qmu.range = {0, inf}
+  fimp_Qmu.range = {0, inf}
+  Qsk.range = {0, inf}
+  fimp_Qsk.range = {0, inf}
+  Qad.range = {0, inf}
+  fimp_Qad.range = {0, inf}
+  Qbo.range = {0, inf}
+  fimp_Qbo.range = {0, inf}
+  Qgo.range = {0, inf}
+  fimp_Qgo.range = {0, inf}
+  Qha.range = {0, inf}
+  Qpo.range = {0, inf}
+  Qh.range = {0, inf}
+  fage_GFR.range = {0, inf}
+  GFR_base.range = {0, inf}
+  fimp_GFR.range = {0, inf}
+  GFR.range = {0, inf}
+  CP_severity.range = {0, 3}
+  HF_severity.range = {0, 4}
+  CA_severity.range = {0, 1}
+  CKD_hepatic.range = {0, 1}
+  CKD_hepatic.externalParameter = 1
+  CKD_hepatic.externalParameter is "http://www.w3.org/2001/XMLSchema#boolean"
+  fcp_hepatic_artery_flow.range = {0, inf}
+  fcp_kidney_flow.range = {0, inf}
+  fcp_cardiac_index.range = {0, inf}
+  fcp_gfr.range = {0, inf}
+  fcp_albumin.range = {0, inf}
+  fcp_agp.range = {0, inf}
+  fcp_hematocrit.range = {0, inf}
+  fcp_cyp3a4.range = {0, inf}
+  fcp_rest_flow.range = {0, inf}
+  eGFR.range = {0, inf}
+  fckd_plasma_protein.range = {0, inf}
+  fckd_hematocrit.range = {0, inf}
+  fckd_kidney_volume.range = {0, inf}
+  fckd_kidney_flow.range = {0, inf}
+  fckd_gastric_emptying_time.range = {0, inf}
+  fckd_si_transit_time.range = {0, inf}
+  fckd_cyp3a4.range = {0, inf}
+  fhf_liver_flow.range = {0, inf}
+  fhf_kidney_flow.range = {0, inf}
+  fhf_peripheral_flow.range = {0, inf}
+  fca_albumin.range = {0, inf}
+  fca_agp.range = {0, inf}
+  fca_hematocrit.range = {0, inf}
+  fca_li_cyp3a4.range = {0, inf}
+  fimp_albumin.range = {0, inf}
+  fimp_agp.range = {0, inf}
+  fimp_plasma_protein.range = {0, inf}
+  fimp_t_stomach.range = {0, inf}
+  fimp_t_si.range = {0, inf}
+  fimp_li_cyp3a4.range = {0, inf}
+  Mr_api.range = {0, inf}
+  fu_ref_api.range = {0, 1}
+  fu_api.range = {0, 1}
+  f_reabsorbed_api.range = {0, 1}
+  Kp_api.confidenceInterval = {0.197961892413046, 0.256175884909837}
   Kp_api.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  Kp_api.standardError = 0.00764768541514242
+  Kp_api.standardError = 0.00749263023455636
   Kp_api.standardError is "standard error (Fisher information)"
-  Kp_api.distribution = lognormal(-1.48650715439273, 0.0669457113686364, 0.039, 1.97)
+  Kp_api.distribution = lognormal(-1.4920842258244, 0.0657638893928824, 0.039, 1.97)
   Kp_api.distribution is "distribution of the draws"
-  ftissue_api.confidenceInterval = {9.27647688741801, 19.7539826414842}
+  ftissue_api.confidenceInterval = {9.08200096480552, 19.1360954807106}
   ftissue_api.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  ftissue_api.standardError = 1.15686505017078
+  ftissue_api.standardError = 1.1145509898869
   ftissue_api.standardError is "standard error (Fisher information)"
-  ftissue_api.distribution = lognormal(2.56023808216544, 0.192828363365733, 0.028, 70)
+  ftissue_api.distribution = lognormal(2.53659450391384, 0.190126409033947, 0.028, 70)
   ftissue_api.distribution is "distribution of the draws"
-  fu_ref_api_m1.confidenceInterval = {0.0293547984638956, 0.055768099994709}
+  Vti_total_ref_api.range = {0, inf}
+  BP_api.range = {0, inf}
+  Mr_api_m1.range = {0, inf}
+  fu_ref_api_m1.confidenceInterval = {0.0290514249639808, 0.0549889222822833}
   fu_ref_api_m1.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  fu_ref_api_m1.standardError = 0.00328547238197893
+  fu_ref_api_m1.standardError = 0.00323161034946901
   fu_ref_api_m1.standardError is "standard error (Fisher information)"
-  fu_ref_api_m1.distribution = lognormal(-3.17655459160319, 0.163713721853562, 0.001, 1)
+  fu_ref_api_m1.distribution = lognormal(-3.18868730603964, 0.162774475122612, 0.001, 1)
   fu_ref_api_m1.distribution is "distribution of the draws"
+  fu_api_m1.range = {0, 1}
+  f_reabsorbed_api_m1.range = {0, 1}
+  Kp_api_m1.range = {0, inf}
+  BP_api_m1.range = {0, inf}
+  Mr_api_m2.range = {0, inf}
+  fu_ref_api_m2.range = {0, 1}
+  fu_api_m2.range = {0, 1}
+  BP_api_m2.range = {0, inf}
+  Mr_api_m7.range = {0, inf}
   fu_ref_api_m7.confidenceInterval = {0.001, 1}
   fu_ref_api_m7.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  fu_ref_api_m7.standardError = 0.000309258334541648
+  fu_ref_api_m7.standardError = 0.000311397040498022
   fu_ref_api_m7.standardError is "standard error (Fisher information)"
   fu_ref_api_m7.distribution = uniform(0.001, 1)
   fu_ref_api_m7.distribution is "distribution of the draws"
-  ka_api.confidenceInterval = {1.90720973351101, 4.15744869145175}
+  fu_api_m7.range = {0, 1}
+  f_reabsorbed_api_m7.range = {0, 1}
+  Kp_api_m7.range = {0, inf}
+  BP_api_m7.range = {0, inf}
+  k_bile.range = {0, inf}
+  ka_api.confidenceInterval = {1.84084076446512, 3.82921406980355}
   ka_api.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  ka_api.standardError = 0.234309462419511
+  ka_api.standardError = 0.211843347026436
   ka_api.standardError is "standard error (Fisher information)"
-  ka_api.distribution = lognormal(1.02095962030077, 0.198794543041781, 0.00179337696954378, 17.9337696954378)
+  ka_api.distribution = lognormal(0.966766358587231, 0.186849651253782, 0.00179337696954378, 17.9337696954378)
   ka_api.distribution is "distribution of the draws"
-  fabs_api.confidenceInterval = {0.591724495874778, 0.797596532959614}
+  ka_api_m1.range = {0, inf}
+  ka_api_m2.range = {0, inf}
+  ka_api_m7.range = {0, inf}
+  fabs_api.confidenceInterval = {0.616861398363112, 0.826030299446653}
   fabs_api.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  fabs_api.standardError = 0.0259405539517901
+  fabs_api.standardError = 0.0266760857502868
   fabs_api.standardError is "standard error (Fisher information)"
-  fabs_api.distribution = lognormal(-0.381302835007239, 0.0761651046091442, 0.01, 1)
+  fabs_api.distribution = lognormal(-0.341506575835339, 0.0744878723805394, 0.01, 1)
   fabs_api.distribution is "distribution of the draws"
-  Ka_dis_api.confidenceInterval = {0.871853686812311, 1.3919794051527}
+  f_ka_colon_api.range = {0, inf}
+  f_ka_ile2_api.range = {0, inf}
+  FED.range = {0, 1}
+  IVDOSE_api.range = {0, inf}
+  Ri_api.range = {0, inf}
+  ti_api.range = {0, inf}
+  Kiv_api.range = {0, inf}
+  PODOSE_api.range = {0, inf}
+  Ka_dis_api.confidenceInterval = {0.826877717030781, 1.30368063923493}
   Ka_dis_api.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  Ka_dis_api.standardError = 0.0689994593792039
+  Ka_dis_api.standardError = 0.0627040124067321
   Ka_dis_api.standardError is "standard error (Fisher information)"
-  Ka_dis_api.distribution = lognormal(0.0790749463492176, 0.119354342694219, 0.05, 10)
+  Ka_dis_api.distribution = lognormal(0.0206504793384532, 0.116147538106362, 0.05, 10)
   Ka_dis_api.distribution is "distribution of the draws"
-  D50_dis_api.confidenceInterval = {6.34020150509026, 12.801145886763}
+  D50_dis_api.confidenceInterval = {6.67389519315826, 13.2981998019166}
   D50_dis_api.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  D50_dis_api.standardError = 0.823581980947563
+  D50_dis_api.standardError = 0.839158439042795
   D50_dis_api.standardError is "standard error (Fisher information)"
-  D50_dis_api.distribution = lognormal(2.20779056989704, 0.179244145245251, 1, 500)
+  D50_dis_api.distribution = lognormal(2.25165995162317, 0.175876955345005, 1, 500)
   D50_dis_api.distribution is "distribution of the draws"
-  LI__API2M_k.confidenceInterval = {0.0596108710646892, 0.0976616630415151}
+  SOLDOSE_api.range = {0, inf}
+  Ka_sol_api.range = {0, inf}
+  w_arm_sk.range = {0, 1}
+  w_arm_mu.range = {0, 1}
+  Car_free_api.range = {0, inf}
+  Car_blood_api.range = {0, inf}
+  Cve_free_api.range = {0, inf}
+  Cve_blood_api.range = {0, inf}
+  Cpo_free_api.range = {0, inf}
+  Cpo_blood_api.range = {0, inf}
+  Chv_api.range = {0, inf}
+  Cout_li_api.range = {0, inf}
+  Chv_free_api.range = {0, inf}
+  Chv_blood_api.range = {0, inf}
+  Carm_api.range = {0, inf}
+  Cout_sk_api.range = {0, inf}
+  Cout_mu_api.range = {0, inf}
+  Carm_free_api.range = {0, inf}
+  Carm_blood_api.range = {0, inf}
+  Car_free_api_m1.range = {0, inf}
+  Car_blood_api_m1.range = {0, inf}
+  Cve_free_api_m1.range = {0, inf}
+  Cve_blood_api_m1.range = {0, inf}
+  Cpo_free_api_m1.range = {0, inf}
+  Cpo_blood_api_m1.range = {0, inf}
+  Chv_api_m1.range = {0, inf}
+  Cout_li_api_m1.range = {0, inf}
+  Chv_free_api_m1.range = {0, inf}
+  Chv_blood_api_m1.range = {0, inf}
+  Carm_api_m1.range = {0, inf}
+  Cout_sk_api_m1.range = {0, inf}
+  Cout_mu_api_m1.range = {0, inf}
+  Carm_free_api_m1.range = {0, inf}
+  Carm_blood_api_m1.range = {0, inf}
+  Car_free_api_m2.range = {0, inf}
+  Car_blood_api_m2.range = {0, inf}
+  Cve_free_api_m2.range = {0, inf}
+  Cve_blood_api_m2.range = {0, inf}
+  Cpo_free_api_m2.range = {0, inf}
+  Cpo_blood_api_m2.range = {0, inf}
+  Chv_api_m2.range = {0, inf}
+  Cout_li_api_m2.range = {0, inf}
+  Chv_free_api_m2.range = {0, inf}
+  Chv_blood_api_m2.range = {0, inf}
+  Carm_api_m2.range = {0, inf}
+  Cout_sk_api_m2.range = {0, inf}
+  Cout_mu_api_m2.range = {0, inf}
+  Carm_free_api_m2.range = {0, inf}
+  Carm_blood_api_m2.range = {0, inf}
+  Car_free_api_m7.range = {0, inf}
+  Car_blood_api_m7.range = {0, inf}
+  Cve_free_api_m7.range = {0, inf}
+  Cve_blood_api_m7.range = {0, inf}
+  Cpo_free_api_m7.range = {0, inf}
+  Cpo_blood_api_m7.range = {0, inf}
+  Chv_api_m7.range = {0, inf}
+  Cout_li_api_m7.range = {0, inf}
+  Chv_free_api_m7.range = {0, inf}
+  Chv_blood_api_m7.range = {0, inf}
+  Carm_api_m7.range = {0, inf}
+  Cout_sk_api_m7.range = {0, inf}
+  Cout_mu_api_m7.range = {0, inf}
+  Carm_free_api_m7.range = {0, inf}
+  Carm_blood_api_m7.range = {0, inf}
+  Cout_lu_api.range = {0, inf}
+  LU__PS_api.range = {0, inf}
+  LU__Cu_ti_api.range = {0, inf}
+  Cout_lu_api_m1.range = {0, inf}
+  Cout_lu_api_m2.range = {0, inf}
+  Cout_lu_api_m7.range = {0, inf}
+  Cout_he_api.range = {0, inf}
+  HE__PS_api.range = {0, inf}
+  HE__Cu_ti_api.range = {0, inf}
+  Cout_he_api_m1.range = {0, inf}
+  Cout_he_api_m2.range = {0, inf}
+  Cout_he_api_m7.range = {0, inf}
+  Cout_br_api.range = {0, inf}
+  BR__PS_api.range = {0, inf}
+  BR__Cu_ti_api.range = {0, inf}
+  Cout_br_api_m1.range = {0, inf}
+  Cout_br_api_m2.range = {0, inf}
+  Cout_br_api_m7.range = {0, inf}
+  LI__kps_api.range = {0, inf}
+  LI__PS_api.range = {0, inf}
+  LI__Cu_ti_api.range = {0, inf}
+  LI__f_water_int.range = {0, 1}
+  LI__f_water_pls.range = {0, 1}
+  LI__r_protein_int_pls.range = {0, inf}
+  LI__K_int_pls_api_m1.range = {0, inf}
+  LI__K_cell_pls_api_m1.range = {0, inf}
+  LI__k_vas.range = {0, inf}
+  LI__PS_vas.range = {0, inf}
+  LI__kps_api_m1.range = {0, inf}
+  LI__PS_api_m1.range = {0, inf}
+  LI__Cu_is_api_m1.range = {0, inf}
+  LI__Cu_ic_api_m1.range = {0, inf}
+  LI__K_int_pls_api_m2.range = {0, inf}
+  LI__K_cell_pls_api_m2.range = {0, inf}
+  LI__PS_api_m2.range = {0, inf}
+  LI__Cu_is_api_m2.range = {0, inf}
+  LI__Cu_ic_api_m2.range = {0, inf}
+  LI__K_int_pls_api_m7.range = {0, inf}
+  LI__K_cell_pls_api_m7.range = {0, inf}
+  LI__kps_api_m7.range = {0, inf}
+  LI__PS_api_m7.range = {0, inf}
+  LI__Cu_is_api_m7.range = {0, inf}
+  LI__Cu_ic_api_m7.range = {0, inf}
+  LI__f_cyp3a4.range = {0, inf}
+  LI__f_sult1a1.range = {0, inf}
+  LI__API2M_k.confidenceInterval = {0.0580870144983417, 0.0943481841732974}
   LI__API2M_k.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  LI__API2M_k.standardError = 0.0050106450083398
+  LI__API2M_k.standardError = 0.0047871600470917
   LI__API2M_k.standardError is "standard error (Fisher information)"
-  LI__API2M_k.distribution = lognormal(-2.54117969066303, 0.125938826789963, 0.005, 1)
+  LI__API2M_k.distribution = lognormal(-2.57163002396287, 0.123739490506511, 0.005, 1)
   LI__API2M_k.distribution is "distribution of the draws"
-  LI__M22M1_k.confidenceInterval = {0.00409639464428507, 0.00825198342510734}
+  LI__M22M1_k.confidenceInterval = {0.00413363275345757, 0.00831260399486272}
   LI__M22M1_k.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  LI__M22M1_k.standardError = 0.000490608599569758
+  LI__M22M1_k.standardError = 0.000493985384584399
   LI__M22M1_k.standardError is "standard error (Fisher information)"
-  LI__M22M1_k.distribution = lognormal(-5.17024373684511, 0.178663067368045, 0.0001, 0.1)
+  LI__M22M1_k.distribution = lognormal(-5.16199303050318, 0.178221717440383, 0.0001, 0.1)
   LI__M22M1_k.distribution is "distribution of the draws"
-  LI__M1EXBI_k.confidenceInterval = {0.0213288468791685, 0.0612782518749679}
+  LI__M1EXBI_k.confidenceInterval = {0.0214262180098416, 0.0611222596347938}
   LI__M1EXBI_k.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  LI__M1EXBI_k.standardError = 0.0048046352847982
+  LI__M1EXBI_k.standardError = 0.00477710449436876
   LI__M1EXBI_k.standardError is "standard error (Fisher information)"
-  LI__M1EXBI_k.distribution = lognormal(-3.29050015183143, 0.269230592110261, 0.0018194621464793, 18.194621464793)
+  LI__M1EXBI_k.distribution = lognormal(-3.28982744815044, 0.267418383731989, 0.0018194621464793, 18.194621464793)
   LI__M1EXBI_k.distribution is "distribution of the draws"
-  LI__M7EXBI_k.confidenceInterval = {0.0766957543821106, 0.215402028486275}
+  LI__M2EXBI_k.range = {0, inf}
+  LI__M7EXBI_k.confidenceInterval = {0.0766844548534851, 0.215495473214039}
   LI__M7EXBI_k.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  LI__M7EXBI_k.standardError = 0.0164300250487894
+  LI__M7EXBI_k.standardError = 0.0164274046949207
   LI__M7EXBI_k.standardError is "standard error (Fisher information)"
-  LI__M7EXBI_k.distribution = lognormal(-2.02280534331404, 0.263438470512595, 0.00589704957994614, 58.9704957994614)
+  LI__M7EXBI_k.distribution = lognormal(-2.02286821552274, 0.263586703208629, 0.00589704957994614, 58.9704957994614)
   LI__M7EXBI_k.distribution is "distribution of the draws"
-  GU__APISEC_k.confidenceInterval = {0.0944433424053552, 0.531040304030238}
+  Cout_ki_api.range = {0, inf}
+  KI__PS_api.range = {0, inf}
+  KI__Cu_ti_api.range = {0, inf}
+  Cout_ki_api_m1.range = {0, inf}
+  Cout_ki_api_m2.range = {0, inf}
+  Cout_ki_api_m7.range = {0, inf}
+  Rurine_api.range = {0, inf}
+  Rurine_api_m1.range = {0, inf}
+  Rurine_api_m7.range = {0, inf}
+  Cout_st_api.range = {0, inf}
+  ST__PS_api.range = {0, inf}
+  ST__Cu_ti_api.range = {0, inf}
+  Cout_st_api_m1.range = {0, inf}
+  Cout_st_api_m2.range = {0, inf}
+  Cout_st_api_m7.range = {0, inf}
+  GU__Vmu_total.range = {0, inf}
+  GU__T_st.range = {0, inf}
+  GU__T_du.range = {0, inf}
+  GU__f_area_du.range = {0, inf}
+  GU__T_jej1.range = {0, inf}
+  GU__f_area_jej1.range = {0, inf}
+  GU__T_jej2.range = {0, inf}
+  GU__f_area_jej2.range = {0, inf}
+  GU__T_ile1.range = {0, inf}
+  GU__f_area_ile1.range = {0, inf}
+  GU__T_ile2.range = {0, inf}
+  GU__f_area_ile2.range = {0, inf}
+  GU__T_cae.range = {0, inf}
+  GU__f_area_cae.range = {0, inf}
+  GU__T_asc.range = {0, inf}
+  GU__f_area_asc.range = {0, inf}
+  GU__T_tra.range = {0, inf}
+  GU__f_area_tra.range = {0, inf}
+  GU__T_des.range = {0, inf}
+  GU__f_area_des.range = {0, inf}
+  GU__T_sig.range = {0, inf}
+  GU__f_area_sig.range = {0, inf}
+  GU__T_rec.range = {0, inf}
+  GU__f_area_rec.range = {0, inf}
+  GU__T_st_fed.range = {0, inf}
+  GU__f_mucosa_flow.range = {0, inf}
+  GU__Qmu_du.range = {0, inf}
+  GU__Qmu_jej1.range = {0, inf}
+  GU__Qmu_jej2.range = {0, inf}
+  GU__Qmu_ile1.range = {0, inf}
+  GU__Qmu_ile2.range = {0, inf}
+  GU__Qmu_cae.range = {0, inf}
+  GU__Qmu_asc.range = {0, inf}
+  GU__Qmu_tra.range = {0, inf}
+  GU__Qmu_des.range = {0, inf}
+  GU__Qmu_sig.range = {0, inf}
+  GU__Qmu_rec.range = {0, inf}
+  GU__Qmu_total.range = {0, inf}
+  GU__Qgu.range = {0, inf}
+  GU__Qgu_wall.range = {0, inf}
+  Cout_si_api.range = {0, inf}
+  GU__PS_api.range = {0, inf}
+  GU__Cu_ti_api.range = {0, inf}
+  GU__K_mu_api.range = {0, inf}
+  GU__Cu_mu_du_api.range = {0, inf}
+  GU__Cu_mu_jej1_api.range = {0, inf}
+  GU__Cu_mu_jej2_api.range = {0, inf}
+  GU__Cu_mu_ile1_api.range = {0, inf}
+  GU__Cu_mu_ile2_api.range = {0, inf}
+  GU__Cu_mu_cae_api.range = {0, inf}
+  GU__Cu_mu_asc_api.range = {0, inf}
+  GU__Cu_mu_tra_api.range = {0, inf}
+  GU__Cu_mu_des_api.range = {0, inf}
+  GU__Cu_mu_sig_api.range = {0, inf}
+  GU__Cu_mu_rec_api.range = {0, inf}
+  GU__kdis_api.range = {0, inf}
+  Cout_si_api_m1.range = {0, inf}
+  Cout_si_api_m2.range = {0, inf}
+  Cout_si_api_m7.range = {0, inf}
+  GU__f_abcb1.range = {0, inf}
+  GU__w_uniform_du.range = {0, 1}
+  GU__APISEC_k.confidenceInterval = {0.121820231093484, 0.585884782697047}
   GU__APISEC_k.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  GU__APISEC_k.standardError = 0.0538334465667073
+  GU__APISEC_k.standardError = 0.0577284913697996
   GU__APISEC_k.standardError is "standard error (Fisher information)"
-  GU__APISEC_k.distribution = lognormal(-1.3113458430473, 0.440527946094984, 0.000960995501261378, 9.60995501261378)
+  GU__APISEC_k.distribution = lognormal(-1.18616935417458, 0.40066468661203, 0.000960995501261378, 9.60995501261378)
   GU__APISEC_k.distribution is "distribution of the draws"
-  COAG__slope_api_INR.confidenceInterval = {432.131625076595, 538.532419746152}
+  GU__w_uniform_jej1.range = {0, 1}
+  GU__w_uniform_jej2.range = {0, 1}
+  GU__w_uniform_ile1.range = {0, 1}
+  GU__w_uniform_ile2.range = {0, 1}
+  T_st_eff.range = {0, inf}
+  Rabs_api.range = {0, inf}
+  Reff_api.range = {0, inf}
+  Rfeces_api.range = {0, inf}
+  GU__Aabs_api.range = {0, inf}
+  GU__Aapp_api.range = {0, inf}
+  Fa_api.range = {0, inf}
+  Cout_sp_api.range = {0, inf}
+  SP__PS_api.range = {0, inf}
+  SP__Cu_ti_api.range = {0, inf}
+  Cout_sp_api_m1.range = {0, inf}
+  Cout_sp_api_m2.range = {0, inf}
+  Cout_sp_api_m7.range = {0, inf}
+  Cout_pa_api.range = {0, inf}
+  PA__PS_api.range = {0, inf}
+  PA__Cu_ti_api.range = {0, inf}
+  Cout_pa_api_m1.range = {0, inf}
+  Cout_pa_api_m2.range = {0, inf}
+  Cout_pa_api_m7.range = {0, inf}
+  MU__PS_api.range = {0, inf}
+  MU__Cu_ti_api.range = {0, inf}
+  SK__PS_api.range = {0, inf}
+  SK__Cu_ti_api.range = {0, inf}
+  Cout_ad_api.range = {0, inf}
+  AD__PS_api.range = {0, inf}
+  AD__Cu_ti_api.range = {0, inf}
+  Cout_ad_api_m1.range = {0, inf}
+  Cout_ad_api_m2.range = {0, inf}
+  Cout_ad_api_m7.range = {0, inf}
+  Cout_bo_api.range = {0, inf}
+  BO__PS_api.range = {0, inf}
+  BO__Cu_ti_api.range = {0, inf}
+  Cout_bo_api_m1.range = {0, inf}
+  Cout_bo_api_m2.range = {0, inf}
+  Cout_bo_api_m7.range = {0, inf}
+  Cout_go_api.range = {0, inf}
+  GO__PS_api.range = {0, inf}
+  GO__Cu_ti_api.range = {0, inf}
+  Cout_go_api_m1.range = {0, inf}
+  Cout_go_api_m2.range = {0, inf}
+  Cout_go_api_m7.range = {0, inf}
+  COAG__slope_api_INR.confidenceInterval = {428.340377479422, 533.800684725881}
   COAG__slope_api_INR.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  COAG__slope_api_INR.standardError = 13.7105641078333
+  COAG__slope_api_INR.standardError = 13.506699404168
   COAG__slope_api_INR.standardError is "standard error (Fisher information)"
-  COAG__slope_api_INR.distribution = lognormal(6.18494440782882, 0.0561534474119679, 10, 100000)
+  COAG__slope_api_INR.distribution = lognormal(6.17631665739414, 0.0561501046552776, 10, 100000)
   COAG__slope_api_INR.distribution is "distribution of the draws"
-  COAG__slope_api_PT.confidenceInterval = {10, 3675.39689733532}
+  COAG__slope_api_PT.confidenceInterval = {10, 3645.62568534647}
   COAG__slope_api_PT.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  COAG__slope_api_PT.standardError = 692.737970001424
+  COAG__slope_api_PT.standardError = 683.419731333597
   COAG__slope_api_PT.standardError is "standard error (Fisher information)"
-  COAG__slope_api_PT.distribution = lognormal(6.88226464869288, 0.677130685495182, 10, 100000)
+  COAG__slope_api_PT.distribution = lognormal(6.87417041563653, 0.67711084506192, 10, 100000)
   COAG__slope_api_PT.distribution is "distribution of the draws"
-  COAG__Emax_aPTT.confidenceInterval = {0.233848082303744, 0.726947719233365}
+  COAG__Emax_aPTT.confidenceInterval = {0.235285230035225, 0.745051172200504}
   COAG__Emax_aPTT.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  COAG__Emax_aPTT.standardError = 0.0467621736134168
+  COAG__Emax_aPTT.standardError = 0.0476247328745136
   COAG__Emax_aPTT.standardError is "standard error (Fisher information)"
-  COAG__Emax_aPTT.distribution = lognormal(-1.02259839739178, 0.289337683568185, 0.05, 5)
+  COAG__Emax_aPTT.distribution = lognormal(-1.01252807996742, 0.294049888071414, 0.05, 5)
   COAG__Emax_aPTT.distribution is "distribution of the draws"
-  COAG__EC50_api_aPTT.confidenceInterval = {0.000327842391043164, 0.00203476993279284}
+  COAG__EC50_api_aPTT.confidenceInterval = {0.000335920801160276, 0.00212124288588419}
   COAG__EC50_api_aPTT.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  COAG__EC50_api_aPTT.standardError = 0.000156027067467954
+  COAG__EC50_api_aPTT.standardError = 0.000160770542404602
   COAG__EC50_api_aPTT.standardError is "standard error (Fisher information)"
-  COAG__EC50_api_aPTT.distribution = lognormal(-7.23535703799631, 0.465724133953356, 0.0001, 0.01)
+  COAG__EC50_api_aPTT.distribution = lognormal(-7.20754921248932, 0.470131608538508, 0.0001, 0.01)
   COAG__EC50_api_aPTT.distribution is "distribution of the draws"
-  COAG__Emax_mPT.confidenceInterval = {2.821385716705, 10}
+  COAG__Emax_mPT.confidenceInterval = {2.83555978406784, 10}
   COAG__Emax_mPT.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  COAG__Emax_mPT.standardError = 1.63089106904516
+  COAG__Emax_mPT.standardError = 1.65883483091659
   COAG__Emax_mPT.standardError is "standard error (Fisher information)"
-  COAG__Emax_mPT.distribution = lognormal(1.8006675385016, 0.389517047947309, 0.1, 10)
+  COAG__Emax_mPT.distribution = lognormal(1.8115571850684, 0.392516300682526, 0.1, 10)
   COAG__Emax_mPT.distribution is "distribution of the draws"
-  COAG__EC50_api_mPT.confidenceInterval = {0.000633056019361722, 0.00399115316630744}
+  COAG__EC50_api_mPT.confidenceInterval = {0.000643041860369542, 0.0040228589151296}
   COAG__EC50_api_mPT.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  COAG__EC50_api_mPT.standardError = 0.000663385798919467
+  COAG__EC50_api_mPT.standardError = 0.000680030327191922
   COAG__EC50_api_mPT.standardError is "standard error (Fisher information)"
-  COAG__EC50_api_mPT.distribution = lognormal(-6.25950323540543, 0.46972204089796, 1e-5, 0.01)
+  COAG__EC50_api_mPT.distribution = lognormal(-6.23791654259155, 0.467747951607276, 1e-5, 0.01)
   COAG__EC50_api_mPT.distribution is "distribution of the draws"
-  COAG__antiXa_slope.confidenceInterval = {5023.97780575166, 5833.71362989979}
+  COAG__antiXa_slope.confidenceInterval = {4998.57506187427, 5801.69838818197}
   COAG__antiXa_slope.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  COAG__antiXa_slope.standardError = 104.321366899174
+  COAG__antiXa_slope.standardError = 103.097462376038
   COAG__antiXa_slope.standardError is "standard error (Fisher information)"
-  COAG__antiXa_slope.distribution = lognormal(8.59958154506503, 0.0381210505654644, 500, 50000)
+  COAG__antiXa_slope.distribution = lognormal(8.59409538311608, 0.0380103453989378, 500, 50000)
   COAG__antiXa_slope.distribution is "distribution of the draws"
-  COAG__antiXa_gram_slope.confidenceInterval = {381044.830255299, 478785.055812511}
+  COAG__antiXa_gram_slope.confidenceInterval = {379068.58548721, 476434.902809701}
   COAG__antiXa_gram_slope.confidenceInterval is "95 % confidence interval (profile likelihood)"
-  COAG__antiXa_gram_slope.standardError = 12566.4182813782
+  COAG__antiXa_gram_slope.standardError = 12431.3102725942
   COAG__antiXa_gram_slope.standardError is "standard error (Fisher information)"
-  COAG__antiXa_gram_slope.distribution = lognormal(12.9715798580564, 0.0582497255887496, 200000, 1000000)
+  COAG__antiXa_gram_slope.distribution = lognormal(12.9666936256795, 0.0583209556932103, 200000, 1000000)
   COAG__antiXa_gram_slope.distribution is "distribution of the draws"
 end
 

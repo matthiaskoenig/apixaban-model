@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figure 4: the effect of renal impairment on apixaban</title>
+<style>
+body { font-family: sans-serif; max-width: 1500px; margin: 2em auto; padding: 0 1em;
+  line-height: 1.5; color: #1f2328; }
+nav a { margin-right: 1em; }
+figure { margin: 1em 0 3em; }
+figure img, figure svg { width: 100%; height: auto; background: #fff; }
+/* the script of the figures draws an interactive SVG in place of the image */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: #59636e; font-size: 0.95em; margin-top: 0.5em; }
+figcaption p { margin: 0.4em 0; }
+.source { color: #59636e; }
+</style>
+<script src="figures.js" defer></script>
+</head>
+<body>
+<nav><a href="index.html">all figures</a> <a href="Fig4_renal_impairment.svg">SVG</a> <a href="Fig4_renal_impairment.png">PNG</a> <a href="Fig4_renal_impairment.json">JSON</a></nav>
+<h1>Figure 4: the effect of renal impairment on apixaban</h1>
+<p class="source">The figures of the results of Myshkina M, Babaeva M, Nguyen LC, Bedón S, Metternich J, Elias M, König M. An Open and Reproducible Digital Twin for Personalised Anticoagulant Therapy: Modelling Apixaban Pharmacokinetics and Pharmacodynamics. Preprints.org 2026, 202605.0249 v1, <a href="https://www.preprints.org/manuscript/202605.0249/v1">doi:10.20944/preprints202605.0249.v1</a>, drawn with the current model.</p>
+<figure data-figure="Fig4_renal_impairment" data-figure-spec-src="Fig4_renal_impairment.spec.js"><img src="Fig4_renal_impairment.svg" alt="Figure 4: the effect of renal impairment on apixaban" width="2016" height="2160"><figcaption><p>B: the AUC, Cmax, tmax, half-life and renal clearance of apixaban and the maximal INR, PT and aPTT relative to their baselines after a single oral dose of 5 mg over the renal function of the model (`f_renal_function`, the GFR relative to the healthy GFR, 0.1 to 2; the colours of the classes of renal impairment of pkpdsim at their renal functions, 1 the default), with the means of the studies at the renal function of their class, scaled to 5 mg. C: the studies in renal impairment, the simulations (lines) with their data (markers): Metze2021, the first dose of 5 mg twice daily in patients with a creatinine clearance of 66 ml/min (the individuals and their mean); VandenBosch2021, 2.5 and 5 mg in patients with end stage renal disease dosed after a dialysis; Chang2016, 10 mg in normal renal function and mild, moderate and severe renal impairment, plasma and urine; Wang2016, 5 mg in healthy subjects and in patients with end stage renal disease on hemodialysis: plasma, urine, INR, PT, aPTT and the anti-factor Xa activity over time and against the plasma concentration.</p><p>Panel A of the preprint, a drawing, is not reproduced. Differences to the preprint: the model is the current one (the library of pkpdsim, the refits of 2026-12-09); the renal function of a class is that of the classes of renal impairment of pkpdsim (the limits of the GFR relative to the healthy GFR of the build), the groups of mostly women (Chang2016 normal and mild, VandenBosch2021 2.5 mg) run on the female build; the scan ends at a renal function of 2 (the preprint scanned up to 10); the model has no dialysis, the patients of Wang2016 are simulated with the GFR of end stage renal disease, which overestimates their urinary excretion (3 of 8 patients anuric); the INR and the anti-factor Xa activity against the plasma concentration of Chang2016 are not shown, its individual values are not part of the curated data of the model.</p></figcaption></figure>
+</body>
+</html>

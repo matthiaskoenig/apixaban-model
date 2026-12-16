@@ -3,18 +3,18 @@
     "model": "apixaban",
     "title": "Apixaban PBPK/PD model",
     "fits": [
-      "PK_20261031_104725__64222",
-      "PD_20261104_193909__02221"
+      "PK_20261209_022217__2152a",
+      "PD_20261209_023047__ed100"
     ],
     "versions": {
-      "sbmlsim": "0.23.0",
-      "sbmlutils": "0.17.2",
-      "libroadrunner": "2.11.1.dev670",
-      "pkpdsim": "0.25.0"
+      "sbmlsim": "0.80.0",
+      "sbmlutils": "0.23.0",
+      "sbmlsim-core": "0.92.1",
+      "pkpdsim": "0.67.0"
     },
-    "commit": "a509edcd580b633b6b713e855daa67ef5780c9d1",
+    "commit": "2302502652d6fba284bc6106fb152ec7bcfe797e",
     "dirty": null,
-    "date": "2026-11-13T09:44:21+01:00",
+    "date": "2026-12-16T11:18:28+01:00",
     "lock": null
   },
   "contexts": [
@@ -160,7 +160,7 @@
       "acceptance": [
         {
           "name": "within_2fold",
-          "value": 85.52437223042836,
+          "value": 85.96750369276218,
           "limit": ">= 70",
           "met": true
         }
@@ -178,28 +178,28 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.",
           "step": null
         },
         {
           "id": "discretization_error",
           "name": "Discretization error",
           "status": "assessed",
-          "statement": "Largest relative difference 9.4e-06 of 1427 decisive predictions with the tolerances of the fits divided by 100, at Frost2013.fm_apixaban_D25 at 5760, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 8.8e-06 of 1427 decisive predictions with the tolerances of the fits divided by 100, at Frost2013.fm_apixaban_D25 at 5760, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "numerical_solver_error",
           "name": "Numerical solver error",
           "status": "assessed",
-          "statement": "Largest relative difference 2.3e-05 of 1427 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2013.fm_apixaban_D25 at 5760, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 2.2e-05 of 1427 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2013.fm_apixaban_D25 at 5760, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "use_error",
           "name": "Use error",
           "status": "assessed",
-          "statement": "The variants are valid SBML with consistent units and the 1427 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.",
+          "statement": "The variants are valid SBML with consistent units and the 1427 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.",
           "step": null
         },
         {
@@ -267,7 +267,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 1427,
-          "max_difference": 9.350170847722753e-06,
+          "max_difference": 8.839301172102348e-06,
           "at": "Frost2013.fm_apixaban_D25 at 5760",
           "acceptance_changed": false,
           "passed": true,
@@ -277,7 +277,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 1427,
-          "max_difference": 2.3194975673775084e-05,
+          "max_difference": 2.2381949507230526e-05,
           "at": "Frost2013.fm_apixaban_D25 at 5760",
           "acceptance_changed": false,
           "passed": true,
@@ -307,8 +307,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 6.376843497690743e-15,
-          "at": "male Ri_api",
+          "max_difference": 4.6232115358257884e-15,
+          "at": "male IVDOSE_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -317,8 +317,8 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 340,
-          "max_difference": 6.508043397713572e-31,
-          "at": "female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api",
+          "max_difference": 1.32182445460892e-32,
+          "at": "male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -347,8 +347,8 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.0010959648895738944,
-          "at": "female PODOSE_api twice the dose: GU__Asolid_sig_api",
+          "max_difference": 0.0010502008948460719,
+          "at": "male PODOSE_api twice the dose: GU__Asolid_rec_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -356,7 +356,7 @@
         {
           "check": "plausibility",
           "factor": "use_error",
-          "n_points": 1509,
+          "n_points": 1519,
           "max_difference": null,
           "at": "",
           "acceptance_changed": null,
@@ -471,7 +471,7 @@
       "acceptance": [
         {
           "name": "within_2fold",
-          "value": 87.67772511848341,
+          "value": 89.0995260663507,
           "limit": ">= 70",
           "met": true
         }
@@ -489,28 +489,28 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.",
           "step": null
         },
         {
           "id": "discretization_error",
           "name": "Discretization error",
           "status": "assessed",
-          "statement": "Largest relative difference 4.8e-06 of 217 decisive predictions with the tolerances of the fits divided by 100, at Kreutz2017.fm_PO_api_apixaban at 3600, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 4.7e-06 of 217 decisive predictions with the tolerances of the fits divided by 100, at Kreutz2017.fm_PO_api_apixaban at 3600, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "numerical_solver_error",
           "name": "Numerical solver error",
           "status": "assessed",
-          "statement": "Largest relative difference 6.4e-06 of 217 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Kreutz2017.fm_PO_api_apixaban at 3600, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 6.3e-06 of 217 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Kreutz2017.fm_PO_api_apixaban at 3600, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "use_error",
           "name": "Use error",
           "status": "assessed",
-          "statement": "The variants are valid SBML with consistent units and the 217 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.",
+          "statement": "The variants are valid SBML with consistent units and the 217 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.",
           "step": null
         },
         {
@@ -578,7 +578,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 217,
-          "max_difference": 4.761060192154298e-06,
+          "max_difference": 4.730537931126911e-06,
           "at": "Kreutz2017.fm_PO_api_apixaban at 3600",
           "acceptance_changed": false,
           "passed": true,
@@ -588,7 +588,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 217,
-          "max_difference": 6.444537214601146e-06,
+          "max_difference": 6.265409279183269e-06,
           "at": "Kreutz2017.fm_PO_api_apixaban at 3600",
           "acceptance_changed": false,
           "passed": true,
@@ -618,8 +618,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 6.376843497690743e-15,
-          "at": "male Ri_api",
+          "max_difference": 4.6232115358257884e-15,
+          "at": "male IVDOSE_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -628,8 +628,8 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 340,
-          "max_difference": 6.508043397713572e-31,
-          "at": "female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api",
+          "max_difference": 1.32182445460892e-32,
+          "at": "male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -658,8 +658,8 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.0010959648895738944,
-          "at": "female PODOSE_api twice the dose: GU__Asolid_sig_api",
+          "max_difference": 0.0010502008948460719,
+          "at": "male PODOSE_api twice the dose: GU__Asolid_rec_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -667,7 +667,7 @@
         {
           "check": "plausibility",
           "factor": "use_error",
-          "n_points": 1509,
+          "n_points": 1519,
           "max_difference": null,
           "at": "",
           "acceptance_changed": null,
@@ -789,13 +789,13 @@
       "acceptance": [
         {
           "name": "within_2fold",
-          "value": 73.05699481865285,
+          "value": 74.61139896373057,
           "limit": ">= 80",
           "met": false
         },
         {
           "name": "GMFE",
-          "value": 1.7938564577470746,
+          "value": 1.7568841380860432,
           "limit": "<= 1.5",
           "met": false
         }
@@ -813,14 +813,14 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.",
           "step": null
         },
         {
           "id": "discretization_error",
           "name": "Discretization error",
           "status": "assessed",
-          "statement": "Largest relative difference 5.3e-06 of 219 decisive predictions with the tolerances of the fits divided by 100, at Chang2016.fm_apixaban_moderate at 5760, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 5.5e-06 of 219 decisive predictions with the tolerances of the fits divided by 100, at Chang2016.fm_apixaban_severe at 2880, acceptance unchanged: passed.",
           "step": null
         },
         {
@@ -834,7 +834,7 @@
           "id": "use_error",
           "name": "Use error",
           "status": "assessed",
-          "statement": "The variants are valid SBML with consistent units and the 219 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.",
+          "statement": "The variants are valid SBML with consistent units and the 219 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.",
           "step": null
         },
         {
@@ -902,8 +902,8 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 219,
-          "max_difference": 5.318811260823637e-06,
-          "at": "Chang2016.fm_apixaban_moderate at 5760",
+          "max_difference": 5.45629811562326e-06,
+          "at": "Chang2016.fm_apixaban_severe at 2880",
           "acceptance_changed": false,
           "passed": true,
           "problems": []
@@ -912,7 +912,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 219,
-          "max_difference": 1.6462284274585692e-05,
+          "max_difference": 1.5698180295419973e-05,
           "at": "Frost2015.fm_apixaban_elderly_male at 5760",
           "acceptance_changed": false,
           "passed": true,
@@ -942,8 +942,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 6.376843497690743e-15,
-          "at": "male Ri_api",
+          "max_difference": 4.6232115358257884e-15,
+          "at": "male IVDOSE_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -952,8 +952,8 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 340,
-          "max_difference": 6.508043397713572e-31,
-          "at": "female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api",
+          "max_difference": 1.32182445460892e-32,
+          "at": "male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -982,8 +982,8 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.0010959648895738944,
-          "at": "female PODOSE_api twice the dose: GU__Asolid_sig_api",
+          "max_difference": 0.0010502008948460719,
+          "at": "male PODOSE_api twice the dose: GU__Asolid_rec_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -991,7 +991,7 @@
         {
           "check": "plausibility",
           "factor": "use_error",
-          "n_points": 1509,
+          "n_points": 1519,
           "max_difference": null,
           "at": "",
           "acceptance_changed": null,
@@ -1125,7 +1125,7 @@
         },
         {
           "name": "GMFE",
-          "value": 1.4209481655401874,
+          "value": 1.4038249568000192,
           "limit": "<= 1.5",
           "met": true
         }
@@ -1143,28 +1143,28 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.",
           "step": null
         },
         {
           "id": "discretization_error",
           "name": "Discretization error",
           "status": "assessed",
-          "statement": "Largest relative difference 2.2e-05 of 223 decisive predictions with the tolerances of the fits divided by 100, at Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 1.9e-05 of 223 decisive predictions with the tolerances of the fits divided by 100, at Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "numerical_solver_error",
           "name": "Numerical solver error",
           "status": "assessed",
-          "statement": "Largest relative difference 2.9e-05 of 223 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 2.5e-05 of 223 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "use_error",
           "name": "Use error",
           "status": "assessed",
-          "statement": "The variants are valid SBML with consistent units and the 223 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.",
+          "statement": "The variants are valid SBML with consistent units and the 223 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.",
           "step": null
         },
         {
@@ -1232,7 +1232,7 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 223,
-          "max_difference": 2.2451766951970214e-05,
+          "max_difference": 1.8944964067943566e-05,
           "at": "Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440",
           "acceptance_changed": false,
           "passed": true,
@@ -1242,7 +1242,7 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 223,
-          "max_difference": 2.861992789225707e-05,
+          "max_difference": 2.4659883793988235e-05,
           "at": "Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440",
           "acceptance_changed": false,
           "passed": true,
@@ -1272,8 +1272,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 6.376843497690743e-15,
-          "at": "male Ri_api",
+          "max_difference": 4.6232115358257884e-15,
+          "at": "male IVDOSE_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1282,8 +1282,8 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 340,
-          "max_difference": 6.508043397713572e-31,
-          "at": "female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api",
+          "max_difference": 1.32182445460892e-32,
+          "at": "male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1312,8 +1312,8 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.0010959648895738944,
-          "at": "female PODOSE_api twice the dose: GU__Asolid_sig_api",
+          "max_difference": 0.0010502008948460719,
+          "at": "male PODOSE_api twice the dose: GU__Asolid_rec_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1321,7 +1321,7 @@
         {
           "check": "plausibility",
           "factor": "use_error",
-          "n_points": 1509,
+          "n_points": 1519,
           "max_difference": null,
           "at": "",
           "acceptance_changed": null,
@@ -1505,28 +1505,28 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.",
           "step": null
         },
         {
           "id": "discretization_error",
           "name": "Discretization error",
           "status": "assessed",
-          "statement": "Largest relative difference 1.7e-07 of 352 decisive predictions with the tolerances of the fits divided by 100, at Frost2015.fm_mPT_elderly at 1440, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 1.8e-07 of 352 decisive predictions with the tolerances of the fits divided by 100, at Frost2013a.fm_API10_mPT at 10080, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "numerical_solver_error",
           "name": "Numerical solver error",
           "status": "assessed",
-          "statement": "Largest relative difference 3e-07 of 352 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2015.fm_mPT_elderly at 1440, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 3.1e-07 of 352 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2013a.fm_API10_mPT at 10080, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "use_error",
           "name": "Use error",
           "status": "assessed",
-          "statement": "The variants are valid SBML with consistent units and the 352 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.",
+          "statement": "The variants are valid SBML with consistent units and the 352 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.",
           "step": null
         },
         {
@@ -1594,8 +1594,8 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 352,
-          "max_difference": 1.7286773686007295e-07,
-          "at": "Frost2015.fm_mPT_elderly at 1440",
+          "max_difference": 1.8373635429573307e-07,
+          "at": "Frost2013a.fm_API10_mPT at 10080",
           "acceptance_changed": false,
           "passed": true,
           "problems": []
@@ -1604,8 +1604,8 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 352,
-          "max_difference": 3.046530960018181e-07,
-          "at": "Frost2015.fm_mPT_elderly at 1440",
+          "max_difference": 3.1070265947239097e-07,
+          "at": "Frost2013a.fm_API10_mPT at 10080",
           "acceptance_changed": false,
           "passed": true,
           "problems": []
@@ -1634,8 +1634,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 6.376843497690743e-15,
-          "at": "male Ri_api",
+          "max_difference": 4.6232115358257884e-15,
+          "at": "male IVDOSE_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1644,8 +1644,8 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 340,
-          "max_difference": 6.508043397713572e-31,
-          "at": "female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api",
+          "max_difference": 1.32182445460892e-32,
+          "at": "male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1674,8 +1674,8 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.0010959648895738944,
-          "at": "female PODOSE_api twice the dose: GU__Asolid_sig_api",
+          "max_difference": 0.0010502008948460719,
+          "at": "male PODOSE_api twice the dose: GU__Asolid_rec_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1683,7 +1683,7 @@
         {
           "check": "plausibility",
           "factor": "use_error",
-          "n_points": 1509,
+          "n_points": 1519,
           "max_difference": null,
           "at": "",
           "acceptance_changed": null,
@@ -1816,28 +1816,28 @@
           "id": "numerical_code_verification",
           "name": "Numerical code verification",
           "status": "assessed",
-          "statement": "sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.",
+          "statement": "sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.",
           "step": null
         },
         {
           "id": "discretization_error",
           "name": "Discretization error",
           "status": "assessed",
-          "statement": "Largest relative difference 4.7e-06 of 65 decisive predictions with the tolerances of the fits divided by 100, at Frost2014.fm_mAPI_antiXa_activity at 2880, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 3.6e-06 of 65 decisive predictions with the tolerances of the fits divided by 100, at Frost2015.fm_antiXa_activity_gram_elderly1 at 5760, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "numerical_solver_error",
           "name": "Numerical solver error",
           "status": "assessed",
-          "statement": "Largest relative difference 1.7e-05 of 65 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2015.fm_antiXa_activity_gram_elderly1 at 5760, acceptance unchanged: passed.",
+          "statement": "Largest relative difference 1.6e-05 of 65 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2015.fm_antiXa_activity_elderly at 5760, acceptance unchanged: passed.",
           "step": null
         },
         {
           "id": "use_error",
           "name": "Use error",
           "status": "assessed",
-          "statement": "The variants are valid SBML with consistent units and the 65 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.",
+          "statement": "The variants are valid SBML with consistent units and the 65 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.",
           "step": null
         },
         {
@@ -1905,8 +1905,8 @@
           "check": "tolerances",
           "factor": "discretization_error",
           "n_points": 65,
-          "max_difference": 4.687786689287711e-06,
-          "at": "Frost2014.fm_mAPI_antiXa_activity at 2880",
+          "max_difference": 3.576605994665126e-06,
+          "at": "Frost2015.fm_antiXa_activity_gram_elderly1 at 5760",
           "acceptance_changed": false,
           "passed": true,
           "problems": []
@@ -1915,8 +1915,8 @@
           "check": "integrator",
           "factor": "numerical_solver_error",
           "n_points": 65,
-          "max_difference": 1.6786533535858426e-05,
-          "at": "Frost2015.fm_antiXa_activity_gram_elderly1 at 5760",
+          "max_difference": 1.5914910349112615e-05,
+          "at": "Frost2015.fm_antiXa_activity_elderly at 5760",
           "acceptance_changed": false,
           "passed": true,
           "problems": []
@@ -1945,8 +1945,8 @@
           "check": "mass_balance",
           "factor": "numerical_code_verification",
           "n_points": 10,
-          "max_difference": 6.376843497690743e-15,
-          "at": "male Ri_api",
+          "max_difference": 4.6232115358257884e-15,
+          "at": "male IVDOSE_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1955,8 +1955,8 @@
           "check": "non_negativity",
           "factor": "numerical_code_verification",
           "n_points": 340,
-          "max_difference": 6.508043397713572e-31,
-          "at": "female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api",
+          "max_difference": 1.32182445460892e-32,
+          "at": "male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1985,8 +1985,8 @@
           "check": "superposition",
           "factor": "numerical_code_verification",
           "n_points": 8,
-          "max_difference": 0.0010959648895738944,
-          "at": "female PODOSE_api twice the dose: GU__Asolid_sig_api",
+          "max_difference": 0.0010502008948460719,
+          "at": "male PODOSE_api twice the dose: GU__Asolid_rec_api",
           "acceptance_changed": null,
           "passed": true,
           "problems": []
@@ -1994,7 +1994,7 @@
         {
           "check": "plausibility",
           "factor": "use_error",
-          "n_points": 1509,
+          "n_points": 1519,
           "max_difference": null,
           "at": "",
           "acceptance_changed": null,
@@ -2093,11 +2093,11 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.5652977590082828,
-        "AFE": 0.7112590883771849,
-        "within_1.25fold": 50.3954802259887,
-        "within_1.5fold": 69.6045197740113,
-        "within_2fold": 81.01694915254237,
+        "GMFE": 1.5364150760795878,
+        "AFE": 0.7286163526674735,
+        "within_1.25fold": 51.9774011299435,
+        "within_1.5fold": 70.28248587570621,
+        "within_2fold": 81.69491525423729,
         "within_1sd": 73.58916478555305,
         "within_2sd": 95.03386004514672
       }
@@ -2114,13 +2114,13 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.2205415603665362,
-        "AFE": 0.8844715520084161,
+        "GMFE": 1.2162535477822436,
+        "AFE": 0.886927934551165,
         "within_1.25fold": 79.53091684434968,
-        "within_1.5fold": 87.20682302771856,
+        "within_1.5fold": 87.63326226012794,
         "within_2fold": 94.02985074626866,
         "within_1sd": 82.91457286432161,
-        "within_2sd": 95.97989949748744
+        "within_2sd": 96.4824120603015
       }
     },
     {
@@ -2135,13 +2135,13 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.438201661782985,
-        "AFE": 0.777229653861316,
-        "within_1.25fold": 39.81042654028436,
-        "within_1.5fold": 67.77251184834124,
-        "within_2fold": 87.67772511848341,
-        "within_1sd": 53.125,
-        "within_2sd": 89.375
+        "GMFE": 1.4190744378369056,
+        "AFE": 0.7906005045100721,
+        "within_1.25fold": 40.758293838862556,
+        "within_1.5fold": 68.72037914691943,
+        "within_2fold": 89.0995260663507,
+        "within_1sd": 53.75,
+        "within_2sd": 88.125
       }
     },
     {
@@ -2156,8 +2156,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.3993626887008908,
-        "AFE": 0.71461102119877,
+        "GMFE": 1.3775791827549324,
+        "AFE": 0.7259110855610957,
         "within_1.25fold": 50.0,
         "within_1.5fold": 68.18181818181817,
         "within_2fold": 90.9090909090909,
@@ -2177,12 +2177,12 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.82587145835208,
-        "AFE": 0.6391541300281799,
-        "within_1.25fold": 28.78787878787879,
-        "within_1.5fold": 52.27272727272727,
-        "within_2fold": 73.48484848484848,
-        "within_1sd": 48.529411764705884,
+        "GMFE": 1.7960824465100627,
+        "AFE": 0.6537442421258046,
+        "within_1.25fold": 29.545454545454547,
+        "within_1.5fold": 53.03030303030303,
+        "within_2fold": 75.75757575757575,
+        "within_1sd": 52.94117647058824,
         "within_2sd": 94.11764705882352
       }
     },
@@ -2198,13 +2198,13 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.8716470508909482,
-        "AFE": 0.5363933331196465,
-        "within_1.25fold": 35.483870967741936,
+        "GMFE": 1.8197420005059621,
+        "AFE": 0.5520652663227374,
+        "within_1.25fold": 41.935483870967744,
         "within_1.5fold": 61.29032258064516,
         "within_2fold": 67.74193548387096,
         "within_1sd": 60.0,
-        "within_2sd": 90.0
+        "within_2sd": 96.66666666666667
       }
     },
     {
@@ -2219,10 +2219,10 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.5883047315595478,
-        "AFE": 0.637002588085311,
-        "within_1.25fold": 40.0,
-        "within_1.5fold": 66.66666666666666,
+        "GMFE": 1.537452439533018,
+        "AFE": 0.6576184347091012,
+        "within_1.25fold": 43.333333333333336,
+        "within_1.5fold": 63.33333333333333,
         "within_2fold": 76.66666666666667,
         "within_1sd": 92.85714285714286,
         "within_2sd": 100.0
@@ -2240,13 +2240,13 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.4209481655401874,
-        "AFE": 0.77212584550697,
-        "within_1.25fold": 51.92307692307693,
+        "GMFE": 1.4038249568000192,
+        "AFE": 0.78958089792205,
+        "within_1.25fold": 52.88461538461539,
         "within_1.5fold": 66.34615384615384,
         "within_2fold": 84.61538461538461,
-        "within_1sd": 61.142857142857146,
-        "within_2sd": 91.42857142857143
+        "within_1sd": 62.28571428571429,
+        "within_2sd": 93.14285714285714
       }
     },
     {
@@ -2261,8 +2261,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.0570191634689123,
-        "AFE": 1.0011354407598447,
+        "GMFE": 1.0569521686747108,
+        "AFE": 1.001737583776209,
         "within_1.25fold": 95.9375,
         "within_1.5fold": 100.0,
         "within_2fold": 100.0,
@@ -2282,8 +2282,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.0842693579288967,
-        "AFE": 0.9288101075936257,
+        "GMFE": 1.084437979317951,
+        "AFE": 0.9282315482938484,
         "within_1.25fold": 100.0,
         "within_1.5fold": 100.0,
         "within_2fold": 100.0,
@@ -2303,8 +2303,8 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.0532883749283684,
-        "AFE": 1.00819051681827,
+        "GMFE": 1.052946520996645,
+        "AFE": 1.0080225415379587,
         "within_1.25fold": 98.22222222222223,
         "within_1.5fold": 99.55555555555556,
         "within_2fold": 100.0,
@@ -2324,10 +2324,10 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 2.011528117235764,
-        "AFE": 0.49749819784363375,
+        "GMFE": 1.9694309534181562,
+        "AFE": 0.5082567053768785,
         "within_1.25fold": 21.21212121212121,
-        "within_1.5fold": 39.39393939393939,
+        "within_1.5fold": 45.45454545454545,
         "within_2fold": 63.63636363636363,
         "within_1sd": 0.0,
         "within_2sd": 62.5
@@ -2345,9 +2345,9 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 2.063773017461957,
-        "AFE": 0.5092384376095402,
-        "within_1.25fold": 36.666666666666664,
+        "GMFE": 2.01276527982893,
+        "AFE": 0.5214996263212651,
+        "within_1.25fold": 33.33333333333333,
         "within_1.5fold": 56.666666666666664,
         "within_2fold": 63.33333333333333,
         "within_1sd": 53.333333333333336,
@@ -2366,13 +2366,13 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.8287054997289744,
-        "AFE": 0.571963689851718,
+        "GMFE": 1.7927728264940042,
+        "AFE": 0.5819602102941457,
         "within_1.25fold": 32.857142857142854,
-        "within_1.5fold": 55.714285714285715,
+        "within_1.5fold": 57.14285714285714,
         "within_2fold": 75.71428571428571,
-        "within_1sd": 67.16417910447761,
-        "within_2sd": 95.52238805970148
+        "within_1sd": 68.65671641791045,
+        "within_2sd": 97.01492537313433
       }
     }
   ],
@@ -2839,12 +2839,12 @@
       "outliers_dropped": 0,
       "limitation_subtracted": 0,
       "metrics": {
-        "GMFE": 1.8535144023279393,
-        "AFE": 0.6079741910464102,
-        "within_1.25fold": 46.71916010498688,
-        "within_1.5fold": 57.21784776902887,
-        "within_2fold": 74.01574803149606,
-        "within_1sd": 73.08970099667775,
+        "GMFE": 1.8199672167813843,
+        "AFE": 0.6214883079620049,
+        "within_1.25fold": 46.45669291338583,
+        "within_1.5fold": 56.95538057742782,
+        "within_2fold": 74.2782152230971,
+        "within_1sd": 72.75747508305648,
         "within_2sd": 91.0299003322259
       }
     }
@@ -2889,8 +2889,8 @@
           "factor": "numerical_code_verification",
           "status": "passed",
           "cases": 10,
-          "largest": 6.376843497690743e-15,
-          "at": "male Ri_api",
+          "largest": 4.6232115358257884e-15,
+          "at": "male IVDOSE_api",
           "problems": [],
           "statement": "The amounts of the substances, of their sinks and doses change by the infusion and the flows of the reactions which read no dose alone, at most 1e-06 of the largest term."
         },
@@ -2900,8 +2900,8 @@
           "factor": "numerical_code_verification",
           "status": "passed",
           "cases": 340,
-          "largest": 6.508043397713572e-31,
-          "at": "female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api",
+          "largest": 1.32182445460892e-32,
+          "at": "male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api",
           "problems": [],
           "statement": "No species becomes negative beyond 1e-06 of its largest value."
         },
@@ -2933,28 +2933,17 @@
           "factor": "numerical_code_verification",
           "status": "passed",
           "cases": 8,
-          "largest": 0.0010959648895738944,
-          "at": "female PODOSE_api twice the dose: GU__Asolid_sig_api",
+          "largest": 0.0010502008948460719,
+          "at": "male PODOSE_api twice the dose: GU__Asolid_rec_api",
           "problems": [],
           "statement": "Twice a dose of 0.01 mg gives twice the response, and two doses at 0 and 720 min the sum of their responses, within 0.01 of the largest response."
-        },
-        {
-          "check": "cross_simulator",
-          "label": "second simulator",
-          "factor": "numerical_code_verification",
-          "status": "not_applicable",
-          "cases": 0,
-          "largest": null,
-          "at": "",
-          "problems": [],
-          "statement": "AMICI is not installed, install sbmlsim with the extra 'amici'."
         },
         {
           "check": "plausibility",
           "label": "plausibility of the values",
           "factor": "use_error",
           "status": "passed",
-          "cases": 1509,
+          "cases": 1519,
           "largest": null,
           "at": "",
           "problems": [],
@@ -2980,11 +2969,11 @@
             "substance": "api",
             "amount": 0.02176278563656148,
             "parts": {
-              "body": 0.00554576447598383,
-              "urine": 0.0074809177353909635,
-              "feces": 0.008736103425186551
+              "body": 0.005473300561773998,
+              "urine": 0.007407394922018717,
+              "feces": 0.008882090152768666
             },
-            "imbalance": 6.217422410248474e-15
+            "imbalance": 4.6232115358257884e-15
           },
           {
             "build": "male",
@@ -2992,11 +2981,11 @@
             "substance": "api",
             "amount": 0.02176278563656148,
             "parts": {
-              "body": 0.005660241251474393,
-              "urine": 0.007477978855688469,
-              "feces": 0.008624565529398479
+              "body": 0.005587956824582853,
+              "urine": 0.007404412856607625,
+              "feces": 0.008770415955370937
             },
-            "imbalance": 6.376843497690743e-15
+            "imbalance": 3.0290006614031027e-15
           },
           {
             "build": "male",
@@ -3004,11 +2993,11 @@
             "substance": "api",
             "amount": 0.02176278563656148,
             "parts": {
-              "body": 0.004159292510068192,
-              "urine": 0.0038334823068966973,
-              "feces": 0.013770010819596522
+              "body": 0.004271896174562741,
+              "urine": 0.0038730800447354936,
+              "feces": 0.013617809417263226
             },
-            "imbalance": 3.1884217488453714e-15
+            "imbalance": 9.565265246536114e-16
           },
           {
             "build": "male",
@@ -3016,11 +3005,11 @@
             "substance": "api",
             "amount": 0.02176278563656148,
             "parts": {
-              "body": 0.003847086267026699,
-              "urine": 0.0047685594259474,
-              "feces": 0.013147139943587316
+              "body": 0.003953393702658814,
+              "urine": 0.004896387042303619,
+              "feces": 0.012913004891599088
             },
-            "imbalance": 3.0290006614030984e-15
+            "imbalance": 1.913053049307217e-15
           },
           {
             "build": "female",
@@ -3028,11 +3017,11 @@
             "substance": "api",
             "amount": 0.02176278563656148,
             "parts": {
-              "body": 0.007902966516208327,
-              "urine": 0.007393802078393837,
-              "feces": 0.006466017041959299
+              "body": 0.007852029031559413,
+              "urine": 0.007326565363894759,
+              "feces": 0.006584191241107259
             },
-            "imbalance": 7.971054372113422e-16
+            "imbalance": 2.231895224191757e-15
           },
           {
             "build": "female",
@@ -3040,11 +3029,11 @@
             "substance": "api",
             "amount": 0.02176278563656148,
             "parts": {
-              "body": 0.008008944524945797,
-              "urine": 0.007390556177458372,
-              "feces": 0.0063632849341572805
+              "body": 0.007958821858886016,
+              "urine": 0.007323218085699389,
+              "feces": 0.006480745691976047
             },
-            "imbalance": 1.434789786980413e-15
+            "imbalance": 1.2753686995381485e-15
           },
           {
             "build": "female",
@@ -3052,11 +3041,11 @@
             "substance": "api",
             "amount": 0.02176278563656148,
             "parts": {
-              "body": 0.0065285273789125325,
-              "urine": 0.003819502549261671,
-              "feces": 0.011414755708387295
+              "body": 0.006759396804742666,
+              "urine": 0.003864398371621847,
+              "feces": 0.011138990460196967
             },
-            "imbalance": 7.971054372113422e-16
+            "imbalance": 0.0
           },
           {
             "build": "female",
@@ -3064,15 +3053,15 @@
             "substance": "api",
             "amount": 0.02176278563656148,
             "parts": {
-              "body": 0.005498595772896059,
-              "urine": 0.004720030655495969,
-              "feces": 0.01154415920816946
+              "body": 0.005690772373553057,
+              "urine": 0.00485084302823384,
+              "feces": 0.011221170234774553
             },
-            "imbalance": 4.782632623268055e-16
+            "imbalance": 1.4347897869804128e-15
           }
         ]
       },
-      "settings": "roadrunner CVODE BDF, rtol 1e-10, atol 1e-16; every simulation from 0 to 2880 on a grid of 288 intervals. The model starts at its steady state, which is checked. Second simulators: amici, a compilation longer than 900 s is not compared. The time in min, 48 h on a grid of 10 min; a dose of 10 mg, an infusion over 60 min; the superposition of 0.01 mg at 0 and 720 min."
+      "settings": "sbmlsim-core CVODE BDF, rtol 1e-10, atol 1e-16; every simulation from 0 to 2880 on a grid of 288 intervals. The model starts at its steady state, which is checked. The time in min, 48 h on a grid of 10 min; a dose of 10 mg, an infusion over 60 min; the superposition of 0.01 mg at 0 and 720 min."
     }
   },
   "cross_validations": [],

@@ -1,47 +1,67 @@
 """Sensitivity analysis of the apixaban model.
 
 The outputs are the pharmacokinetic parameters of apixaban and its metabolites
-M1 and M7 in the plasma of the arm vein after a single oral dose (the
-non-compartmental analysis of `pkpdutils`) and the maxima of the
-pharmacodynamics. The parameters are a list (`PARAMETER_IDS`): the covariates
-and the impairments of the individual, the fitted parameters, the activities
-of CYP3A4 and of the intestinal efflux, the fraction unbound of apixaban and
-the reference physiology of the library, with bounds of +-15 % around their
-value (a severity, 0 in the healthy individual, from 0 to 15 % of its scale).
-A model of the library has hundreds of parameters, most of them initial
-assignments of the covariates, which an analysis of all constant parameters
-would vary as well. The values which initial assignments read change before
-the simulation, as every scan of sbmlsim does. The analyses are run as a
-script, the local analysis by default:
+M1 and M7 in the plasma of the arm vein after a single oral dose of 5 mg, the
+dose of the label (the non-compartmental analysis of `pkpdutils`), over 28
+days, long enough for the terminal phase of M7 (`END_DAYS`), and the maxima of
+the pharmacodynamics. The parameters are a list
+(`PARAMETER_IDS`): the covariates and the impairments of the individual, the
+fitted parameters, the activities of CYP3A4 and of the intestinal efflux, the
+fraction unbound of apixaban and the reference physiology of the library, with
+bounds of +-15 % around their value (a severity, 0 in the healthy individual,
+from 0 to 15 % of its scale). A model of the library has hundreds of
+parameters, most of them initial assignments of the covariates, which an
+analysis of all constant parameters would vary as well. The values which
+initial assignments read change before the simulation, as every scan of
+sbmlsim does.
 
-    python -m pkdb_models.models.apixaban.sensitivity.sensitivity_analysis
-    python -m pkdb_models.models.apixaban.sensitivity.sensitivity_analysis local sampling
+The analyses are two, and both are global over the seven groups: `sampling`,
+the Latin hypercube with the correlations of its points, and `chaos`, the
+indices of a polynomial chaos expansion fitted on such a hypercube, which
+gives the first order and total indices of the 31 parameters it varies over
+the groups from 4096 points, instead of the 143360 simulations of the
+Saltelli design of the Sobol analysis this model ran for its control (33
+parameters, 4096 samples; the expansion takes the points of the 37
+parameters of lenvatinib, twice those of the 22 of HCTZ; `quality.tsv` of a
+run carries the leave-one-out error of every output, so an output the points
+do not support is visible). A local analysis of one parameter at a time says
+nothing about the interactions of the parameters of this model and the FAST
+and Sobol designs cost an order of magnitude more than the expansion for the
+same indices, so the model runs neither. Both analyses are the default; the
+model object declares the runner (`sensitivities`), which the command of
+pkpdsim runs:
 
-The analyses run on `sbmlsim.sensitivity.runner.SensitivityRunner`, which writes the
-table of the parameters into `results/sensitivity` of the model and the tables
-and figures of an analysis into `results/sensitivity/<analysis>`. The groups
-are the control and the classes of renal and hepatic impairment of the base
-experiment (`renal_map`, `cirrhosis_map`). An analysis does not vary a
-parameter which one of its groups sets (`pkpdsim.sensitivity.free_parameters`):
-`sampling`, over the seven groups, leaves out `f_renal_function` and
-`CP_severity`. The environment variable `PKPDSIM_SENSITIVITY_N` replaces the
-numbers of samples of the global analyses for a quick run, see
-`pkpdsim.sensitivity.sample_size`.
+    run_sensitivity pkdb_models.models.apixaban
+    run_sensitivity pkdb_models.models.apixaban sampling --workers 8
+
+The analyses run on `sbmlsim.sensitivity.runner.SensitivityRunner`, which
+writes the table of the parameters into `results/sensitivity` of the model and
+the tables and figures of an analysis into `results/sensitivity/<analysis>`.
+The groups are the control and the classes of renal and hepatic impairment of
+the base experiment (`renal_map`, `cirrhosis_map`). An analysis does not vary
+a parameter which one of its groups sets
+(`sbmlsim.sensitivity.parameters.free_parameters`): both, over the seven groups,
+leave out `f_renal_function` and `CP_severity`. The environment variable
+`SBMLSIM_SENSITIVITY_N` replaces the numbers of samples of the global analyses
+for a quick run, see `sbmlsim.sensitivity.runner.sample_size`.
+
+The model without apixaban is stationary, so the simulation of a group starts
+with the dose.
 """
 
 from collections.abc import Mapping
 from typing import NamedTuple
 
-from pkpdsim.sensitivity import NonzeroLocalAnalysis, library_parameters, pk_observables
+from pkpdsim.sensitivity import library_parameters, pk_observables
+from pkpdutils import NCAOptions
 from sbmlsim import Q
 from sbmlsim.sensitivity.parameters import SensitivityParameter
 from sbmlsim.sensitivity.runner import (
-    FastAnalysis,
+    ChaosAnalysis,
     SamplingAnalysis,
     SensitivityGroup,
     SensitivityOutput,
     SensitivityRunner,
-    SobolAnalysis,
 )
 from sbmlsim.simulation import Formula, Simulation
 
@@ -51,8 +71,18 @@ from pkdb_models.models.apixaban.experiments.base_experiment import (
 )
 from pkdb_models.models.apixaban.fitting.parameters import parameters_pd, parameters_pk
 
-#: oral dose of the analysis [mg]
+#: oral dose of apixaban of the analysis [mg], the dose of the label
 DOSE_API = 5
+#: the days after the dose, long enough for the terminal phase of M7 (a
+#: half-life of about 100 hr in the control, 147 hr in severe renal impairment
+#: and 175 hr in severe cirrhosis): after 28 days 1 to 7 % of the AUC∞ of M7
+#: is extrapolated in the groups, after 5 days 46 to 65 %
+END_DAYS = 28
+#: the limit of quantification of the non-compartmental analysis relative to
+#: the maximum of every curve, as in the scans of HCTZ, so that the noise of
+#: the integrator is not the terminal phase: apixaban and M1 fall below 1e-20
+#: of their maximum within the 28 days
+NCA_OPTIONS = NCAOptions(lloq_relative=1e-6)
 #: fraction of the bounds of a parameter relative to its value
 BOUNDS_FRACTION = 0.15
 
@@ -148,6 +178,7 @@ OBSERVABLES = [
             s.outputs,
             dose=s.dose,
             route="oral" if s.dose else None,
+            options=NCA_OPTIONS,
             per_dose_mass=PK_PER_DOSE_MASS,
             mr="Mr_api",
             pk_id=s.pk_id,
@@ -163,7 +194,7 @@ OBSERVABLES = [
 def sensitivity_simulation(changes: Mapping[str, float]) -> Simulation:
     """Get the simulation of a group: a single oral dose of apixaban."""
     return Simulation(
-        end=5 * 24 * 60,
+        end=END_DAYS * 24 * 60,
         time_unit="min",
         preinit_changes={"PODOSE_api": Q(DOSE_API, "mg"), **changes},
     )
@@ -191,16 +222,17 @@ SENSITIVITY_GROUPS: list[SensitivityGroup] = [
     *(
         SensitivityGroup(
             uid,
-            f"{name} ({uid})",
+            f"{name} (CPT {cpt})",
             sensitivity_simulation(
                 {"CP_severity": ApixabanSimulationExperiment.cirrhosis_map[name]}
             ),
             ApixabanSimulationExperiment.cirrhosis_colors[name],
         )
-        for uid, name in [
-            ("CPT A", "Mild cirrhosis"),
-            ("CPT B", "Moderate cirrhosis"),
-            ("CPT C", "Severe cirrhosis"),
+        # the ids without a space, which name the folders and files of a group
+        for uid, cpt, name in [
+            ("cptA", "A", "Mild cirrhosis"),
+            ("cptB", "B", "Moderate cirrhosis"),
+            ("cptC", "C", "Severe cirrhosis"),
         ]
     ),
 ]
@@ -270,7 +302,7 @@ def sensitivity_parameters() -> list[SensitivityParameter]:
     )
 
 
-#: the analyses of the script, with their groups and numbers of samples
+#: the analyses of the model, with their groups and numbers of samples
 SENSITIVITY = SensitivityRunner(
     project=MODEL,
     out=MODEL.results_dir / "sensitivity",
@@ -278,14 +310,8 @@ SENSITIVITY = SensitivityRunner(
     outputs=OUTPUTS,
     observables=OBSERVABLES,
     analyses={
-        "local": NonzeroLocalAnalysis(groups=SENSITIVITY_GROUPS[:1], delta=0.01),
         "sampling": SamplingAnalysis(groups=SENSITIVITY_GROUPS, n=1000),
-        "fast": FastAnalysis(groups=SENSITIVITY_GROUPS[:1], n=1000),
-        "sobol": SobolAnalysis(groups=SENSITIVITY_GROUPS[:1], n=4096),
+        "chaos": ChaosAnalysis(groups=SENSITIVITY_GROUPS, n=4096),
     },
-    default=("local",),
+    default=("sampling", "chaos"),
 )
-
-
-if __name__ == "__main__":
-    SENSITIVITY.main()

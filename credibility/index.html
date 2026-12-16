@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Credibility of Apixaban PBPK/PD model</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxzdHlsZT4udjB7ZmlsbDojMWQyMDI0fS52MXtmaWxsOiM0YTUxNTd9LnYye2ZpbGw6I2QyNDYyYX1AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKXsudjB7ZmlsbDojZWNlZWYwfS52MXtmaWxsOiNhYWIyYjl9LnYye2ZpbGw6I2U1NTUzYX19PC9zdHlsZT48cGF0aCBjbGFzcz0idjEiIGQ9Ik0wIDEgTDMgMSBMMyAyIEwwIDIgWiIvPjxwYXRoIGNsYXNzPSJ2MiIgZD0iTTggMSBMOCAyIEwzIDIgTDMgMSBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTUgMSBMMTUgMiBMOCAyIEw4IDEgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTAgMCBMMyAwIEwzIDMgTDAgMyBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTEgMCBMMTEgMyBMOCAzIEw4IDAgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTEyIDAgTDE1IDAgTDE1IDMgTDEyIDMgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTExIDUgTDExIDYgTDAgNiBMMCA1IFoiLz48cGF0aCBjbGFzcz0idjIiIGQ9Ik0xNSA1IEwxNSA2IEwxMSA2IEwxMSA1IFoiLz48cGF0aCBjbGFzcz0idjAiIGQ9Ik0zIDQgTDMgNyBMMCA3IEwwIDQgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTQgNCBMNyA0IEw3IDcgTDQgNyBaIi8+PHBhdGggY2xhc3M9InYwIiBkPSJNMTEgNyBMOCA3IEw4IDQgTDExIDQgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTcgOSBMNyAxMCBMMCAxMCBMMCA5IFoiLz48cGF0aCBjbGFzcz0idjIiIGQ9Ik0xMiA5IEwxMiAxMCBMNyAxMCBMNyA5IFoiLz48cGF0aCBjbGFzcz0idjEiIGQ9Ik0xNSA5IEwxNSAxMCBMMTIgMTAgTDEyIDkgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTAgMTEgTDAgOCBMMyA4IEwzIDExIFoiLz48cGF0aCBjbGFzcz0idjAiIGQ9Ik00IDExIEw0IDggTDcgOCBMNyAxMSBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTUgOCBMMTUgMTEgTDEyIDExIEwxMiA4IFoiLz48cGF0aCBjbGFzcz0idjEiIGQ9Ik0wIDEzIEwzIDEzIEwzIDE0IEwwIDE0IFoiLz48cGF0aCBjbGFzcz0idjIiIGQ9Ik04IDEzIEw4IDE0IEwzIDE0IEwzIDEzIFoiLz48cGF0aCBjbGFzcz0idjEiIGQ9Ik0xNSAxMyBMMTUgMTQgTDggMTQgTDggMTMgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTMgMTUgTDAgMTUgTDAgMTIgTDMgMTIgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTggMTUgTDggMTIgTDExIDEyIEwxMSAxNSBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTIgMTUgTDEyIDEyIEwxNSAxMiBMMTUgMTUgWiIvPjwvc3ZnPgo=">
 <style>
 :root {
   --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
@@ -130,10 +131,33 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -154,10 +178,13 @@ td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; t
 }
 
 figure { margin: 0; }
-figure img {
+figure img, figure svg {
   width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
   border-radius: 8px; cursor: zoom-in;
 }
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
 figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
 
 .mapping { }
@@ -181,7 +208,7 @@ pre.code {
   display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
 }
 #lightbox.open { display: flex; }
-#lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
 footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
 </style>
 <style>
@@ -626,10 +653,10 @@ td.status .soft { font-size: 12.5px; }
         <tbody>
         <tr>
           <td>pharmacokinetics</td>
-<td class="num">1.57</td><td class="num">0.711</td><td class="num">50.4</td><td class="num">69.6</td><td class="num">81</td><td class="num">73.6</td><td class="num">95</td>        </tr>
+<td class="num">1.54</td><td class="num">0.729</td><td class="num">52</td><td class="num">70.3</td><td class="num">81.7</td><td class="num">73.6</td><td class="num">95</td>        </tr>
         <tr>
           <td>pharmacodynamics</td>
-<td class="num">1.22</td><td class="num">0.884</td><td class="num">79.5</td><td class="num">87.2</td><td class="num">94</td><td class="num">82.9</td><td class="num">96</td>        </tr>
+<td class="num">1.22</td><td class="num">0.887</td><td class="num">79.5</td><td class="num">87.6</td><td class="num">94</td><td class="num">82.9</td><td class="num">96.5</td>        </tr>
         </tbody>
       </table>
     </div>
@@ -641,7 +668,7 @@ td.status .soft { font-size: 12.5px; }
         <tbody>
         <tr>
           <td class="mono">within_2fold</td>
-          <td class="num">85.5</td>
+          <td class="num">86</td>
           <td class="mono nowrap">&gt;= 70</td>
           <td><span class="state met">met</span></td>
         </tr>
@@ -724,7 +751,7 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">tolerances</td>
           <td class="mono">discretization_error</td>
           <td class="num">1427</td>
-          <td class="num">9.35e-06</td>
+          <td class="num">8.84e-06</td>
           <td class="mono wrap">Frost2013.fm_apixaban_D25 at 5760</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
@@ -733,7 +760,7 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">second integration method</td>
           <td class="mono">numerical_solver_error</td>
           <td class="num">1427</td>
-          <td class="num">2.32e-05</td>
+          <td class="num">2.24e-05</td>
           <td class="mono wrap">Frost2013.fm_apixaban_D25 at 5760</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
@@ -773,19 +800,19 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 9.4e-06 of 1427 decisive predictions with the tolerances of the fits divided by 100, at Frost2013.fm_apixaban_D25 at 5760, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 8.8e-06 of 1427 decisive predictions with the tolerances of the fits divided by 100, at Frost2013.fm_apixaban_D25 at 5760, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 2.3e-05 of 1427 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2013.fm_apixaban_D25 at 5760, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 2.2e-05 of 1427 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2013.fm_apixaban_D25 at 5760, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 1427 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 1427 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
@@ -951,10 +978,10 @@ td.status .soft { font-size: 12.5px; }
         <tbody>
         <tr>
           <td>repeated doses</td>
-<td class="num">1.44</td><td class="num">0.777</td><td class="num">39.8</td><td class="num">67.8</td><td class="num">87.7</td><td class="num">53.1</td><td class="num">89.4</td>        </tr>
+<td class="num">1.42</td><td class="num">0.791</td><td class="num">40.8</td><td class="num">68.7</td><td class="num">89.1</td><td class="num">53.8</td><td class="num">88.1</td>        </tr>
         <tr>
           <td>fitted</td>
-<td class="num">1.4</td><td class="num">0.715</td><td class="num">50</td><td class="num">68.2</td><td class="num">90.9</td><td class="num">81.8</td><td class="num">100</td>        </tr>
+<td class="num">1.38</td><td class="num">0.726</td><td class="num">50</td><td class="num">68.2</td><td class="num">90.9</td><td class="num">81.8</td><td class="num">100</td>        </tr>
         </tbody>
       </table>
     </div>
@@ -966,7 +993,7 @@ td.status .soft { font-size: 12.5px; }
         <tbody>
         <tr>
           <td class="mono">within_2fold</td>
-          <td class="num">87.7</td>
+          <td class="num">89.1</td>
           <td class="mono nowrap">&gt;= 70</td>
           <td><span class="state met">met</span></td>
         </tr>
@@ -1034,7 +1061,7 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">tolerances</td>
           <td class="mono">discretization_error</td>
           <td class="num">217</td>
-          <td class="num">4.76e-06</td>
+          <td class="num">4.73e-06</td>
           <td class="mono wrap">Kreutz2017.fm_PO_api_apixaban at 3600</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
@@ -1043,7 +1070,7 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">second integration method</td>
           <td class="mono">numerical_solver_error</td>
           <td class="num">217</td>
-          <td class="num">6.44e-06</td>
+          <td class="num">6.27e-06</td>
           <td class="mono wrap">Kreutz2017.fm_PO_api_apixaban at 3600</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
@@ -1083,19 +1110,19 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 4.8e-06 of 217 decisive predictions with the tolerances of the fits divided by 100, at Kreutz2017.fm_PO_api_apixaban at 3600, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 4.7e-06 of 217 decisive predictions with the tolerances of the fits divided by 100, at Kreutz2017.fm_PO_api_apixaban at 3600, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 6.4e-06 of 217 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Kreutz2017.fm_PO_api_apixaban at 3600, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 6.3e-06 of 217 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Kreutz2017.fm_PO_api_apixaban at 3600, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 217 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 217 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
@@ -1267,13 +1294,13 @@ td.status .soft { font-size: 12.5px; }
         <tbody>
         <tr>
           <td>renal impairment</td>
-<td class="num">1.83</td><td class="num">0.639</td><td class="num">28.8</td><td class="num">52.3</td><td class="num">73.5</td><td class="num">48.5</td><td class="num">94.1</td>        </tr>
+<td class="num">1.8</td><td class="num">0.654</td><td class="num">29.5</td><td class="num">53</td><td class="num">75.8</td><td class="num">52.9</td><td class="num">94.1</td>        </tr>
         <tr>
           <td>elderly</td>
-<td class="num">1.87</td><td class="num">0.536</td><td class="num">35.5</td><td class="num">61.3</td><td class="num">67.7</td><td class="num">60</td><td class="num">90</td>        </tr>
+<td class="num">1.82</td><td class="num">0.552</td><td class="num">41.9</td><td class="num">61.3</td><td class="num">67.7</td><td class="num">60</td><td class="num">96.7</td>        </tr>
         <tr>
           <td>body weight</td>
-<td class="num">1.59</td><td class="num">0.637</td><td class="num">40</td><td class="num">66.7</td><td class="num">76.7</td><td class="num">92.9</td><td class="num">100</td>        </tr>
+<td class="num">1.54</td><td class="num">0.658</td><td class="num">43.3</td><td class="num">63.3</td><td class="num">76.7</td><td class="num">92.9</td><td class="num">100</td>        </tr>
         </tbody>
       </table>
     </div>
@@ -1285,13 +1312,13 @@ td.status .soft { font-size: 12.5px; }
         <tbody>
         <tr>
           <td class="mono">within_2fold</td>
-          <td class="num">73.1</td>
+          <td class="num">74.6</td>
           <td class="mono nowrap">&gt;= 80</td>
           <td><span class="state not_met">not met</span></td>
         </tr>
         <tr>
           <td class="mono">GMFE</td>
-          <td class="num">1.79</td>
+          <td class="num">1.76</td>
           <td class="mono nowrap">&lt;= 1.5</td>
           <td><span class="state not_met">not met</span></td>
         </tr>
@@ -1359,8 +1386,8 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">tolerances</td>
           <td class="mono">discretization_error</td>
           <td class="num">219</td>
-          <td class="num">5.32e-06</td>
-          <td class="mono wrap">Chang2016.fm_apixaban_moderate at 5760</td>
+          <td class="num">5.46e-06</td>
+          <td class="mono wrap">Chang2016.fm_apixaban_severe at 2880</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
         </tr>
@@ -1368,7 +1395,7 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">second integration method</td>
           <td class="mono">numerical_solver_error</td>
           <td class="num">219</td>
-          <td class="num">1.65e-05</td>
+          <td class="num">1.57e-05</td>
           <td class="mono wrap">Frost2015.fm_apixaban_elderly_male at 5760</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
@@ -1408,11 +1435,11 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 5.3e-06 of 219 decisive predictions with the tolerances of the fits divided by 100, at Chang2016.fm_apixaban_moderate at 5760, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 5.5e-06 of 219 decisive predictions with the tolerances of the fits divided by 100, at Chang2016.fm_apixaban_severe at 2880, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
@@ -1420,7 +1447,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 219 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 219 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
@@ -1639,7 +1666,7 @@ td.status .soft { font-size: 12.5px; }
         <tbody>
         <tr>
           <td>interactions</td>
-<td class="num">1.42</td><td class="num">0.772</td><td class="num">51.9</td><td class="num">66.3</td><td class="num">84.6</td><td class="num">61.1</td><td class="num">91.4</td>        </tr>
+<td class="num">1.4</td><td class="num">0.79</td><td class="num">52.9</td><td class="num">66.3</td><td class="num">84.6</td><td class="num">62.3</td><td class="num">93.1</td>        </tr>
         </tbody>
       </table>
     </div>
@@ -1657,7 +1684,7 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="mono">GMFE</td>
-          <td class="num">1.42</td>
+          <td class="num">1.4</td>
           <td class="mono nowrap">&lt;= 1.5</td>
           <td><span class="state met">met</span></td>
         </tr>
@@ -1743,7 +1770,7 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">tolerances</td>
           <td class="mono">discretization_error</td>
           <td class="num">223</td>
-          <td class="num">2.25e-05</td>
+          <td class="num">1.89e-05</td>
           <td class="mono wrap">Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
@@ -1752,7 +1779,7 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">second integration method</td>
           <td class="mono">numerical_solver_error</td>
           <td class="num">223</td>
-          <td class="num">2.86e-05</td>
+          <td class="num">2.47e-05</td>
           <td class="mono wrap">Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
@@ -1792,19 +1819,19 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 2.2e-05 of 223 decisive predictions with the tolerances of the fits divided by 100, at Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 1.9e-05 of 223 decisive predictions with the tolerances of the fits divided by 100, at Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 2.9e-05 of 223 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 2.5e-05 of 223 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Lenard2025.fm_apixaban_API25_RIV25_EDO50_CAR at 1440, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 223 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 223 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
@@ -2011,7 +2038,7 @@ td.status .soft { font-size: 12.5px; }
 <td class="num">1.06</td><td class="num">1</td><td class="num">95.9</td><td class="num">100</td><td class="num">100</td><td class="num">79</td><td class="num">92.4</td>        </tr>
         <tr>
           <td>elderly</td>
-<td class="num">1.08</td><td class="num">0.929</td><td class="num">100</td><td class="num">100</td><td class="num">100</td><td class="num">62.5</td><td class="num">100</td>        </tr>
+<td class="num">1.08</td><td class="num">0.928</td><td class="num">100</td><td class="num">100</td><td class="num">100</td><td class="num">62.5</td><td class="num">100</td>        </tr>
         <tr>
           <td>fitted</td>
 <td class="num">1.05</td><td class="num">1.01</td><td class="num">98.2</td><td class="num">99.6</td><td class="num">100</td><td class="num">96.2</td><td class="num">98.1</td>        </tr>
@@ -2094,8 +2121,8 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">tolerances</td>
           <td class="mono">discretization_error</td>
           <td class="num">352</td>
-          <td class="num">1.73e-07</td>
-          <td class="mono wrap">Frost2015.fm_mPT_elderly at 1440</td>
+          <td class="num">1.84e-07</td>
+          <td class="mono wrap">Frost2013a.fm_API10_mPT at 10080</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
         </tr>
@@ -2103,8 +2130,8 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">second integration method</td>
           <td class="mono">numerical_solver_error</td>
           <td class="num">352</td>
-          <td class="num">3.05e-07</td>
-          <td class="mono wrap">Frost2015.fm_mPT_elderly at 1440</td>
+          <td class="num">3.11e-07</td>
+          <td class="mono wrap">Frost2013a.fm_API10_mPT at 10080</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
         </tr>
@@ -2143,19 +2170,19 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 1.7e-07 of 352 decisive predictions with the tolerances of the fits divided by 100, at Frost2015.fm_mPT_elderly at 1440, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 1.8e-07 of 352 decisive predictions with the tolerances of the fits divided by 100, at Frost2013a.fm_API10_mPT at 10080, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 3e-07 of 352 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2015.fm_mPT_elderly at 1440, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 3.1e-07 of 352 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2013a.fm_API10_mPT at 10080, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 352 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 352 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
@@ -2341,13 +2368,13 @@ td.status .soft { font-size: 12.5px; }
         <tbody>
         <tr>
           <td>repeated doses</td>
-<td class="num">2.01</td><td class="num">0.497</td><td class="num">21.2</td><td class="num">39.4</td><td class="num">63.6</td><td class="num">0</td><td class="num">62.5</td>        </tr>
+<td class="num">1.97</td><td class="num">0.508</td><td class="num">21.2</td><td class="num">45.5</td><td class="num">63.6</td><td class="num">0</td><td class="num">62.5</td>        </tr>
         <tr>
           <td>elderly</td>
-<td class="num">2.06</td><td class="num">0.509</td><td class="num">36.7</td><td class="num">56.7</td><td class="num">63.3</td><td class="num">53.3</td><td class="num">90</td>        </tr>
+<td class="num">2.01</td><td class="num">0.521</td><td class="num">33.3</td><td class="num">56.7</td><td class="num">63.3</td><td class="num">53.3</td><td class="num">90</td>        </tr>
         <tr>
           <td>fitted</td>
-<td class="num">1.83</td><td class="num">0.572</td><td class="num">32.9</td><td class="num">55.7</td><td class="num">75.7</td><td class="num">67.2</td><td class="num">95.5</td>        </tr>
+<td class="num">1.79</td><td class="num">0.582</td><td class="num">32.9</td><td class="num">57.1</td><td class="num">75.7</td><td class="num">68.7</td><td class="num">97</td>        </tr>
         </tbody>
       </table>
     </div>
@@ -2427,8 +2454,8 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">tolerances</td>
           <td class="mono">discretization_error</td>
           <td class="num">65</td>
-          <td class="num">4.69e-06</td>
-          <td class="mono wrap">Frost2014.fm_mAPI_antiXa_activity at 2880</td>
+          <td class="num">3.58e-06</td>
+          <td class="mono wrap">Frost2015.fm_antiXa_activity_gram_elderly1 at 5760</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
         </tr>
@@ -2436,8 +2463,8 @@ td.status .soft { font-size: 12.5px; }
           <td class="named">second integration method</td>
           <td class="mono">numerical_solver_error</td>
           <td class="num">65</td>
-          <td class="num">1.68e-05</td>
-          <td class="mono wrap">Frost2015.fm_antiXa_activity_gram_elderly1 at 5760</td>
+          <td class="num">1.59e-05</td>
+          <td class="mono wrap">Frost2015.fm_antiXa_activity_elderly at 5760</td>
           <td>unchanged</td>
           <td><span class="state passed">passed</span></td>
         </tr>
@@ -2476,19 +2503,19 @@ td.status .soft { font-size: 12.5px; }
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim runs the SBML Test Suite and the PEtab test suite. Mass balance of 10 cases, largest deviation 6.4e-15 at male Ri_api: passed. Non-negativity of 340 cases, largest deviation 6.5e-31 at female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at female PODOSE_api twice the dose: GU__Asolid_sig_api: passed.</span></td>
+          <td><b class="factor">Numerical code verification</b><br><span class="soft">sbmlsim simulates with its engine sbmlsim-core, which passes 1754 of the 1789 timecourse cases of the SBML Test Suite (the others have a fast reaction, which it does not simulate), and runs the PEtab test suite; the agreement of the simulations of the model with other simulators is its agreement report of sbmlsim-compare (https://github.com/matthiaskoenig/sbmlsim-compare). Mass balance of 10 cases, largest deviation 4.6e-15 at male IVDOSE_api: passed. Non-negativity of 340 cases, largest deviation 1.3e-32 at male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api: passed. Zero dose of 340 cases, largest deviation 0: passed. Steady state of 332 cases, largest deviation 0: passed. Superposition of 8 cases, largest deviation 0.0011 at male PODOSE_api twice the dose: GU__Asolid_rec_api: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 4.7e-06 of 65 decisive predictions with the tolerances of the fits divided by 100, at Frost2014.fm_mAPI_antiXa_activity at 2880, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Discretization error</b><br><span class="soft">Largest relative difference 3.6e-06 of 65 decisive predictions with the tolerances of the fits divided by 100, at Frost2015.fm_antiXa_activity_gram_elderly1 at 5760, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 1.7e-05 of 65 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2015.fm_antiXa_activity_gram_elderly1 at 5760, acceptance unchanged: passed.</span></td>
+          <td><b class="factor">Numerical solver error</b><br><span class="soft">Largest relative difference 1.6e-05 of 65 decisive predictions with the BDF of CVODE of at most order 2 at the tightened tolerances, at Frost2015.fm_antiXa_activity_elderly at 5760, acceptance unchanged: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state assessed">assessed</span></td>
-          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 65 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1509 cases: passed.</span></td>
+          <td><b class="factor">Use error</b><br><span class="soft">The variants are valid SBML with consistent units and the 65 decisive predictions are finite: passed. Dose states of the model of 2 cases: passed. Plausibility of the values of 1519 cases: passed.</span></td>
         </tr>
         <tr>
           <td class="status"><span class="state not_assessed">not assessed</span><br><span class="soft">in step 3</span></td>
@@ -2566,7 +2593,7 @@ td.status .soft { font-size: 12.5px; }
       <tr>
         <td><span class="soft">the model</span></td>
         <td>limitations</td>
-<td class="num">1.85</td><td class="num">0.608</td><td class="num">46.7</td><td class="num">57.2</td><td class="num">74</td><td class="num">73.1</td><td class="num">91</td>      </tr>
+<td class="num">1.82</td><td class="num">0.621</td><td class="num">46.5</td><td class="num">57</td><td class="num">74.3</td><td class="num">72.8</td><td class="num">91</td>      </tr>
       </tbody>
     </table>
   </div>
@@ -2599,7 +2626,7 @@ td.status .soft { font-size: 12.5px; }
   </div>
 
   <h3 id="battery">Battery of the variants</h3>
-  <p class="note">The variants of the model are checked without data, the same for every context of use: roadrunner CVODE BDF, rtol 1e-10, atol 1e-16; every simulation from 0 to 2880 on a grid of 288 intervals. The model starts at its steady state, which is checked. Second simulators: amici, a compilation longer than 900 s is not compared. The time in min, 48 h on a grid of 10 min; a dose of 10 mg, an infusion over 60 min; the superposition of 0.01 mg at 0 and 720 min. A check which is not applicable assesses nothing.</p>
+  <p class="note">The variants of the model are checked without data, the same for every context of use: sbmlsim-core CVODE BDF, rtol 1e-10, atol 1e-16; every simulation from 0 to 2880 on a grid of 288 intervals. The model starts at its steady state, which is checked. The time in min, 48 h on a grid of 10 min; a dose of 10 mg, an infusion over 60 min; the superposition of 0.01 mg at 0 and 720 min. A check which is not applicable assesses nothing.</p>
   <div class="card scroll">
     <table>
       <thead><tr><th>check</th><th>factor</th><th class="num">cases</th><th class="num">largest deviation</th><th>at</th><th>result</th></tr></thead>
@@ -2616,16 +2643,16 @@ td.status .soft { font-size: 12.5px; }
         <td class="named">mass balance<br><span class="soft">The amounts of the substances, of their sinks and doses change by the infusion and the flows of the reactions which read no dose alone, at most 1e-06 of the largest term.</span></td>
         <td class="mono">numerical_code_verification</td>
         <td class="num">10</td>
-        <td class="num">6.38e-15</td>
-        <td class="mono wrap">male Ri_api</td>
+        <td class="num">4.62e-15</td>
+        <td class="mono wrap">male IVDOSE_api</td>
         <td><span class="state passed">passed</span></td>
       </tr>
       <tr>
         <td class="named">non-negativity<br><span class="soft">No species becomes negative beyond 1e-06 of its largest value.</span></td>
         <td class="mono">numerical_code_verification</td>
         <td class="num">340</td>
-        <td class="num">6.51e-31</td>
-        <td class="mono wrap">female PODOSE_api small at 0 and 720 min: GU__Asolid_jej2_api</td>
+        <td class="num">1.32e-32</td>
+        <td class="mono wrap">male PODOSE_api small at 0 and 720 min: GU__Asolid_du_api</td>
         <td><span class="state passed">passed</span></td>
       </tr>
       <tr>
@@ -2648,22 +2675,14 @@ td.status .soft { font-size: 12.5px; }
         <td class="named">superposition<br><span class="soft">Twice a dose of 0.01 mg gives twice the response, and two doses at 0 and 720 min the sum of their responses, within 0.01 of the largest response.</span></td>
         <td class="mono">numerical_code_verification</td>
         <td class="num">8</td>
-        <td class="num">0.0011</td>
-        <td class="mono wrap">female PODOSE_api twice the dose: GU__Asolid_sig_api</td>
+        <td class="num">0.00105</td>
+        <td class="mono wrap">male PODOSE_api twice the dose: GU__Asolid_rec_api</td>
         <td><span class="state passed">passed</span></td>
-      </tr>
-      <tr>
-        <td class="named">second simulator<br><span class="soft">AMICI is not installed, install sbmlsim with the extra &#39;amici&#39;.</span></td>
-        <td class="mono">numerical_code_verification</td>
-        <td class="num"></td>
-        <td class="num"></td>
-        <td class="mono wrap"></td>
-        <td><span class="state not_applicable">not applicable</span></td>
       </tr>
       <tr>
         <td class="named">plausibility of the values<br><span class="soft">The initial state has finite values, positive compartments and species which are not negative, and no fitted value lies within 0.001 of the range of a bound.</span></td>
         <td class="mono">use_error</td>
-        <td class="num">1509</td>
+        <td class="num">1519</td>
         <td class="num"></td>
         <td class="mono wrap"></td>
         <td><span class="state passed">passed</span></td>
@@ -2689,57 +2708,57 @@ td.status .soft { font-size: 12.5px; }
       <td>male</td>
       <td class="mono">IVDOSE_api</td>
       <td class="num">0.0218</td>
-      <td class="mono wrap">body 0.255, urine 0.344, feces 0.401</td>
-      <td class="num">6.22e-15</td>
+      <td class="mono wrap">body 0.251, urine 0.34, feces 0.408</td>
+      <td class="num">4.62e-15</td>
     </tr>
     <tr>
       <td>male</td>
       <td class="mono">Ri_api</td>
       <td class="num">0.0218</td>
-      <td class="mono wrap">body 0.26, urine 0.344, feces 0.396</td>
-      <td class="num">6.38e-15</td>
+      <td class="mono wrap">body 0.257, urine 0.34, feces 0.403</td>
+      <td class="num">3.03e-15</td>
     </tr>
     <tr>
       <td>male</td>
       <td class="mono">PODOSE_api</td>
       <td class="num">0.0218</td>
-      <td class="mono wrap">body 0.191, urine 0.176, feces 0.633</td>
-      <td class="num">3.19e-15</td>
+      <td class="mono wrap">body 0.196, urine 0.178, feces 0.626</td>
+      <td class="num">9.57e-16</td>
     </tr>
     <tr>
       <td>male</td>
       <td class="mono">SOLDOSE_api</td>
       <td class="num">0.0218</td>
-      <td class="mono wrap">body 0.177, urine 0.219, feces 0.604</td>
-      <td class="num">3.03e-15</td>
+      <td class="mono wrap">body 0.182, urine 0.225, feces 0.593</td>
+      <td class="num">1.91e-15</td>
     </tr>
     <tr>
       <td>female</td>
       <td class="mono">IVDOSE_api</td>
       <td class="num">0.0218</td>
-      <td class="mono wrap">body 0.363, urine 0.34, feces 0.297</td>
-      <td class="num">7.97e-16</td>
+      <td class="mono wrap">body 0.361, urine 0.337, feces 0.303</td>
+      <td class="num">2.23e-15</td>
     </tr>
     <tr>
       <td>female</td>
       <td class="mono">Ri_api</td>
       <td class="num">0.0218</td>
-      <td class="mono wrap">body 0.368, urine 0.34, feces 0.292</td>
-      <td class="num">1.43e-15</td>
+      <td class="mono wrap">body 0.366, urine 0.337, feces 0.298</td>
+      <td class="num">1.28e-15</td>
     </tr>
     <tr>
       <td>female</td>
       <td class="mono">PODOSE_api</td>
       <td class="num">0.0218</td>
-      <td class="mono wrap">body 0.3, urine 0.176, feces 0.525</td>
-      <td class="num">7.97e-16</td>
+      <td class="mono wrap">body 0.311, urine 0.178, feces 0.512</td>
+      <td class="num">0</td>
     </tr>
     <tr>
       <td>female</td>
       <td class="mono">SOLDOSE_api</td>
       <td class="num">0.0218</td>
-      <td class="mono wrap">body 0.253, urine 0.217, feces 0.53</td>
-      <td class="num">4.78e-16</td>
+      <td class="mono wrap">body 0.261, urine 0.223, feces 0.516</td>
+      <td class="num">1.43e-15</td>
     </tr>
     </tbody>
   </table>
@@ -3118,14 +3137,14 @@ td.status .soft { font-size: 12.5px; }
     <dl class="kv">
       <dt>model</dt><dd class="mono">apixaban</dd>
       <dt>title</dt><dd>Apixaban PBPK/PD model</dd>
-      <dt>adopted fits</dt><dd class="mono">PK_20261031_104725__64222
-PD_20261104_193909__02221</dd>
-      <dt>sbmlsim</dt><dd class="mono">0.23.0</dd>
-      <dt>sbmlutils</dt><dd class="mono">0.17.2</dd>
-      <dt>libroadrunner</dt><dd class="mono">2.11.1.dev670</dd>
-      <dt>pkpdsim</dt><dd class="mono">0.25.0</dd>
-      <dt>commit</dt><dd class="mono">a509edcd580b633b6b713e855daa67ef5780c9d1</dd>
-      <dt>date</dt><dd class="mono">2026-11-13T09:44:21+01:00</dd>
+      <dt>adopted fits</dt><dd class="mono">PK_20261209_022217__2152a
+PD_20261209_023047__ed100</dd>
+      <dt>sbmlsim</dt><dd class="mono">0.80.0</dd>
+      <dt>sbmlutils</dt><dd class="mono">0.23.0</dd>
+      <dt>sbmlsim-core</dt><dd class="mono">0.92.1</dd>
+      <dt>pkpdsim</dt><dd class="mono">0.67.0</dd>
+      <dt>commit</dt><dd class="mono">2302502652d6fba284bc6106fb152ec7bcfe797e</dd>
+      <dt>date</dt><dd class="mono">2026-12-16T11:18:28+01:00</dd>
       <dt>lock</dt><dd><span class="soft">the declaration has no lock</span></dd>
     </dl>
   </div>
@@ -3133,9 +3152,9 @@ PD_20261104_193909__02221</dd>
 </main>
 
 <footer>
-created by sbmlsim 0.23.0 on 2026-11-13T09:44:21+01:00</footer>
+created by sbmlsim 0.80.0 on 2026-12-16T11:18:28+01:00</footer>
 
-<div id="lightbox"><img alt=""></div>
+<div id="lightbox"></div>
 
 <script>
 (function () {
@@ -3250,14 +3269,31 @@ created by sbmlsim 0.23.0 on 2026-11-13T09:44:21+01:00</footer>
 
   // ---- click a figure to enlarge it ------------------------------------
   const lightbox = document.getElementById("lightbox");
-  const lightboxImage = lightbox.querySelector("img");
-  function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
-  for (const image of document.querySelectorAll("figure img")) {
-    image.addEventListener("click", () => {
-      lightboxImage.src = image.getAttribute("src");
-      lightbox.classList.add("open");
-    });
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
   }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
   lightbox.addEventListener("click", closeLightbox);
 
   apply();

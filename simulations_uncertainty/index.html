@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulation experiments | sbmlsim</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxzdHlsZT4udjB7ZmlsbDojMWQyMDI0fS52MXtmaWxsOiM0YTUxNTd9LnYye2ZpbGw6I2QyNDYyYX1AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKXsudjB7ZmlsbDojZWNlZWYwfS52MXtmaWxsOiNhYWIyYjl9LnYye2ZpbGw6I2U1NTUzYX19PC9zdHlsZT48cGF0aCBjbGFzcz0idjEiIGQ9Ik0wIDEgTDMgMSBMMyAyIEwwIDIgWiIvPjxwYXRoIGNsYXNzPSJ2MiIgZD0iTTggMSBMOCAyIEwzIDIgTDMgMSBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTUgMSBMMTUgMiBMOCAyIEw4IDEgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTAgMCBMMyAwIEwzIDMgTDAgMyBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTEgMCBMMTEgMyBMOCAzIEw4IDAgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTEyIDAgTDE1IDAgTDE1IDMgTDEyIDMgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTExIDUgTDExIDYgTDAgNiBMMCA1IFoiLz48cGF0aCBjbGFzcz0idjIiIGQ9Ik0xNSA1IEwxNSA2IEwxMSA2IEwxMSA1IFoiLz48cGF0aCBjbGFzcz0idjAiIGQ9Ik0zIDQgTDMgNyBMMCA3IEwwIDQgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTQgNCBMNyA0IEw3IDcgTDQgNyBaIi8+PHBhdGggY2xhc3M9InYwIiBkPSJNMTEgNyBMOCA3IEw4IDQgTDExIDQgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTcgOSBMNyAxMCBMMCAxMCBMMCA5IFoiLz48cGF0aCBjbGFzcz0idjIiIGQ9Ik0xMiA5IEwxMiAxMCBMNyAxMCBMNyA5IFoiLz48cGF0aCBjbGFzcz0idjEiIGQ9Ik0xNSA5IEwxNSAxMCBMMTIgMTAgTDEyIDkgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTAgMTEgTDAgOCBMMyA4IEwzIDExIFoiLz48cGF0aCBjbGFzcz0idjAiIGQ9Ik00IDExIEw0IDggTDcgOCBMNyAxMSBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTUgOCBMMTUgMTEgTDEyIDExIEwxMiA4IFoiLz48cGF0aCBjbGFzcz0idjEiIGQ9Ik0wIDEzIEwzIDEzIEwzIDE0IEwwIDE0IFoiLz48cGF0aCBjbGFzcz0idjIiIGQ9Ik04IDEzIEw4IDE0IEwzIDE0IEwzIDEzIFoiLz48cGF0aCBjbGFzcz0idjEiIGQ9Ik0xNSAxMyBMMTUgMTQgTDggMTQgTDggMTMgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTMgMTUgTDAgMTUgTDAgMTIgTDMgMTIgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTggMTUgTDggMTIgTDExIDEyIEwxMSAxNSBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTIgMTUgTDEyIDEyIEwxNSAxMiBMMTUgMTUgWiIvPjwvc3ZnPgo=">
 <style>
 :root {
   --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
@@ -130,10 +131,33 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -154,10 +178,13 @@ td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; t
 }
 
 figure { margin: 0; }
-figure img {
+figure img, figure svg {
   width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
   border-radius: 8px; cursor: zoom-in;
 }
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
 figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
 
 .mapping { }
@@ -181,14 +208,17 @@ pre.code {
   display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
 }
 #lightbox.open { display: flex; }
-#lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
 footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
 </style>
 <style>
-  /* the figures of an experiment are thumbnails of one height, a click opens
-     a figure in full size */
-  #experiments figure img { height: 220px; object-fit: contain; }
-  #experiments figure a.interactive { display: flex; align-items: center; justify-content: center; height: 220px; border: 1px dashed var(--line); border-radius: 8px; }
+  /* the figures of an experiment one below the other in their own size, at
+     most the width of the page, so the legend entries and the points of an
+     interactive figure are read and hit as on the page of the experiment */
+  #experiments .grid { grid-template-columns: minmax(0, 1fr); }
+  #experiments figure img, #experiments figure svg {
+    width: auto; max-width: 100%; height: auto; display: block; margin: 0 auto;
+  }
   .chip[data-kind="passed"][aria-pressed="true"] { background: var(--training); }
   .chip[data-kind="failed"][aria-pressed="true"] { background: var(--outlier); }
 </style>
@@ -198,9 +228,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
 <header class="top">
   <div class="row">
     <h1>Simulation experiments</h1>
-    <span class="sub">37 experiment(s)</span>
+    <span class="sub">43 experiment(s)</span>
     <div class="badges">
-<span class="badge">experiments <b>37</b></span>
+<span class="badge">experiments <b>43</b></span>
     </div>
   </div>
   <nav class="sections">
@@ -215,18 +245,16 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
 <main>
 
 <section id="experiments">
-  <h2>Experiments (37)</h2>
+  <h2>Experiments (43)</h2>
   <div class="card mapping" data-filter="card">
     <header>
       <span class="name"><a href="Abdollahizad2025/Abdollahizad2025.html">Abdollahizad2025</a></span>
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Abdollahizad2025/Abdollahizad2025_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Abdollahizad2025/Abdollahizad2025_PK.spec.js">
+  <img loading="lazy" src="Abdollahizad2025/Abdollahizad2025_PK.svg" alt="PK" width="482" height="410">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -234,11 +262,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Bashir2018/Bashir2018_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Bashir2018/Bashir2018_Fig1.spec.js">
+  <img loading="lazy" src="Bashir2018/Bashir2018_Fig1.svg" alt="Fig1" width="482" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -246,19 +272,13 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">3 figure(s) · 2 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Chang2016/Chang2016_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Chang2016/Chang2016_PD_scatter_xa.svg" alt="PD_scatter_xa">
-        <figcaption>PD_scatter_xa</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Chang2016/Chang2016_PD_scatter_inr.svg" alt="PD_scatter_inr">
-        <figcaption>PD_scatter_inr</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Chang2016/Chang2016_PK.spec.js">
+  <img loading="lazy" src="Chang2016/Chang2016_PK.svg" alt="PK" width="1109" height="410">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="PD_scatter_xa" data-figure-spec-src="Chang2016/Chang2016_PD_scatter_xa.spec.js">
+  <img loading="lazy" src="Chang2016/Chang2016_PD_scatter_xa.svg" alt="PD_scatter_xa" width="482" height="410">
+        <figcaption><span class="mono">PD_scatter_xa</span>: Anti-Xa (IU) [1/ml] over apixaban plasma [μM]. Lines are the simulations of the model (sim: 10mg PO (fit), sim MiRI: 10mg PO (fit), sim MoRI: 10mg PO (fit) and sim SRI: 10mg PO (fit)).</figcaption></figure><figure data-figure="PD_scatter_inr" data-figure-spec-src="Chang2016/Chang2016_PD_scatter_inr.spec.js">
+  <img loading="lazy" src="Chang2016/Chang2016_PD_scatter_inr.svg" alt="PD_scatter_inr" width="482" height="410">
+        <figcaption><span class="mono">PD_scatter_inr</span>: INR [-] over apixaban plasma [μM]. Lines are the simulations of the model (sim: 10mg PO (fit), sim MiRI: 10mg PO (fit), sim MoRI: 10mg PO (fit) and sim SRI: 10mg PO (fit)).</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -266,11 +286,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Cui2013/Cui2013_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Cui2013/Cui2013_Fig1.spec.js">
+  <img loading="lazy" src="Cui2013/Cui2013_Fig1.svg" alt="Fig1" width="1746" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] and anti-Xa (IU) [1/ml] over time [h] and apixaban plasma [μM] in 3 panels. Lines are the simulations of the model, bands the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -278,23 +296,15 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">4 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2013/Frost2013_Fig1B.svg" alt="Fig1B">
-        <figcaption>Fig1B</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2013/Frost2013_Fig1A.svg" alt="Fig1A">
-        <figcaption>Fig1A</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2013/Frost2013_Fig3.svg" alt="Fig3">
-        <figcaption>Fig3</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2013/Frost2013_Fig4.svg" alt="Fig4">
-        <figcaption>Fig4</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1B" data-figure-spec-src="Frost2013/Frost2013_Fig1B.spec.js">
+  <img loading="lazy" src="Frost2013/Frost2013_Fig1B.svg" alt="Fig1B" width="482" height="410">
+        <figcaption><span class="mono">Fig1B</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Fig1A" data-figure-spec-src="Frost2013/Frost2013_Fig1A.spec.js">
+  <img loading="lazy" src="Frost2013/Frost2013_Fig1A.svg" alt="Fig1A" width="482" height="410">
+        <figcaption><span class="mono">Fig1A</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Fig3" data-figure-spec-src="Frost2013/Frost2013_Fig3.spec.js">
+  <img loading="lazy" src="Frost2013/Frost2013_Fig3.svg" alt="Fig3" width="2008" height="472">
+        <figcaption><span class="mono">Fig3</span>: INR [-], aPTT [s] and mPT [s] over time [h] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Fig4" data-figure-spec-src="Frost2013/Frost2013_Fig4.spec.js">
+  <img loading="lazy" src="Frost2013/Frost2013_Fig4.svg" alt="Fig4" width="1746" height="410">
+        <figcaption><span class="mono">Fig4</span>: MPT relative change [%], INR relative change [%] and aPTT relative change [%] over apixaban plasma [μM] in 3 panels. Lines are the simulations of the model.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -302,19 +312,13 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">3 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2013a/Frost2013a_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2013a/Frost2013a_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2013a/Frost2013a_PD_scatter.svg" alt="PD_scatter">
-        <figcaption>PD_scatter</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Frost2013a/Frost2013a_Fig1.spec.js">
+  <img loading="lazy" src="Frost2013a/Frost2013a_Fig1.svg" alt="Fig1" width="1109" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Fig2" data-figure-spec-src="Frost2013a/Frost2013a_Fig2.spec.js">
+  <img loading="lazy" src="Frost2013a/Frost2013a_Fig2.svg" alt="Fig2" width="1746" height="821">
+        <figcaption><span class="mono">Fig2</span>: INR [-], aPTT [s] and mPT [s] over time [h] in 6 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="PD_scatter" data-figure-spec-src="Frost2013a/Frost2013a_PD_scatter.spec.js">
+  <img loading="lazy" src="Frost2013a/Frost2013a_PD_scatter.svg" alt="PD_scatter" width="2162" height="1149">
+        <figcaption><span class="mono">PD_scatter</span>: INR [-], aPTT [s] and mPT [s] over apixaban plasma [μM] in 6 panels. Lines are the simulations of the model and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -322,11 +326,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2014/Frost2014_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Frost2014/Frost2014_Fig1.spec.js">
+  <img loading="lazy" src="Frost2014/Frost2014_Fig1.svg" alt="Fig1" width="1746" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] and anti-Xa (IU) [1/ml] over time [h] and apixaban plasma [μM] in 3 panels. Lines are the simulations of the model, bands the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -334,11 +336,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2014a/Frost2014a_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Frost2014a/Frost2014a_PK.spec.js">
+  <img loading="lazy" src="Frost2014a/Frost2014a_PK.svg" alt="PK" width="1109" height="903">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM], INR [-] and anti-Xa (IU) [1/ml] over time [h] and apixaban plasma [μM] in 4 panels. Lines are the simulations of the model, bands the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -346,11 +346,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 2 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2015/Frost2015_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Frost2015/Frost2015_Fig1.spec.js">
+  <img loading="lazy" src="Frost2015/Frost2015_Fig1.svg" alt="Fig1" width="1746" height="2462">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM], apixaban urine [μmol], INR [-], mPT [s], anti-Xa [ng/ml] and anti-Xa (IU) [1/ml] over time [h] and apixaban plasma [μM] in 15 panels. Lines are the simulations of the model, bands the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -358,11 +356,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2015a/Frost2015a_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig2" data-figure-spec-src="Frost2015a/Frost2015a_Fig2.spec.js">
+  <img loading="lazy" src="Frost2015a/Frost2015a_Fig2.svg" alt="Fig2" width="1109" height="410">
+        <figcaption><span class="mono">Fig2</span>: Apixaban plasma [μM] over time [h] in 2 panels (ketoconazole; diltiazem). Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -370,11 +366,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2015b/Frost2015b_Fig3.svg" alt="Fig3">
-        <figcaption>Fig3</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig3" data-figure-spec-src="Frost2015b/Frost2015b_Fig3.spec.js">
+  <img loading="lazy" src="Frost2015b/Frost2015b_Fig3.svg" alt="Fig3" width="1008" height="360">
+        <figcaption><span class="mono">Fig3</span>: Apixaban plasma [μM] and M1 plasma [μM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -382,11 +376,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2017/Frost2017_Fig3.svg" alt="Fig3">
-        <figcaption>Fig3</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig3" data-figure-spec-src="Frost2017/Frost2017_Fig3.spec.js">
+  <img loading="lazy" src="Frost2017/Frost2017_Fig3.svg" alt="Fig3" width="482" height="410">
+        <figcaption><span class="mono">Fig3</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -394,15 +386,11 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">2 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2018/Frost2018_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2018/Frost2018_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Frost2018/Frost2018_Fig1.spec.js">
+  <img loading="lazy" src="Frost2018/Frost2018_Fig1.svg" alt="Fig1" width="1109" height="821">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Fig2" data-figure-spec-src="Frost2018/Frost2018_Fig2.spec.js">
+  <img loading="lazy" src="Frost2018/Frost2018_Fig2.svg" alt="Fig2" width="1746" height="862">
+        <figcaption><span class="mono">Fig2</span>: MPT relative change [%], aPTT relative change [%] and INR relative change [%] over time [h] in 6 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -410,23 +398,15 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">4 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2021/Frost2021_FigPK.svg" alt="FigPK">
-        <figcaption>FigPK</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2021/Frost2021_FigPD.svg" alt="FigPD">
-        <figcaption>FigPD</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2021/Frost2021_mPT.svg" alt="mPT">
-        <figcaption>mPT</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2021/Frost2021_Anti_factor_Xa_activity.svg" alt="Anti_factor_Xa_activity">
-        <figcaption>Anti_factor_Xa_activity</figcaption>
-      </figure>
-    </div>
+<figure data-figure="FigPK" data-figure-spec-src="Frost2021/Frost2021_FigPK.spec.js">
+  <img loading="lazy" src="Frost2021/Frost2021_FigPK.svg" alt="FigPK" width="1746" height="410">
+        <figcaption><span class="mono">FigPK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="FigPD" data-figure-spec-src="Frost2021/Frost2021_FigPD.spec.js">
+  <img loading="lazy" src="Frost2021/Frost2021_FigPD.svg" alt="FigPD" width="1109" height="862">
+        <figcaption><span class="mono">FigPD</span>: MPT [s], anti-Xa (IU) [1/ml] and anti-Xa [ng/ml] over time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="mPT" data-figure-spec-src="Frost2021/Frost2021_mPT.spec.js">
+  <img loading="lazy" src="Frost2021/Frost2021_mPT.svg" alt="mPT" width="1164" height="1231">
+        <figcaption><span class="mono">mPT</span>: MPT [s] over apixaban plasma [μM] in 6 panels. Lines are the simulations of the model and markers the measured data.</figcaption></figure><figure data-figure="Anti_factor_Xa_activity" data-figure-spec-src="Frost2021/Frost2021_Anti_factor_Xa_activity.spec.js">
+  <img loading="lazy" src="Frost2021/Frost2021_Anti_factor_Xa_activity.svg" alt="Anti_factor_Xa_activity" width="1164" height="410">
+        <figcaption><span class="mono">Anti_factor_Xa_activity</span>: Anti-Xa (IU) [1/ml] over apixaban plasma [μM] in 2 panels. Lines are the simulations of the model and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -434,19 +414,13 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">3 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Frost2021a/Frost2021a_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2021a/Frost2021a_PD.svg" alt="PD">
-        <figcaption>PD</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Frost2021a/Frost2021a_PD_scatter.svg" alt="PD_scatter">
-        <figcaption>PD_scatter</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Frost2021a/Frost2021a_PK.spec.js">
+  <img loading="lazy" src="Frost2021a/Frost2021a_PK.svg" alt="PK" width="1109" height="410">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="PD" data-figure-spec-src="Frost2021a/Frost2021a_PD.spec.js">
+  <img loading="lazy" src="Frost2021a/Frost2021a_PD.svg" alt="PD" width="1746" height="410">
+        <figcaption><span class="mono">PD</span>: INR relative change [%], aPTT relative change [%] and anti-Xa (IU) [1/ml] over time [h] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="PD_scatter" data-figure-spec-src="Frost2021a/Frost2021a_PD_scatter.spec.js">
+  <img loading="lazy" src="Frost2021a/Frost2021a_PD_scatter.svg" alt="PD_scatter" width="482" height="410">
+        <figcaption><span class="mono">PD_scatter</span>: Anti-Xa (IU) [1/ml] over apixaban plasma [μM]. Lines are the simulations of the model and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -454,11 +428,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Garonzik2019/Garonzik2019_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig2" data-figure-spec-src="Garonzik2019/Garonzik2019_Fig2.spec.js">
+  <img loading="lazy" src="Garonzik2019/Garonzik2019_Fig2.svg" alt="Fig2" width="482" height="410">
+        <figcaption><span class="mono">Fig2</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -466,11 +438,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Jeong2019/Jeong2019_Fig4.svg" alt="Fig4">
-        <figcaption>Fig4</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig4" data-figure-spec-src="Jeong2019/Jeong2019_Fig4.spec.js">
+  <img loading="lazy" src="Jeong2019/Jeong2019_Fig4.svg" alt="Fig4" width="482" height="410">
+        <figcaption><span class="mono">Fig4</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -478,15 +448,11 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">2 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Kreutz2017/Kreutz2017_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Kreutz2017/Kreutz2017_PD.svg" alt="PD">
-        <figcaption>PD</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Kreutz2017/Kreutz2017_PK.spec.js">
+  <img loading="lazy" src="Kreutz2017/Kreutz2017_PK.svg" alt="PK" width="482" height="410">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="PD" data-figure-spec-src="Kreutz2017/Kreutz2017_PD.spec.js">
+  <img loading="lazy" src="Kreutz2017/Kreutz2017_PD.svg" alt="PD" width="1746" height="410">
+        <figcaption><span class="mono">PD</span>: PT ratio [-], aPTT ratio [-] and anti-Xa [ng/ml] over time [h] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -494,11 +460,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Lenard2024/Lenard2024_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig2" data-figure-spec-src="Lenard2024/Lenard2024_Fig2.spec.js">
+  <img loading="lazy" src="Lenard2024/Lenard2024_Fig2.svg" alt="Fig2" width="610" height="492">
+        <figcaption><span class="mono">Fig2</span>: Apixaban plasma [nM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -506,19 +470,13 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">3 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Lenard2025/Lenard2025_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Lenard2025/Lenard2025_Fig3.svg" alt="Fig3">
-        <figcaption>Fig3</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Lenard2025/Lenard2025_Fig4.svg" alt="Fig4">
-        <figcaption>Fig4</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig2" data-figure-spec-src="Lenard2025/Lenard2025_Fig2.spec.js">
+  <img loading="lazy" src="Lenard2025/Lenard2025_Fig2.svg" alt="Fig2" width="610" height="410">
+        <figcaption><span class="mono">Fig2</span>: Apixaban plasma [nM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Fig3" data-figure-spec-src="Lenard2025/Lenard2025_Fig3.spec.js">
+  <img loading="lazy" src="Lenard2025/Lenard2025_Fig3.svg" alt="Fig3" width="610" height="410">
+        <figcaption><span class="mono">Fig3</span>: Apixaban plasma [nM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Fig4" data-figure-spec-src="Lenard2025/Lenard2025_Fig4.spec.js">
+  <img loading="lazy" src="Lenard2025/Lenard2025_Fig4.svg" alt="Fig4" width="610" height="410">
+        <figcaption><span class="mono">Fig4</span>: Apixaban plasma [nM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -526,11 +484,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Leong2024/Leong2024_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Leong2024/Leong2024_Fig1.spec.js">
+  <img loading="lazy" src="Leong2024/Leong2024_Fig1.svg" alt="Fig1" width="482" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -538,11 +494,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Metze2021/Metze2021_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Metze2021/Metze2021_Fig1.spec.js">
+  <img loading="lazy" src="Metze2021/Metze2021_Fig1.svg" alt="Fig1" width="482" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -550,11 +504,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Mikus2019/Mikus2019_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Mikus2019/Mikus2019_Fig1.spec.js">
+  <img loading="lazy" src="Mikus2019/Mikus2019_Fig1.svg" alt="Fig1" width="1109" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [nM] and apixaban urine [nmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -562,11 +514,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Raghavan2009/Raghavan2009_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Raghavan2009/Raghavan2009_PK.spec.js">
+  <img loading="lazy" src="Raghavan2009/Raghavan2009_PK.svg" alt="PK" width="1552" height="1354">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM], M1 plasma [μM], apixaban urine [μmol], metabolites urine [μmol], apixaban feces [μmol] and metabolites feces [μmol] over time [h] in 6 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -574,11 +524,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Rohr2024/Rohr2024_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig2" data-figure-spec-src="Rohr2024/Rohr2024_Fig2.spec.js">
+  <img loading="lazy" src="Rohr2024/Rohr2024_Fig2.svg" alt="Fig2" width="1109" height="410">
+        <figcaption><span class="mono">Fig2</span>: Apixaban plasma [nM] and apixaban urine [nmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -586,11 +534,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Shaikh2021/Shaikh2021_Fig5.svg" alt="Fig5">
-        <figcaption>Fig5</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig5" data-figure-spec-src="Shaikh2021/Shaikh2021_Fig5.spec.js">
+  <img loading="lazy" src="Shaikh2021/Shaikh2021_Fig5.svg" alt="Fig5" width="482" height="410">
+        <figcaption><span class="mono">Fig5</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -598,11 +544,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Song2015/Song2015_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Song2015/Song2015_Fig1.spec.js">
+  <img loading="lazy" src="Song2015/Song2015_Fig1.svg" alt="Fig1" width="1663" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] over time [h] in 3 panels (study 1; study 2; study 3). Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -610,11 +554,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Song2016/Song2016_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Song2016/Song2016_PK.spec.js">
+  <img loading="lazy" src="Song2016/Song2016_PK.svg" alt="PK" width="1109" height="821">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM] over time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -622,11 +564,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 2 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Tirona2018/Tirona2018_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Tirona2018/Tirona2018_PK.spec.js">
+  <img loading="lazy" src="Tirona2018/Tirona2018_PK.svg" alt="PK" width="1109" height="410">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -634,15 +574,11 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">2 figure(s) · 2 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Upreti2013/Upreti2013_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Upreti2013/Upreti2013_FigScatter.svg" alt="FigScatter">
-        <figcaption>FigScatter</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="Upreti2013/Upreti2013_Fig1.spec.js">
+  <img loading="lazy" src="Upreti2013/Upreti2013_Fig1.svg" alt="Fig1" width="1109" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="FigScatter" data-figure-spec-src="Upreti2013/Upreti2013_FigScatter.spec.js">
+  <img loading="lazy" src="Upreti2013/Upreti2013_FigScatter.svg" alt="FigScatter" width="482" height="410">
+        <figcaption><span class="mono">FigScatter</span>: Anti-Xa (IU) [1/ml] over apixaban plasma [μM]. Lines are the simulations of the model and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -650,11 +586,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Upreti2013a/Upreti2013a_Fig2.svg" alt="Fig2">
-        <figcaption>Fig2</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig2" data-figure-spec-src="Upreti2013a/Upreti2013a_Fig2.spec.js">
+  <img loading="lazy" src="Upreti2013a/Upreti2013a_Fig2.svg" alt="Fig2" width="482" height="410">
+        <figcaption><span class="mono">Fig2</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -662,11 +596,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Vakkalagadda2016/Vakkalagadda2016_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Vakkalagadda2016/Vakkalagadda2016_PK.spec.js">
+  <img loading="lazy" src="Vakkalagadda2016/Vakkalagadda2016_PK.svg" alt="PK" width="1996" height="410">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -674,11 +606,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 2 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="VandenBosch2021/VandenBosch2021_Fig1.svg" alt="Fig1">
-        <figcaption>Fig1</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig1" data-figure-spec-src="VandenBosch2021/VandenBosch2021_Fig1.spec.js">
+  <img loading="lazy" src="VandenBosch2021/VandenBosch2021_Fig1.svg" alt="Fig1" width="1109" height="410">
+        <figcaption><span class="mono">Fig1</span>: Apixaban plasma [μM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -686,11 +616,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Wang2014/Wang2014_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Wang2014/Wang2014_PK.spec.js">
+  <img loading="lazy" src="Wang2014/Wang2014_PK.svg" alt="PK" width="1109" height="410">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -698,19 +626,13 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">3 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="Wang2016/Wang2016_PK.svg" alt="PK">
-        <figcaption>PK</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Wang2016/Wang2016_PD.svg" alt="PD">
-        <figcaption>PD</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="Wang2016/Wang2016_PD_scatter.svg" alt="PD_scatter">
-        <figcaption>PD_scatter</figcaption>
-      </figure>
-    </div>
+<figure data-figure="PK" data-figure-spec-src="Wang2016/Wang2016_PK.spec.js">
+  <img loading="lazy" src="Wang2016/Wang2016_PK.svg" alt="PK" width="1109" height="410">
+        <figcaption><span class="mono">PK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="PD" data-figure-spec-src="Wang2016/Wang2016_PD.spec.js">
+  <img loading="lazy" src="Wang2016/Wang2016_PD.svg" alt="PD" width="1109" height="821">
+        <figcaption><span class="mono">PD</span>: INR [-], PT [s], aPTT [s] and anti-Xa (IU) [1/ml] over time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="PD_scatter" data-figure-spec-src="Wang2016/Wang2016_PD_scatter.spec.js">
+  <img loading="lazy" src="Wang2016/Wang2016_PD_scatter.svg" alt="PD_scatter" width="482" height="410">
+        <figcaption><span class="mono">PD_scatter</span>: Anti-Xa (IU) [1/ml] over apixaban plasma [μM]. Lines are the simulations of the model and markers the measured data.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -718,11 +640,9 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">1 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.svg" alt="Fig_dose_dependency_pk_PO_single">
-        <figcaption>Fig_dose_dependency_pk_PO_single</figcaption>
-      </figure>
-    </div>
+<figure data-figure="Fig_dose_dependency_pk_PO_single" data-figure-spec-src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.spec.js">
+  <img loading="lazy" src="DoseDependencyExperiment/DoseDependencyExperiment_Fig_dose_dependency_pk_PO_single.svg" alt="Fig_dose_dependency_pk_PO_single" width="2016" height="2880">
+        <figcaption><span class="mono">Fig_dose_dependency_pk_PO_single</span>: Apixaban plasma [μM], apixaban urine [μmol], anti-Xa (IU) [1/ml], anti-Xa [ng/ml], M1 plasma [μM] and 27 other quantities over time [h] in 32 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty.</figcaption></figure>    </div>
   </div>
   <div class="card mapping" data-filter="card">
     <header>
@@ -730,39 +650,133 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
       <span class="exp">8 figure(s) · 1 model(s)</span>
     </header>
     <div class="grid">
-      <figure>
-        <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__dose_scan.svg" alt="timecourse__pk__dose_scan">
-        <figcaption>timecourse__pk__dose_scan</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__renal_scan.svg" alt="timecourse__pk__renal_scan">
-        <figcaption>timecourse__pk__renal_scan</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__hepatic_scan.svg" alt="timecourse__pk__hepatic_scan">
-        <figcaption>timecourse__pk__hepatic_scan</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__bodyweight_scan.svg" alt="timecourse__pk__bodyweight_scan">
-        <figcaption>timecourse__pk__bodyweight_scan</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__dose_scan.svg" alt="fig_can_po__dose_scan">
-        <figcaption>fig_can_po__dose_scan</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__renal_scan.svg" alt="fig_can_po__renal_scan">
-        <figcaption>fig_can_po__renal_scan</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__hepatic_scan.svg" alt="fig_can_po__hepatic_scan">
-        <figcaption>fig_can_po__hepatic_scan</figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__bodyweight_scan.svg" alt="fig_can_po__bodyweight_scan">
-        <figcaption>fig_can_po__bodyweight_scan</figcaption>
-      </figure>
-    </div>
+<figure data-figure="timecourse__pk__dose_scan" data-figure-spec-src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__dose_scan.spec.js">
+  <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__dose_scan.svg" alt="timecourse__pk__dose_scan" width="2160" height="792">
+        <figcaption><span class="mono">timecourse__pk__dose_scan</span></figcaption></figure><figure data-figure="timecourse__pk__renal_scan" data-figure-spec-src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__renal_scan.spec.js">
+  <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__renal_scan.svg" alt="timecourse__pk__renal_scan" width="2160" height="792">
+        <figcaption><span class="mono">timecourse__pk__renal_scan</span></figcaption></figure><figure data-figure="timecourse__pk__hepatic_scan" data-figure-spec-src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__hepatic_scan.spec.js">
+  <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__hepatic_scan.svg" alt="timecourse__pk__hepatic_scan" width="2160" height="792">
+        <figcaption><span class="mono">timecourse__pk__hepatic_scan</span></figcaption></figure><figure data-figure="timecourse__pk__bodyweight_scan" data-figure-spec-src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__bodyweight_scan.spec.js">
+  <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_timecourse__pk__bodyweight_scan.svg" alt="timecourse__pk__bodyweight_scan" width="2160" height="792">
+        <figcaption><span class="mono">timecourse__pk__bodyweight_scan</span></figcaption></figure><figure data-figure="fig_can_po__dose_scan" data-figure-spec-src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__dose_scan.spec.js">
+  <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__dose_scan.svg" alt="fig_can_po__dose_scan" width="1872" height="2160">
+        <figcaption><span class="mono">fig_can_po__dose_scan</span></figcaption></figure><figure data-figure="fig_can_po__renal_scan" data-figure-spec-src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__renal_scan.spec.js">
+  <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__renal_scan.svg" alt="fig_can_po__renal_scan" width="1872" height="1728">
+        <figcaption><span class="mono">fig_can_po__renal_scan</span></figcaption></figure><figure data-figure="fig_can_po__hepatic_scan" data-figure-spec-src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__hepatic_scan.spec.js">
+  <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__hepatic_scan.svg" alt="fig_can_po__hepatic_scan" width="1872" height="1728">
+        <figcaption><span class="mono">fig_can_po__hepatic_scan</span></figcaption></figure><figure data-figure="fig_can_po__bodyweight_scan" data-figure-spec-src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__bodyweight_scan.spec.js">
+  <img loading="lazy" src="ApixabanParameterScan/ApixabanParameterScan_fig_can_po__bodyweight_scan.svg" alt="fig_can_po__bodyweight_scan" width="1872" height="2160">
+        <figcaption><span class="mono">fig_can_po__bodyweight_scan</span></figcaption></figure>    </div>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name"><a href="Fig2DoseDependency/Fig2DoseDependency.html">Fig2DoseDependency</a></span>
+      <span class="exp">7 figure(s) · 1 model(s)</span>
+    </header>
+    <div class="grid">
+<figure data-figure="Frost2015b__Fig3" data-figure-spec-src="Fig2DoseDependency/Fig2DoseDependency_Frost2015b__Fig3.spec.js">
+  <img loading="lazy" src="Fig2DoseDependency/Fig2DoseDependency_Frost2015b__Fig3.svg" alt="Frost2015b__Fig3" width="1008" height="360">
+        <figcaption><span class="mono">Frost2015b__Fig3</span>: Apixaban plasma [μM] and M1 plasma [μM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Frost2013__Fig1A" data-figure-spec-src="Fig2DoseDependency/Fig2DoseDependency_Frost2013__Fig1A.spec.js">
+  <img loading="lazy" src="Fig2DoseDependency/Fig2DoseDependency_Frost2013__Fig1A.svg" alt="Frost2013__Fig1A" width="482" height="410">
+        <figcaption><span class="mono">Frost2013__Fig1A</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Frost2021__FigPK" data-figure-spec-src="Fig2DoseDependency/Fig2DoseDependency_Frost2021__FigPK.spec.js">
+  <img loading="lazy" src="Fig2DoseDependency/Fig2DoseDependency_Frost2021__FigPK.svg" alt="Frost2021__FigPK" width="1746" height="410">
+        <figcaption><span class="mono">Frost2021__FigPK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Song2016__PK" data-figure-spec-src="Fig2DoseDependency/Fig2DoseDependency_Song2016__PK.spec.js">
+  <img loading="lazy" src="Fig2DoseDependency/Fig2DoseDependency_Song2016__PK.svg" alt="Song2016__PK" width="1109" height="821">
+        <figcaption><span class="mono">Song2016__PK</span>: Apixaban plasma [μM] over time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Frost2013a__Fig1" data-figure-spec-src="Fig2DoseDependency/Fig2DoseDependency_Frost2013a__Fig1.spec.js">
+  <img loading="lazy" src="Fig2DoseDependency/Fig2DoseDependency_Frost2013a__Fig1.svg" alt="Frost2013a__Fig1" width="1109" height="410">
+        <figcaption><span class="mono">Frost2013a__Fig1</span>: Apixaban plasma [μM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Frost2018__Fig1" data-figure-spec-src="Fig2DoseDependency/Fig2DoseDependency_Frost2018__Fig1.spec.js">
+  <img loading="lazy" src="Fig2DoseDependency/Fig2DoseDependency_Frost2018__Fig1.svg" alt="Frost2018__Fig1" width="1109" height="821">
+        <figcaption><span class="mono">Frost2018__Fig1</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Fig2" data-figure-spec-src="Fig2DoseDependency/Fig2DoseDependency_Fig2.spec.js">
+  <img loading="lazy" src="Fig2DoseDependency/Fig2DoseDependency_Fig2.svg" alt="Fig2" width="2016" height="1800">
+        <figcaption><span class="mono">Fig2</span></figcaption></figure>    </div>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name"><a href="Fig3Pharmacodynamics/Fig3Pharmacodynamics.html">Fig3Pharmacodynamics</a></span>
+      <span class="exp">5 figure(s) · 1 model(s)</span>
+    </header>
+    <div class="grid">
+<figure data-figure="Frost2013__Fig3" data-figure-spec-src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Frost2013__Fig3.spec.js">
+  <img loading="lazy" src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Frost2013__Fig3.svg" alt="Frost2013__Fig3" width="2008" height="472">
+        <figcaption><span class="mono">Frost2013__Fig3</span>: INR [-], aPTT [s] and mPT [s] over time [h] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Frost2018__Fig2" data-figure-spec-src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Frost2018__Fig2.spec.js">
+  <img loading="lazy" src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Frost2018__Fig2.svg" alt="Frost2018__Fig2" width="1746" height="862">
+        <figcaption><span class="mono">Frost2018__Fig2</span>: MPT relative change [%], aPTT relative change [%] and INR relative change [%] over time [h] in 6 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Frost2013a__Fig2" data-figure-spec-src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Frost2013a__Fig2.spec.js">
+  <img loading="lazy" src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Frost2013a__Fig2.svg" alt="Frost2013a__Fig2" width="1746" height="821">
+        <figcaption><span class="mono">Frost2013a__Fig2</span>: INR [-], aPTT [s] and mPT [s] over time [h] in 6 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Frost2021__FigPD" data-figure-spec-src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Frost2021__FigPD.spec.js">
+  <img loading="lazy" src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Frost2021__FigPD.svg" alt="Frost2021__FigPD" width="1109" height="862">
+        <figcaption><span class="mono">Frost2021__FigPD</span>: MPT [s], anti-Xa (IU) [1/ml] and anti-Xa [ng/ml] over time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Fig3" data-figure-spec-src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Fig3.spec.js">
+  <img loading="lazy" src="Fig3Pharmacodynamics/Fig3Pharmacodynamics_Fig3.svg" alt="Fig3" width="3024" height="1800">
+        <figcaption><span class="mono">Fig3</span></figcaption></figure>    </div>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name"><a href="Fig4RenalImpairment/Fig4RenalImpairment.html">Fig4RenalImpairment</a></span>
+      <span class="exp">7 figure(s) · 2 model(s)</span>
+    </header>
+    <div class="grid">
+<figure data-figure="Metze2021__Fig1" data-figure-spec-src="Fig4RenalImpairment/Fig4RenalImpairment_Metze2021__Fig1.spec.js">
+  <img loading="lazy" src="Fig4RenalImpairment/Fig4RenalImpairment_Metze2021__Fig1.svg" alt="Metze2021__Fig1" width="482" height="410">
+        <figcaption><span class="mono">Metze2021__Fig1</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="VandenBosch2021__Fig1" data-figure-spec-src="Fig4RenalImpairment/Fig4RenalImpairment_VandenBosch2021__Fig1.spec.js">
+  <img loading="lazy" src="Fig4RenalImpairment/Fig4RenalImpairment_VandenBosch2021__Fig1.svg" alt="VandenBosch2021__Fig1" width="1109" height="410">
+        <figcaption><span class="mono">VandenBosch2021__Fig1</span>: Apixaban plasma [μM] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Chang2016__PK" data-figure-spec-src="Fig4RenalImpairment/Fig4RenalImpairment_Chang2016__PK.spec.js">
+  <img loading="lazy" src="Fig4RenalImpairment/Fig4RenalImpairment_Chang2016__PK.svg" alt="Chang2016__PK" width="1109" height="410">
+        <figcaption><span class="mono">Chang2016__PK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Wang2016__PK" data-figure-spec-src="Fig4RenalImpairment/Fig4RenalImpairment_Wang2016__PK.spec.js">
+  <img loading="lazy" src="Fig4RenalImpairment/Fig4RenalImpairment_Wang2016__PK.svg" alt="Wang2016__PK" width="1109" height="410">
+        <figcaption><span class="mono">Wang2016__PK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Wang2016__PD" data-figure-spec-src="Fig4RenalImpairment/Fig4RenalImpairment_Wang2016__PD.spec.js">
+  <img loading="lazy" src="Fig4RenalImpairment/Fig4RenalImpairment_Wang2016__PD.svg" alt="Wang2016__PD" width="1109" height="821">
+        <figcaption><span class="mono">Wang2016__PD</span>: INR [-], PT [s], aPTT [s] and anti-Xa (IU) [1/ml] over time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Wang2016__PD_scatter" data-figure-spec-src="Fig4RenalImpairment/Fig4RenalImpairment_Wang2016__PD_scatter.spec.js">
+  <img loading="lazy" src="Fig4RenalImpairment/Fig4RenalImpairment_Wang2016__PD_scatter.svg" alt="Wang2016__PD_scatter" width="482" height="410">
+        <figcaption><span class="mono">Wang2016__PD_scatter</span>: Anti-Xa (IU) [1/ml] over apixaban plasma [μM]. Lines are the simulations of the model and markers the measured data.</figcaption></figure><figure data-figure="Fig4" data-figure-spec-src="Fig4RenalImpairment/Fig4RenalImpairment_Fig4.spec.js">
+  <img loading="lazy" src="Fig4RenalImpairment/Fig4RenalImpairment_Fig4.svg" alt="Fig4" width="2016" height="2160">
+        <figcaption><span class="mono">Fig4</span></figcaption></figure>    </div>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name"><a href="Fig5HepaticImpairment/Fig5HepaticImpairment.html">Fig5HepaticImpairment</a></span>
+      <span class="exp">4 figure(s) · 1 model(s)</span>
+    </header>
+    <div class="grid">
+<figure data-figure="Frost2021a__PK" data-figure-spec-src="Fig5HepaticImpairment/Fig5HepaticImpairment_Frost2021a__PK.spec.js">
+  <img loading="lazy" src="Fig5HepaticImpairment/Fig5HepaticImpairment_Frost2021a__PK.svg" alt="Frost2021a__PK" width="1109" height="410">
+        <figcaption><span class="mono">Frost2021a__PK</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Frost2021a__PD" data-figure-spec-src="Fig5HepaticImpairment/Fig5HepaticImpairment_Frost2021a__PD.spec.js">
+  <img loading="lazy" src="Fig5HepaticImpairment/Fig5HepaticImpairment_Frost2021a__PD.svg" alt="Frost2021a__PD" width="1746" height="410">
+        <figcaption><span class="mono">Frost2021a__PD</span>: INR relative change [%], aPTT relative change [%] and anti-Xa (IU) [1/ml] over time [h] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Frost2021a__PD_scatter" data-figure-spec-src="Fig5HepaticImpairment/Fig5HepaticImpairment_Frost2021a__PD_scatter.spec.js">
+  <img loading="lazy" src="Fig5HepaticImpairment/Fig5HepaticImpairment_Frost2021a__PD_scatter.svg" alt="Frost2021a__PD_scatter" width="482" height="410">
+        <figcaption><span class="mono">Frost2021a__PD_scatter</span>: Anti-Xa (IU) [1/ml] over apixaban plasma [μM]. Lines are the simulations of the model and markers the measured data.</figcaption></figure><figure data-figure="Fig5" data-figure-spec-src="Fig5HepaticImpairment/Fig5HepaticImpairment_Fig5.spec.js">
+  <img loading="lazy" src="Fig5HepaticImpairment/Fig5HepaticImpairment_Fig5.svg" alt="Fig5" width="2016" height="1440">
+        <figcaption><span class="mono">Fig5</span></figcaption></figure>    </div>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name"><a href="Fig6Food/Fig6Food.html">Fig6Food</a></span>
+      <span class="exp">5 figure(s) · 1 model(s)</span>
+    </header>
+    <div class="grid">
+<figure data-figure="Song2016__PK" data-figure-spec-src="Fig6Food/Fig6Food_Song2016__PK.spec.js">
+  <img loading="lazy" src="Fig6Food/Fig6Food_Song2016__PK.svg" alt="Song2016__PK" width="1109" height="821">
+        <figcaption><span class="mono">Song2016__PK</span>: Apixaban plasma [μM] over time [h] in 4 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Frost2013__Fig1B" data-figure-spec-src="Fig6Food/Fig6Food_Frost2013__Fig1B.spec.js">
+  <img loading="lazy" src="Fig6Food/Fig6Food_Frost2013__Fig1B.svg" alt="Frost2013__Fig1B" width="482" height="410">
+        <figcaption><span class="mono">Frost2013__Fig1B</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Kreutz2017__PK" data-figure-spec-src="Fig6Food/Fig6Food_Kreutz2017__PK.spec.js">
+  <img loading="lazy" src="Fig6Food/Fig6Food_Kreutz2017__PK.svg" alt="Kreutz2017__PK" width="482" height="410">
+        <figcaption><span class="mono">Kreutz2017__PK</span>: Apixaban plasma [μM] over time [h]. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Kreutz2017__PD" data-figure-spec-src="Fig6Food/Fig6Food_Kreutz2017__PD.spec.js">
+  <img loading="lazy" src="Fig6Food/Fig6Food_Kreutz2017__PD.svg" alt="Kreutz2017__PD" width="1746" height="410">
+        <figcaption><span class="mono">Kreutz2017__PD</span>: PT ratio [-], aPTT ratio [-] and anti-Xa [ng/ml] over time [h] in 3 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data.</figcaption></figure><figure data-figure="Fig6" data-figure-spec-src="Fig6Food/Fig6Food_Fig6.spec.js">
+  <img loading="lazy" src="Fig6Food/Fig6Food_Fig6.svg" alt="Fig6" width="2016" height="1440">
+        <figcaption><span class="mono">Fig6</span></figcaption></figure>    </div>
+  </div>
+  <div class="card mapping" data-filter="card">
+    <header>
+      <span class="name"><a href="Fig7BodyWeight/Fig7BodyWeight.html">Fig7BodyWeight</a></span>
+      <span class="exp">3 figure(s) · 2 model(s)</span>
+    </header>
+    <div class="grid">
+<figure data-figure="Upreti2013__Fig1" data-figure-spec-src="Fig7BodyWeight/Fig7BodyWeight_Upreti2013__Fig1.spec.js">
+  <img loading="lazy" src="Fig7BodyWeight/Fig7BodyWeight_Upreti2013__Fig1.svg" alt="Upreti2013__Fig1" width="1109" height="410">
+        <figcaption><span class="mono">Upreti2013__Fig1</span>: Apixaban plasma [μM] and apixaban urine [μmol] over time [h] in 2 panels. Bands are the 5% to 95% quantiles of the simulations across the uncertainty and markers the measured data with their error bars.</figcaption></figure><figure data-figure="Upreti2013__FigScatter" data-figure-spec-src="Fig7BodyWeight/Fig7BodyWeight_Upreti2013__FigScatter.spec.js">
+  <img loading="lazy" src="Fig7BodyWeight/Fig7BodyWeight_Upreti2013__FigScatter.svg" alt="Upreti2013__FigScatter" width="482" height="410">
+        <figcaption><span class="mono">Upreti2013__FigScatter</span>: Anti-Xa (IU) [1/ml] over apixaban plasma [μM]. Lines are the simulations of the model and markers the measured data.</figcaption></figure><figure data-figure="Fig7" data-figure-spec-src="Fig7BodyWeight/Fig7BodyWeight_Fig7.spec.js">
+  <img loading="lazy" src="Fig7BodyWeight/Fig7BodyWeight_Fig7.svg" alt="Fig7" width="2016" height="1080">
+        <figcaption><span class="mono">Fig7</span></figcaption></figure>    </div>
   </div>
   <p class="empty hidden" data-empty>No experiment matches the search.</p>
 </section>
@@ -770,10 +784,10 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
 </main>
 
 <footer>
-<br>created by sbmlsim 0.23.0</footer>
+<br>created by sbmlsim 0.80.0</footer>
 
-<div id="lightbox"><img alt=""></div>
-
+<div id="lightbox"></div>
+<script src="figures.js" defer></script>
 <script>
 (function () {
   "use strict";
@@ -887,14 +901,31 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
 
   // ---- click a figure to enlarge it ------------------------------------
   const lightbox = document.getElementById("lightbox");
-  const lightboxImage = lightbox.querySelector("img");
-  function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
-  for (const image of document.querySelectorAll("figure img")) {
-    image.addEventListener("click", () => {
-      lightboxImage.src = image.getAttribute("src");
-      lightbox.classList.add("open");
-    });
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
   }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
   lightbox.addEventListener("click", closeLightbox);
 
   apply();

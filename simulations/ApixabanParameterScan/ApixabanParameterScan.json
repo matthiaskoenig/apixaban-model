@@ -1,10 +1,10 @@
 {
   "experiment_id": "ApixabanParameterScan",
-  "engine": "roadrunner",
-  "base_path": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban",
+  "engine": "core",
+  "base_path": "../../../src/pkdb_models/models/apixaban",
   "data_path": [
-    "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/data/apixaban",
-    "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/data/edoxaban"
+    "../../../src/pkdb_models/models/apixaban/data/apixaban",
+    "../../../src/pkdb_models/models/apixaban/data/edoxaban"
   ],
   "models": {
     "model": {
@@ -13,8 +13,8 @@
       "language": "SBML",
       "language_type": "SBML",
       "source": {
-        "source": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
-        "path": "/home/mkoenig/git/pkdb_models-api/.release-0.8.0/repository/src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
+        "source": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
+        "path": "../../../src/pkdb_models/models/apixaban/models/output/models/apixaban_body_flat.xml",
         "content": null
       },
       "base_path": null,
@@ -170,7 +170,8 @@
             7,
             8,
             9,
-            10
+            10,
+            11
           ],
           "values": {
             "f_renal_function": {
@@ -184,6 +185,7 @@
                 0.3999999999999992,
                 0.7,
                 0.8079999999999984,
+                1.0,
                 1.4,
                 2.0
               ],

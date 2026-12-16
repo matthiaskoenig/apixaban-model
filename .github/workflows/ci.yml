@@ -23,14 +23,13 @@ jobs:
           python-version: ${{ matrix.python-version }}
           enable-cache: true
 
-      - name: Put libpython on the library search path
-        # the extension of libroadrunner links against libpython. The standalone
-        # interpreters uv installs ship it in their `lib`, where the loader does
-        # not look; without it the import of roadrunner fails with
-        # `libpython3.14.so.1.0: cannot open shared object file`
+      - name: Install the library of HDF5
+        # h5py, a dependency of sbmlsim, publishes no wheel for the newest python
+        # of the matrix yet (3.15), and its build from the source distribution
+        # fails without the library: `libhdf5.so: cannot open shared object file`
         run: |
-          prefix=$(uv run --no-project python -c "import sys; print(sys.base_prefix)")
-          echo "LD_LIBRARY_PATH=$prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libhdf5-dev
 
       - name: Install dependencies
         run: uv sync --locked
@@ -40,6 +39,13 @@ jobs:
 
       - name: List the analyses and the experiments
         run: uv run python -m sbmlsim.run list pkdb_models.models.apixaban:MODEL --experiments
+
+      - name: Plan the workflow of simrun
+        # every task of the workflow of the analyses is planned by its task type,
+        # which checks its settings, without running it
+        run: |
+          uv run --group simrun simrun estimate specs/analysis.yaml --source model=. --local
+          uv run --group simrun simrun serve --local --stop
 
   docker:
     runs-on: ubuntu-latest

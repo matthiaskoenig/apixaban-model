@@ -1,0 +1,29 @@
+{
+  "sets": [
+    {
+      "sid": "PD_20261209_023047__ed100_0",
+      "values": {
+        "COAG__slope_api_INR": 481.2162038617041,
+        "COAG__slope_api_PT": 966.9728471984131,
+        "COAG__Emax_mPT": 6.119969941964087,
+        "COAG__EC50_api_mPT": 0.0019539221986815047,
+        "COAG__Emax_aPTT": 0.3632993677813691,
+        "COAG__EC50_api_aPTT": 0.000740970894224179,
+        "COAG__antiXa_slope": 5399.682222394647,
+        "COAG__antiXa_gram_slope": 427920.8919892203
+      },
+      "units": {
+        "COAG__slope_api_INR": "1/(mmol/l)",
+        "COAG__slope_api_PT": "1/(mmol/l)",
+        "COAG__Emax_mPT": "dimensionless",
+        "COAG__EC50_api_mPT": "mmol/l",
+        "COAG__Emax_aPTT": "dimensionless",
+        "COAG__EC50_api_aPTT": "mmol/l",
+        "COAG__antiXa_slope": "1/ml/(mmol/l)",
+        "COAG__antiXa_gram_slope": "ng/ml/(mmol/l)"
+      },
+      "cost": 62.03038094844989,
+      "provenance": "optimization 'PD_20261209_023047__ed100', run '6'"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figure 6: the effect of food on apixaban</title>
+<style>
+body { font-family: sans-serif; max-width: 1500px; margin: 2em auto; padding: 0 1em;
+  line-height: 1.5; color: #1f2328; }
+nav a { margin-right: 1em; }
+figure { margin: 1em 0 3em; }
+figure img, figure svg { width: 100%; height: auto; background: #fff; }
+/* the script of the figures draws an interactive SVG in place of the image */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: #59636e; font-size: 0.95em; margin-top: 0.5em; }
+figcaption p { margin: 0.4em 0; }
+.source { color: #59636e; }
+</style>
+<script src="figures.js" defer></script>
+</head>
+<body>
+<nav><a href="index.html">all figures</a> <a href="Fig6_food.svg">SVG</a> <a href="Fig6_food.png">PNG</a> <a href="Fig6_food.json">JSON</a></nav>
+<h1>Figure 6: the effect of food on apixaban</h1>
+<p class="source">The figures of the results of Myshkina M, Babaeva M, Nguyen LC, Bedón S, Metternich J, Elias M, König M. An Open and Reproducible Digital Twin for Personalised Anticoagulant Therapy: Modelling Apixaban Pharmacokinetics and Pharmacodynamics. Preprints.org 2026, 202605.0249 v1, <a href="https://www.preprints.org/manuscript/202605.0249/v1">doi:10.20944/preprints202605.0249.v1</a>, drawn with the current model.</p>
+<figure data-figure="Fig6_food" data-figure-spec-src="Fig6_food.spec.js"><img src="Fig6_food.svg" alt="Figure 6: the effect of food on apixaban" width="2016" height="1440"><figcaption><p>B: the AUC, Cmax, tmax and half-life of apixaban and the maximal INR, PT and aPTT relative to their baselines and the maximal anti-factor Xa activity after a single oral dose of 5 mg (a tablet) from fasted (0, the default) to fed (1): the fed state of the library (`FED`) slows the gastric emptying. The markers are the fasted and fed arms of Frost2013 (10 mg, scaled to 5 mg) and Song2016 (5 mg), the geometric means of the AUC and Cmax and the means of the half-life (error bars the SD) and the medians of tmax (dashed lines the range). C: the studies of food, the simulations (lines) with their data (markers): Song2016 and Frost2013, 5 and 10 mg fasted and after a high-fat breakfast; Kreutz2017, 5 mg twice daily with breakfast and dinner, day 7 of plasma, the PT and aPTT ratios and the anti-factor Xa activity in ng/ml.</p><p>Panel A of the preprint, a drawing, is not reproduced. Differences to the preprint: the preprint scanned the absorbed fraction of the dose (0.1 to 1.5) as the effect of food, the current model has the slower gastric emptying of the fed state of the library, which the fed arms of the studies set, so the scan is the fed state; its effect on the extent of the absorption is small (the AUC about +6 % fed against fasted; Frost2013 +4 %, Song2016 -20 %). The study means are those of the curated tables of the studies (Frost2013 Table 2A, Song2016 Table 3).</p></figcaption></figure>
+</body>
+</html>

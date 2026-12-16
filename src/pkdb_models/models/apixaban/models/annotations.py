@@ -1,7 +1,7 @@
 """Annotations of the apixaban models: the model, its compartments and species."""
 
 from pkpdsim.annotations import compartments as shared_compartments
-from sbmlutils.metadata import BQB
+from sbmlutils.metadata import BQB, PBPKO
 
 model: list = [
     # taxonomy
@@ -17,7 +17,7 @@ model: list = [
     # model relevance to a particular area
     (BQB.HAS_PROPERTY, "GO:0007596"),  # blood coagulation
     # model reference
-    # (BQB.IS_DESCRIBED_BY, "doi/10.20944/preprints202507.1945.v1"),  # preprint
+    (BQB.IS_DESCRIBED_BY, "doi/10.20944/preprints202605.0249.v1"),  # preprint
     (BQB.IS_DESCRIBED_BY, "doi/10.5281/zenodo.18877904"),  # apixaban-model
 ]
 
@@ -54,6 +54,6 @@ compartments: dict[str, list] = {
     **shared_compartments,
     "li": [
         *shared_compartments["li"],
-        (BQB.IS, "https://bioregistry.io/PBPKO:00558"),  # liver compartment
+        (BQB.IS, PBPKO.LIVER_COMPARTMENT),
     ],
 }

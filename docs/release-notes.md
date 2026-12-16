@@ -1,5 +1,159 @@
 # Release notes
 
+## Release notes for apixaban-model 0.9.0
+
+Made from pkdb_models 2302502652 with pkpdsim 0.67.0.
+
+App: <https://matthiaskoenig.github.io/apixaban-model/apixaban_app.html>
+
+This release adds the figures of the apixaban manuscript and the pages of the questions of the model to the app, and runs the model on the engine core of sbmlsim with refitted parameters. The model is described in the preprint doi:10.20944/preprints202605.0249.v1, which the models now name.
+
+**The figures of the manuscript.** The action `manuscript` (`run_simulation pkdb_models.models.apixaban --action manuscript`) draws figures 1 to 7 of the preprint with the current model, and the site of the release shows them on the page Manuscript figures. Figure 1 is the interactive whole-body model; figures 2 to 7 are the scans of the dose, the pharmacodynamics, the renal function, the Child-Pugh severity, the food and the body weight with the means of the studies and the timecourses of the studies of each question. The caption of every figure states how it differs from the preprint: the drawings of panel A are not reproduced, the dose is scanned up to 50 mg (the largest dose of the studies, the preprint scanned up to 100 mg), the renal function from 0.1 to 2, hepatic impairment by the Child-Pugh severity of the library instead of a cirrhosis degree, and food as the switch from fasted to fed.
+
+**The app.** The app has pages of the questions the model answers: the dose (with the food and the body weight), renal and hepatic impairment, the comedications (CYP3A4 and P-gp), the coagulation readouts, the dosing regimens and the body figure of both builds, on which a click on an organ shows its readouts. The study data of a page are drawn at the state of the knobs their experiment runs, the conditions of the data are offered per build (male and female), and a page can be linked directly (`apixaban_app.html?page=body`).
+
+**The data.** The dose table gave the healthy 5 mg group of Wang2016 the INR, PT and aPTT ratio maxima of its ESRD group; they are now those of the healthy group. The anti-factor Xa maximum of Frost2014 (1.12 IU/ml) stood in the column of the SD and is now its geometric mean. The scans read the geometric means of the dose table, which were left out of the dose figures before.
+
+**The fits.** The PK and the PD were refitted on 2026-12-09 (PK_20261209_022217__2152a, PD_20261209_023047__ed100). The refit of the PK raised the efflux of the mucosa, so the factors of the regional absorption were derived again from Byon2018 (lower ileum 0.149 to 0.159, colon 0.0567 to 0.0596) and the PK fitted to the fixed point (`fabs_api` 0.711, `ka_api` 2.63 1/hr); the PD is fitted on it with the weighted least squares, since an effect can be 0 or negative. A refit of the PK under the log-normal error model is not adopted: it puts `fabs_api` at its upper bound, so the absorbed fraction no longer falls with the dose (see the TODO of the model).
+
+**The sensitivity analysis.** The global sensitivity analysis varies 31 parameters in seven groups (the control, three classes of renal and three Child-Pugh classes of hepatic impairment) as a Latin hypercube with the correlations of its points and as the first order and total indices of a polynomial chaos expansion, in place of the local analysis, FAST and Sobol of the control alone.
+
+**The engine core.** The models are simulated with the engine core of sbmlsim (sbmlsim-core) instead of libroadrunner, in the build of the release as in the app.
+
+**Contexts of use.** The verdicts of the assessment are those of 0.8.0: the doses and the interactions are supported, the renal function and the anti-factor Xa activity not supported, the description of the data and the coagulation have insufficient evidence.
+
+The changes since 0.8.0.
+
+### Core libraries
+
+pkpdsim 0.25.0 → 0.67.0 (latest 5 of 232):
+
+- **The engine is only permissive code.**
+- The default app of a model, written by sbmlsim 0.78.0, embeds sbmlsim-web 0.15.0 and ends in the footer of the lab.
+- **The form fields of the lobes explorer have an id and a name** (#401).
+- **The body of the cardiovascular dashboard starts below its heading** (#401).
+- The libsbml document stays bound while its model is read (`accumulating_states` and the tests of the proteins), which crashed a worker of the tests on windows (#400).
+
+sbmlsim 0.23.0 → 0.80.0 (latest 5 of 641):
+
+- A link opens the web app on a page (#985).
+- The HTML reports have the icon of sbmlsim (#982).
+- sbmlsim-core 0.91.1 (#981, #983, #984).
+- A native model calls the functions of mathlib for every non-exact function (0.88.0), so its results equal the ones of `engine.wasm` on every CPU; the results of wasm are unchanged.
+- The trust region and the other optimizers test their cost relative to the misfit of the data, and a fit of every parameter with the trust region solves its subproblem in the two-dimensional subspace (0.91.0); the fit fixtures pass unchanged.
+
+sbmlutils 0.17.2 → 0.23.0 (latest 5 of 49):
+
+- **sbmlsim-core 0.82.0 or newer is required**, formerly 0.74.0.
+- `jinja2` and `xmltodict` are no longer dependencies (#558).
+- **Removed:** `Model.get_json` and the deprecated name `sbmlutils.factory.xmltodict` (#558).
+- The citation information carries the release 0.22.0 (#559), and a test of the downloads closes the connections of its responses, so the tests pass with warnings treated as errors.
+- Nothing changes in the written SBML or in what is read back.
+
+### Libraries
+
+| Package | Previous | New |
+| --- | --- | --- |
+| `markdown-it-py` | 4.2.0 | 4.3.0 |
+| `numpy` | 2.5.4 | 2.5.5 |
+| `pandas` | 3.1.0 | 3.1.2 |
+| `petab` | 0.10.0 | 0.11.0 |
+| `pkpdsim` | 0.25.0 | 0.67.0 |
+| `pkpdutils` | 1.4.0 | 2.0.2 |
+| `pymetadata` | 0.8.3 | 0.10.0 |
+| `python-libsbml` | 5.21.2 | 5.22.0 |
+| `sbmlsim` | 0.23.0 | 0.80.0 |
+| `sbmlsim-core` | - | 0.92.1 |
+| `sbmlutils` | 0.17.2 | 0.23.0 |
+| `typst` | 0.15.0 | 0.15.2 |
+| `xarray` | 2026.9.0 | 2026.12.0 |
+
+39 other packages changed.
+
+<details>
+<summary>All changed packages</summary>
+
+| Package | Previous | New |
+| --- | --- | --- |
+| `certifi` | 2026.10.23 | - |
+| `charset-normalizer` | 3.5.2 | - |
+| `click` | 8.5.0 | 8.5.1 |
+| `cloudpickle` | 3.1.2 | 3.1.3 |
+| `cycler` | 0.12.1 | - |
+| `deepmerge` | 4.0.0 | - |
+| `dill` | 0.4.1 | - |
+| `fonttools` | 4.68.0 | - |
+| `h5netcdf` | 1.8.2 | 1.8.3 |
+| `httpcore2` | 2.16.0 | 2.18.1 |
+| `httpx2` | 2.16.0 | 2.18.1 |
+| `kiwisolver` | 1.5.1 | - |
+| `libroadrunner` | 2.11.1.dev670 | - |
+| `markdown` | 3.11.2 | 3.11.3 |
+| `markdown-it-py` | 4.2.0 | 4.3.0 |
+| `matplotlib` | 3.11.2 | - |
+| `multiprocess` | 0.70.19 | - |
+| `narwhals` | 2.28.0 | 2.29.0 |
+| `numpy` | 2.5.4 | 2.5.5 |
+| `packaging` | 26.3 | 26.4 |
+| `pandas` | 3.1.0 | 3.1.2 |
+| `petab` | 0.10.0 | 0.11.0 |
+| `pkdb` | 0.12.19 | 0.12.20 |
+| `pkpdsim` | 0.25.0 | 0.67.0 |
+| `pkpdutils` | 1.4.0 | 2.0.2 |
+| `pkpdutils-core` | - | 0.8.0 |
+| `platformdirs` | 4.14.3 | 4.14.8 |
+| `pydantic` | 2.14.2 | 2.14.4 |
+| `pydantic-core` | 2.50.2 | 2.50.5 |
+| `pymdown-extensions` | 12.3 | 13.1.2 |
+| `pymetadata` | 0.8.3 | 0.10.0 |
+| `pymetadata-core` | - | 0.5.0 |
+| `pyparsing` | 3.3.3 | - |
+| `python-libsbml` | 5.21.2 | 5.22.0 |
+| `pyyaml` | 6.0.3 | 6.0.4 |
+| `requests` | 2.34.2 | - |
+| `salib` | 1.6.0 | - |
+| `sbmlmath` | 0.4.1 | 0.6.0 |
+| `sbmlode` | 0.3.2 | - |
+| `sbmlsim` | 0.23.0 | 0.80.0 |
+| `sbmlsim-core` | - | 0.92.1 |
+| `sbmlutils` | 0.17.2 | 0.23.0 |
+| `seaborn` | 0.13.2 | - |
+| `simrun` | - | 0.7.0 |
+| `threadpoolctl` | 3.7.0 | 3.8.0 |
+| `typing-inspection` | 0.4.4 | 0.4.5 |
+| `typst` | 0.15.0 | 0.15.2 |
+| `urllib3` | 2.8.0 | - |
+| `xarray` | 2026.9.0 | 2026.12.0 |
+| `xmltodict` | 1.0.4 | - |
+| `zensical` | 0.0.74 | 0.1.3 |
+| `zensical-ui` | 0.0.41 | 0.0.43 |
+
+</details>
+
+### Data
+
+No changes.
+
+### Analysis
+
+#### Models
+
+- `apixaban_body.xml`: added 5 parameters; changed values `D50_dis_api` 9.0956 → 9.5035, `Ka_dis_api` 1.08229 → 1.02087, `Kp_api` 0.226161 → 0.224903, `f_ka_colon_api` 0.0567 → 0.0596, `f_ka_ile2_api` 0.149 → 0.159, `fabs_api` 0.682971 → 0.710699, `ftissue_api` 12.9389 → 12.6366, `fu_ref_api_m1` 0.0417292 → 0.041226, `fu_ref_api_m7` 0.001285 → 0.00128846, `ka_api` 2.77586 → 2.62943
+- `apixaban_body_female.xml`: added 5 parameters; changed values `D50_dis_api` 9.0956 → 9.5035, `Ka_dis_api` 1.08229 → 1.02087, `Kp_api` 0.226161 → 0.224903, `f_ka_colon_api` 0.0567 → 0.0596, `f_ka_ile2_api` 0.149 → 0.159, `fabs_api` 0.682971 → 0.710699, `ftissue_api` 12.9389 → 12.6366, `fu_ref_api_m1` 0.0417292 → 0.041226, `fu_ref_api_m7` 0.001285 → 0.00128846, `ka_api` 2.77586 → 2.62943
+- `apixaban_body_female_flat.xml`: added 5 parameters; changed values `COAG__EC50_api_aPTT` 0.00072065 → 0.000740971, `COAG__EC50_api_mPT` 0.0019122 → 0.00195392, `COAG__Emax_aPTT` 0.359659 → 0.363299, `COAG__Emax_mPT` 6.05369 → 6.11997, `COAG__antiXa_gram_slope` 430017 → 427921, `COAG__antiXa_slope` 5429.39 → 5399.68, `COAG__slope_api_INR` 485.386 → 481.216, `COAG__slope_api_PT` 974.832 → 966.973, `D50_dis_api` 9.0956 → 9.5035, `GU__APISEC_k` 0.269457 → 0.305389, `Ka_dis_api` 1.08229 → 1.02087, `Kp_api` 0.226161 → 0.224903, `LI__API2M_k` 0.0787734 → 0.0764109, `LI__M1EXBI_k` 0.0372352 → 0.0372603, `LI__M22M1_k` 0.00568318 → 0.00573027, `LI__M7EXBI_k` 0.132284 → 0.132276, `f_ka_colon_api` 0.0567 → 0.0596, `f_ka_ile2_api` 0.149 → 0.159, `fabs_api` 0.682971 → 0.710699, `ftissue_api` 12.9389 → 12.6366, `fu_ref_api_m1` 0.0417292 → 0.041226, `fu_ref_api_m7` 0.001285 → 0.00128846, `ka_api` 2.77586 → 2.62943
+- `apixaban_body_flat.xml`: added 5 parameters; changed values `COAG__EC50_api_aPTT` 0.00072065 → 0.000740971, `COAG__EC50_api_mPT` 0.0019122 → 0.00195392, `COAG__Emax_aPTT` 0.359659 → 0.363299, `COAG__Emax_mPT` 6.05369 → 6.11997, `COAG__antiXa_gram_slope` 430017 → 427921, `COAG__antiXa_slope` 5429.39 → 5399.68, `COAG__slope_api_INR` 485.386 → 481.216, `COAG__slope_api_PT` 974.832 → 966.973, `D50_dis_api` 9.0956 → 9.5035, `GU__APISEC_k` 0.269457 → 0.305389, `Ka_dis_api` 1.08229 → 1.02087, `Kp_api` 0.226161 → 0.224903, `LI__API2M_k` 0.0787734 → 0.0764109, `LI__M1EXBI_k` 0.0372352 → 0.0372603, `LI__M22M1_k` 0.00568318 → 0.00573027, `LI__M7EXBI_k` 0.132284 → 0.132276, `f_ka_colon_api` 0.0567 → 0.0596, `f_ka_ile2_api` 0.149 → 0.159, `fabs_api` 0.682971 → 0.710699, `ftissue_api` 12.9389 → 12.6366, `fu_ref_api_m1` 0.0417292 → 0.041226, `fu_ref_api_m7` 0.001285 → 0.00128846, `ka_api` 2.77586 → 2.62943
+
+#### Experiments
+
+- Added: `Fig2DoseDependency`, `Fig3Pharmacodynamics`, `Fig4RenalImpairment`, `Fig5HepaticImpairment`, `Fig6Food`, `Fig7BodyWeight`
+- Changed figures: `Abdollahizad2025`, `Bashir2018`, `Chang2016`, `Cui2013`, `DoseDependencyExperiment`, `Frost2013`, `Frost2013a`, `Frost2014`, `Frost2014a`, `Frost2015`, `Frost2015a`, `Frost2015b`, `Frost2017`, `Frost2018`, `Frost2021`, `Frost2021a`, `Garonzik2019`, `Jeong2019`, `Kreutz2017`, `Lenard2024`, `Lenard2025`, `Leong2024`, `Metze2021`, `Mikus2019`, `Raghavan2009`, `Rohr2024`, `Shaikh2021`, `Song2015`, `Song2016`, `Tirona2018`, `Upreti2013`, `Upreti2013a`, `Vakkalagadda2016`, `VandenBosch2021`, `Wang2014`, `Wang2016`
+- Changed simulations: `ApixabanParameterScan`
+
+#### Fits
+
+- `PD`: `PD_20261104_193909__02221` → `PD_20261209_023047__ed100`, moved `COAG__EC50_api_aPTT` 0.00072065 → 0.000740971, `COAG__EC50_api_mPT` 0.0019122 → 0.00195392, `COAG__Emax_aPTT` 0.359659 → 0.363299, `COAG__Emax_mPT` 6.05369 → 6.11997, `COAG__antiXa_gram_slope` 430017 → 427921, `COAG__antiXa_slope` 5429.39 → 5399.68, `COAG__slope_api_INR` 485.386 → 481.216, `COAG__slope_api_PT` 974.832 → 966.973
+- `PK`: `PK_20261031_104725__64222` → `PK_20261209_022217__2152a`, moved `D50_dis_api` 9.0956 → 9.5035, `GU__APISEC_k` 0.269457 → 0.305389, `Ka_dis_api` 1.08229 → 1.02087, `Kp_api` 0.226161 → 0.224903, `LI__API2M_k` 0.0787734 → 0.0764109, `LI__M1EXBI_k` 0.0372352 → 0.0372603, `LI__M22M1_k` 0.00568318 → 0.00573027, `LI__M7EXBI_k` 0.132284 → 0.132276, `fabs_api` 0.682971 → 0.710699, `ftissue_api` 12.9389 → 12.6366, `fu_ref_api_m1` 0.0417292 → 0.041226, `fu_ref_api_m7` 0.001285 → 0.00128846, `ka_api` 2.77586 → 2.62943
+
 ## Release notes for apixaban-model 0.8.0
 
 Made from pkdb_models a509edcd58 with pkpdsim 0.25.0.

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Song2015 | sbmlsim experiment</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxzdHlsZT4udjB7ZmlsbDojMWQyMDI0fS52MXtmaWxsOiM0YTUxNTd9LnYye2ZpbGw6I2QyNDYyYX1AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKXsudjB7ZmlsbDojZWNlZWYwfS52MXtmaWxsOiNhYWIyYjl9LnYye2ZpbGw6I2U1NTUzYX19PC9zdHlsZT48cGF0aCBjbGFzcz0idjEiIGQ9Ik0wIDEgTDMgMSBMMyAyIEwwIDIgWiIvPjxwYXRoIGNsYXNzPSJ2MiIgZD0iTTggMSBMOCAyIEwzIDIgTDMgMSBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTUgMSBMMTUgMiBMOCAyIEw4IDEgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTAgMCBMMyAwIEwzIDMgTDAgMyBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTEgMCBMMTEgMyBMOCAzIEw4IDAgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTEyIDAgTDE1IDAgTDE1IDMgTDEyIDMgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTExIDUgTDExIDYgTDAgNiBMMCA1IFoiLz48cGF0aCBjbGFzcz0idjIiIGQ9Ik0xNSA1IEwxNSA2IEwxMSA2IEwxMSA1IFoiLz48cGF0aCBjbGFzcz0idjAiIGQ9Ik0zIDQgTDMgNyBMMCA3IEwwIDQgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTQgNCBMNyA0IEw3IDcgTDQgNyBaIi8+PHBhdGggY2xhc3M9InYwIiBkPSJNMTEgNyBMOCA3IEw4IDQgTDExIDQgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTcgOSBMNyAxMCBMMCAxMCBMMCA5IFoiLz48cGF0aCBjbGFzcz0idjIiIGQ9Ik0xMiA5IEwxMiAxMCBMNyAxMCBMNyA5IFoiLz48cGF0aCBjbGFzcz0idjEiIGQ9Ik0xNSA5IEwxNSAxMCBMMTIgMTAgTDEyIDkgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTAgMTEgTDAgOCBMMyA4IEwzIDExIFoiLz48cGF0aCBjbGFzcz0idjAiIGQ9Ik00IDExIEw0IDggTDcgOCBMNyAxMSBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTUgOCBMMTUgMTEgTDEyIDExIEwxMiA4IFoiLz48cGF0aCBjbGFzcz0idjEiIGQ9Ik0wIDEzIEwzIDEzIEwzIDE0IEwwIDE0IFoiLz48cGF0aCBjbGFzcz0idjIiIGQ9Ik04IDEzIEw4IDE0IEwzIDE0IEwzIDEzIFoiLz48cGF0aCBjbGFzcz0idjEiIGQ9Ik0xNSAxMyBMMTUgMTQgTDggMTQgTDggMTMgWiIvPjxwYXRoIGNsYXNzPSJ2MCIgZD0iTTMgMTUgTDAgMTUgTDAgMTIgTDMgMTIgWiIvPjxwYXRoIGNsYXNzPSJ2MSIgZD0iTTggMTUgTDggMTIgTDExIDEyIEwxMSAxNSBaIi8+PHBhdGggY2xhc3M9InYxIiBkPSJNMTIgMTUgTDEyIDEyIEwxNSAxMiBMMTUgMTUgWiIvPjwvc3ZnPgo=">
 <style>
 :root {
   --bg: #ffffff; --bg-soft: #f6f7f9; --bg-card: #ffffff;
@@ -130,10 +131,33 @@ tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
   border-radius: 6px; border: 1px solid var(--line);
   background: var(--bg); color: var(--fg); box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
   font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left;
-  white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s;
-  z-index: 20; pointer-events: none;
+  white-space: normal; z-index: 20; pointer-events: none;
+  /* not drawn until it is asked for: a hidden tooltip near the right edge of
+     the page would widen the page and give it a horizontal scrollbar */
+  display: none;
 }
-.hint:hover::after, .hint:focus::after { opacity: 1; visibility: visible; }
+.hint:hover::after, .hint:focus::after { display: block; }
+/* a table wider than its card, e.g. the metrics with a column per criterion,
+   scrolls inside the card and not out of it; the tooltips of its header open
+   downwards, into the table, since the card clips what leaves it */
+.card.scroll { overflow-x: auto; }
+/* a shadow at an edge the table continues past, since an overlay scrollbar
+   shows nothing until the table is scrolled: the covers in the colour of the
+   card move with the table and hide a shadow at the edge it ends at */
+.card.scroll {
+  background:
+    linear-gradient(to right, var(--bg-card) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-card) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 14%), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 14%), transparent) right / 14px 100% no-repeat scroll,
+    var(--bg-card);
+}
+.card.scroll th .hint::after { bottom: auto; top: calc(100% + 8px); }
+/* a matrix, e.g. the correlation of the parameters with a column per
+   parameter, scrolls inside its card and not the page, its heading and its
+   text stay in place; the tooltips of its header open downwards */
+.matrix { overflow-x: auto; }
+.matrix th .hint::after { bottom: auto; top: calc(100% + 8px); }
 /* a tooltip of the last columns would leave the page */
 td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; transform: none; }
 /* on a phone a wide table scrolls inside its card and not the page; the
@@ -154,10 +178,13 @@ td:last-child .hint::after, th:last-child .hint::after { left: auto; right: 0; t
 }
 
 figure { margin: 0; }
-figure img {
+figure img, figure svg {
   width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
   border-radius: 8px; cursor: zoom-in;
 }
+figure[data-hydrated] svg { cursor: auto; }
+/* figures.js draws an interactive SVG in place of the image of a figure */
+figure[data-hydrated] > img { display: none !important; }
 figcaption { color: var(--fg-soft); font-size: 12.5px; margin-top: 6px; }
 
 .mapping { }
@@ -181,15 +208,13 @@ pre.code {
   display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
 }
 #lightbox.open { display: flex; }
-#lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+#lightbox img, #lightbox svg { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
 footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-width: 1400px; margin: 0 auto; }
 </style>
 <style>
-  /* an interactive figure is a page of its own, shown in place of the image */
-  figure iframe { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); }
   /* a figure of one panel is not stretched to the width of the page, a figure
      of many panels still uses it */
-  #figures figure img { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
+  #figures figure img, #figures figure svg { width: auto; max-width: 100%; max-height: 70vh; display: block; margin: 0 auto; }
   .mapping header .exp a + a::before { content: "·"; color: var(--fg-soft); margin: 0 6px; }
 </style>
 </head>
@@ -254,12 +279,11 @@ footer { color: var(--fg-soft); font-size: 12.5px; padding: 8px 24px 32px; max-w
     <header>
       <span class="name mono">Fig1</span>
       <span class="exp">
-<a href="Song2015_Fig1.svg">svg</a>      </span>
+<a href="Song2015_Fig1.svg">svg</a><a href="Song2015_Fig1.json">spec</a>      </span>
     </header>
-    <figure>
-      <img loading="lazy" src="Song2015_Fig1.svg" alt="Fig1">
-    </figure>
-  </div>
+<figure data-figure="Fig1" data-figure-spec-src="Song2015_Fig1.spec.js">
+  <img loading="lazy" src="Song2015_Fig1.svg" alt="Fig1" width="1663" height="410">
+<figcaption>Apixaban plasma [μM] over time [h] in 3 panels (study 1; study 2; study 3). Lines are the simulations of the model and markers the measured data.</figcaption></figure>  </div>
   <p class="empty hidden" data-empty>No figure matches the search.</p>
 </section>
 
@@ -533,8 +557,8 @@ if __name__ == &#34;__main__&#34;:
 <footer>
 <a href="../index.html">all experiments</a> · <a href="../../../src/pkdb_models/models/apixaban/experiments/studies/song2015.py" title="../../../src/pkdb_models/models/apixaban/experiments/studies/song2015.py">song2015.py</a></footer>
 
-<div id="lightbox"><img alt=""></div>
-
+<div id="lightbox"></div>
+<script src="../figures.js" defer></script>
 <script>
 (function () {
   "use strict";
@@ -648,14 +672,31 @@ if __name__ == &#34;__main__&#34;:
 
   // ---- click a figure to enlarge it ------------------------------------
   const lightbox = document.getElementById("lightbox");
-  const lightboxImage = lightbox.querySelector("img");
-  function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
-  for (const image of document.querySelectorAll("figure img")) {
-    image.addEventListener("click", () => {
-      lightboxImage.src = image.getAttribute("src");
-      lightbox.classList.add("open");
-    });
+  function closeLightbox() { lightbox.classList.remove("open"); lightbox.replaceChildren(); }
+  function enlarge(figure) {
+    let copy;
+    if (figure.tagName.toLowerCase() === "svg") {
+      copy = figure.cloneNode(true);
+    } else {
+      copy = document.createElement("img");
+      copy.alt = "";
+      copy.src = figure.getAttribute("src");
+    }
+    lightbox.replaceChildren(copy);
+    lightbox.classList.add("open");
   }
+  // a figure which figures.js made interactive takes the clicks for its
+  // legend and its curves and is enlarged by a double click; the script
+  // replaces its SVG, so the listeners are on the document
+  document.addEventListener("click", (event) => {
+    const node = event.target.closest("figure > img, figure > svg");
+    if (node && !node.parentElement.hasAttribute("data-hydrated")) enlarge(node);
+  });
+  document.addEventListener("dblclick", (event) => {
+    const figure = event.target.closest("figure[data-hydrated]");
+    const svg = figure && figure.querySelector("svg");
+    if (svg) enlarge(svg);
+  });
   lightbox.addEventListener("click", closeLightbox);
 
   apply();

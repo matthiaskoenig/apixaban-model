@@ -6,6 +6,14 @@ They are the registry of `MODEL`, the experiments its commands simulate.
 from sbmlsim.experiment import SimulationExperiment
 
 from pkdb_models.models.apixaban import MODEL
+from pkdb_models.models.apixaban.experiments.manuscript import (
+    Fig2DoseDependency,
+    Fig3Pharmacodynamics,
+    Fig4RenalImpairment,
+    Fig5HepaticImpairment,
+    Fig6Food,
+    Fig7BodyWeight,
+)
 from pkdb_models.models.apixaban.experiments.misc import DoseDependencyExperiment
 from pkdb_models.models.apixaban.experiments.scans.scan_parameters import (
     ApixabanParameterScan,
@@ -143,6 +151,16 @@ EXPERIMENTS: dict[str, list[type[SimulationExperiment]]] = {
     "scans": [
         ApixabanParameterScan,
     ],
+    # the figures of the results of the manuscript, each the scan of its
+    # parameter with the experiments of its studies (the action `manuscript`)
+    "manuscript": [
+        Fig2DoseDependency,
+        Fig3Pharmacodynamics,
+        Fig4RenalImpairment,
+        Fig5HepaticImpairment,
+        Fig6Food,
+        Fig7BodyWeight,
+    ],
 }
 # the studies which are in none of the groups of special populations
 EXPERIMENTS["other"] = [
@@ -155,7 +173,12 @@ EXPERIMENTS["other"] = [
     + EXPERIMENTS["hepatic_impairment"]
     + EXPERIMENTS["renal_impairment"]
 ]
-EXPERIMENTS["all"] = EXPERIMENTS["studies"] + EXPERIMENTS["misc"] + EXPERIMENTS["scans"]
+EXPERIMENTS["all"] = (
+    EXPERIMENTS["studies"]
+    + EXPERIMENTS["misc"]
+    + EXPERIMENTS["scans"]
+    + EXPERIMENTS["manuscript"]
+)
 
 
 if __name__ == "__main__":

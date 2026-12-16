@@ -128,7 +128,7 @@ Frost2014	cmin	2.5	mg	apixaban	14			3.939		10.1	39					ng/ml
 Frost2014	tmax	2.5	mg	apixaban	14				2					1	3	hr
 Frost2014	aucend_24	2.5	mg	apixaban	14			317.26		1094	29					ng*hr/ml
 Frost2014	thalf	2.5	mg	apixaban	14			0.2367		7.89	3					hr
-Frost2014	antixa_activitymax	2.5	mg	apixaban	13			1.12								IU/ml
+Frost2014	antixa_activitymax	2.5	mg	apixaban	13					1.12						IU/ml
 #																
 Frost2014a	cmax	10	mg	apixaban	21			38.5		175						ng/ml
 Frost2014a	tmax	10	mg	apixaban	21				3					1	4	hr
@@ -691,6 +691,6 @@ Wang2016	tmax	5	mg	apixaban	8				2					1	4	hr
 Wang2016	thalf	5	mg	apixaban	8		20	14.45								hr
 Wang2016	cl_renal	5	mg	apixaban	8					11.3	44					ml/min
 #																
-Wang2016	inr_ratiomax	5	mg	apixaban	8		1.17	1.03								dimensionless
-Wang2016	pt_ratiomax	5	mg	apixaban	8		1.17	1.03								dimensionless
-Wang2016	aptt_ratiomax	5	mg	apixaban	8		1.07	1.03								dimensionless
+Wang2016	inr_ratiomax	5	mg	apixaban	8		1.31	0.2								dimensionless
+Wang2016	pt_ratiomax	5	mg	apixaban	8		1.32	0.2								dimensionless
+Wang2016	aptt_ratiomax	5	mg	apixaban	8		1.41	0.01								dimensionless

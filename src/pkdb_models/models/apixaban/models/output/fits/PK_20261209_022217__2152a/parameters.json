@@ -1,0 +1,39 @@
+{
+  "sets": [
+    {
+      "sid": "PK_20261209_022217__2152a_0",
+      "values": {
+        "ftissue_api": 12.636563843207025,
+        "Kp_api": 0.22490341719984622,
+        "LI__API2M_k": 0.0764108922722716,
+        "GU__APISEC_k": 0.3053888628829084,
+        "ka_api": 2.629428069801696,
+        "fabs_api": 0.7106987941662462,
+        "Ka_dis_api": 1.0208651758018263,
+        "D50_dis_api": 9.503498097536436,
+        "fu_ref_api_m1": 0.04122595249388525,
+        "fu_ref_api_m7": 0.0012884594151129178,
+        "LI__M1EXBI_k": 0.0372602781714648,
+        "LI__M7EXBI_k": 0.13227552575041335,
+        "LI__M22M1_k": 0.005730267698973818
+      },
+      "units": {
+        "ftissue_api": "l/min",
+        "Kp_api": "dimensionless",
+        "LI__API2M_k": "1/min",
+        "GU__APISEC_k": "1/min",
+        "ka_api": "1/hr",
+        "fabs_api": "dimensionless",
+        "Ka_dis_api": "1/hr",
+        "D50_dis_api": "mg",
+        "fu_ref_api_m1": "dimensionless",
+        "fu_ref_api_m7": "dimensionless",
+        "LI__M1EXBI_k": "1/min",
+        "LI__M7EXBI_k": "1/min",
+        "LI__M22M1_k": "1/min"
+      },
+      "cost": 114.39181486248545,
+      "provenance": "optimization 'PK_20261209_022217__2152a', run '0'"
+    }
+  ]
+}

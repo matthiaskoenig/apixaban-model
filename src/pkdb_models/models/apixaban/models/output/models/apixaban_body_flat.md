@@ -1,6 +1,6 @@
 # Apixaban body model
 
-Model `apixaban_body`, SBML Level 3 Version 2, read from apixaban\_body\_flat.xml, written by sbmlode 0.3.2.
+Model `apixaban_body`, SBML Level 3 Version 2, read from apixaban\_body\_flat.xml, written by sbmlsim-core 0.92.1.
 
 Physiologically based pharmacokinetic/pharmacodynamic (PBPK/PD) model apixaban (body model)
 
@@ -422,6 +422,7 @@ This model is distributed in the hope that it will be useful, but WITHOUT ANY WA
 | $\mathrm{GFR}$ | `GFR` | glomerular filtration rate \[l/min\] |  | l/min | ✓ |
 | $\mathrm{CP}_{\mathrm{severity}}$ | `CP_severity` | severity of liver cirrhosis | $0$ | \- | ✓ |
 | $\mathrm{HF}_{\mathrm{severity}}$ | `HF_severity` | severity of heart failure | $0$ | \- | ✓ |
+| $\mathrm{CA}_{\mathrm{severity}}$ | `CA_severity` | severity of cancer | $0$ | \- | ✓ |
 | $\mathrm{CKD}_{\mathrm{hepatic}}$ | `CKD_hepatic` | hepatic changes of chronic kidney disease | $0$ | \- | ✓ |
 | $\mathrm{fcp}_{\mathrm{functional\_liver}}$ | `fcp_functional_liver` | cirrhosis factor functional\_liver |  | \- | ✓ |
 | $\mathrm{fcp}_{\mathrm{hepatic\_artery\_flow}}$ | `fcp_hepatic_artery_flow` | cirrhosis factor hepatic\_artery\_flow |  | \- | ✓ |
@@ -445,6 +446,10 @@ This model is distributed in the hope that it will be useful, but WITHOUT ANY WA
 | $\mathrm{fhf}_{\mathrm{liver\_flow}}$ | `fhf_liver_flow` | heart failure factor liver flow |  | \- | ✓ |
 | $\mathrm{fhf}_{\mathrm{kidney\_flow}}$ | `fhf_kidney_flow` | heart failure factor kidney flow |  | \- | ✓ |
 | $\mathrm{fhf}_{\mathrm{peripheral\_flow}}$ | `fhf_peripheral_flow` | heart failure factor peripheral flow |  | \- | ✓ |
+| $\mathrm{fca}_{\mathrm{albumin}}$ | `fca_albumin` | cancer factor albumin |  | \- | ✓ |
+| $\mathrm{fca}_{\mathrm{agp}}$ | `fca_agp` | cancer factor agp |  | \- | ✓ |
+| $\mathrm{fca}_{\mathrm{hematocrit}}$ | `fca_hematocrit` | cancer factor hematocrit |  | \- | ✓ |
+| $\mathrm{fca}_{\mathrm{li\_cyp3a4}}$ | `fca_li_cyp3a4` | cancer factor li\_cyp3a4 |  | \- | ✓ |
 | $\mathrm{fimp}_{\mathrm{Qhe}}$ | `fimp_Qhe` | impairment factor Qhe |  | \- | ✓ |
 | $\mathrm{fimp}_{\mathrm{Qbr}}$ | `fimp_Qbr` | impairment factor Qbr |  | \- | ✓ |
 | $\mathrm{fimp}_{\mathrm{Qli}}$ | `fimp_Qli` | impairment factor Qli |  | \- | ✓ |
@@ -473,12 +478,12 @@ This model is distributed in the hope that it will be useful, but WITHOUT ANY WA
 | $\mathrm{fu}_{\mathrm{ref\_api}}$ | `fu_ref_api` | reference fraction unbound api | $0.131$ | \- | ✓ |
 | $\mathrm{fu}_{\mathrm{api}}$ | `fu_api` | fraction unbound api |  | \- | ✓ |
 | $f_{\mathrm{reabsorbed\_api}}$ | `f_reabsorbed_api` | fraction reabsorbed api | $0$ | \- | ✓ |
-| $\mathrm{Kp}_{\mathrm{api}}$ | `Kp_api` | tissue to plasma coefficient api | $0.226161223801224$ | \- | ✓ |
-| $\mathrm{ftissue}_{\mathrm{api}}$ | `ftissue_api` | whole-body exchange api \[l/min\] | $12.9388974695916$ | l/min | ✓ |
+| $\mathrm{Kp}_{\mathrm{api}}$ | `Kp_api` | tissue to plasma coefficient api | $0.224903417199846$ | \- | ✓ |
+| $\mathrm{ftissue}_{\mathrm{api}}$ | `ftissue_api` | whole-body exchange api \[l/min\] | $12.636563843207$ | l/min | ✓ |
 | $\mathrm{Vti}_{\mathrm{total\_ref\_api}}$ | `Vti_total_ref_api` | reference tissue volume of the organs api enters \[l\] | $62.7281724463884$ | l | ✓ |
 | $\mathrm{BP}_{\mathrm{api}}$ | `BP_api` | blood to plasma ratio api |  | \- | ✓ |
 | $\mathrm{Mr}_{\mathrm{api\_m1}}$ | `Mr_api_m1` | molecular weight api\_m1 \[g/mole\] | $525.5$ | g/mol | ✓ |
-| $\mathrm{fu}_{\mathrm{ref\_api\_m1}}$ | `fu_ref_api_m1` | reference fraction unbound api\_m1 | $0.0417291817985422$ | \- | ✓ |
+| $\mathrm{fu}_{\mathrm{ref\_api\_m1}}$ | `fu_ref_api_m1` | reference fraction unbound api\_m1 | $0.0412259524938852$ | \- | ✓ |
 | $\mathrm{fu}_{\mathrm{api\_m1}}$ | `fu_api_m1` | fraction unbound api\_m1 |  | \- | ✓ |
 | $f_{\mathrm{reabsorbed\_api\_m1}}$ | `f_reabsorbed_api_m1` | fraction reabsorbed api\_m1 | $0$ | \- | ✓ |
 | $\mathrm{Kp}_{\mathrm{api\_m1}}$ | `Kp_api_m1` | tissue to plasma coefficient api\_m1 | $1$ | \- | ✓ |
@@ -488,27 +493,27 @@ This model is distributed in the hope that it will be useful, but WITHOUT ANY WA
 | $\mathrm{fu}_{\mathrm{api\_m2}}$ | `fu_api_m2` | fraction unbound api\_m2 |  | \- | ✓ |
 | $\mathrm{BP}_{\mathrm{api\_m2}}$ | `BP_api_m2` | blood to plasma ratio api\_m2 |  | \- | ✓ |
 | $\mathrm{Mr}_{\mathrm{api\_m7}}$ | `Mr_api_m7` | molecular weight api\_m7 \[g/mole\] | $475.5$ | g/mol | ✓ |
-| $\mathrm{fu}_{\mathrm{ref\_api\_m7}}$ | `fu_ref_api_m7` | reference fraction unbound api\_m7 | $0.001284996162871$ | \- | ✓ |
+| $\mathrm{fu}_{\mathrm{ref\_api\_m7}}$ | `fu_ref_api_m7` | reference fraction unbound api\_m7 | $0.00128845941511292$ | \- | ✓ |
 | $\mathrm{fu}_{\mathrm{api\_m7}}$ | `fu_api_m7` | fraction unbound api\_m7 |  | \- | ✓ |
 | $f_{\mathrm{reabsorbed\_api\_m7}}$ | `f_reabsorbed_api_m7` | fraction reabsorbed api\_m7 | $0$ | \- | ✓ |
 | $\mathrm{Kp}_{\mathrm{api\_m7}}$ | `Kp_api_m7` | tissue to plasma coefficient api\_m7 | $1$ | \- | ✓ |
 | $\mathrm{BP}_{\mathrm{api\_m7}}$ | `BP_api_m7` | blood to plasma ratio api\_m7 |  | \- | ✓ |
 | $k_{\mathrm{bile}}$ | `k_bile` | transit bile to intestinal lumen \[1/min\] | $0.01$ | 1/min | ✓ |
-| $\mathrm{ka}_{\mathrm{api}}$ | `ka_api` | absorption api \[1/hr\] | $2.77585725524381$ | 1/hr | ✓ |
+| $\mathrm{ka}_{\mathrm{api}}$ | `ka_api` | absorption api \[1/hr\] | $2.6294280698017$ | 1/hr | ✓ |
 | $\mathrm{ka}_{\mathrm{api\_m1}}$ | `ka_api_m1` | absorption api\_m1 \[1/hr\] | $0$ | 1/hr | ✓ |
 | $\mathrm{ka}_{\mathrm{api\_m2}}$ | `ka_api_m2` | absorption api\_m2 \[1/hr\] | $0$ | 1/hr | ✓ |
 | $\mathrm{ka}_{\mathrm{api\_m7}}$ | `ka_api_m7` | absorption api\_m7 \[1/hr\] | $0$ | 1/hr | ✓ |
-| $\mathrm{fabs}_{\mathrm{api}}$ | `fabs_api` | fraction absorbed api | $0.682971030762384$ | \- | ✓ |
-| $f_{\mathrm{ka\_colon\_api}}$ | `f_ka_colon_api` | absorption factor large intestine api | $0.0567$ | \- | ✓ |
-| $f_{\mathrm{ka\_ile2\_api}}$ | `f_ka_ile2_api` | absorption factor lower ileum api | $0.149$ | \- | ✓ |
+| $\mathrm{fabs}_{\mathrm{api}}$ | `fabs_api` | fraction absorbed api | $0.710698794166246$ | \- | ✓ |
+| $f_{\mathrm{ka\_colon\_api}}$ | `f_ka_colon_api` | absorption factor large intestine api | $0.0596$ | \- | ✓ |
+| $f_{\mathrm{ka\_ile2\_api}}$ | `f_ka_ile2_api` | absorption factor lower ileum api | $0.159$ | \- | ✓ |
 | $\mathrm{FED}$ | `FED` | fed state (0 fasted, 1 fed) | $0$ | \- | ✓ |
 | $\mathrm{IVDOSE}_{\mathrm{api}}$ | `IVDOSE_api` | intravenous dose api \[mg\] | $0$ | mg |  |
 | $\mathrm{ti}_{\mathrm{api}}$ | `ti_api` | injection time api \[s\] | $10$ | s | ✓ |
 | $\mathrm{Kiv}_{\mathrm{api}}$ | `Kiv_api` | injection rate api \[1/min\] |  | 1/min |  |
 | $\mathrm{Ri}_{\mathrm{api}}$ | `Ri_api` | infusion rate api \[mg/min\] | $0$ | mg/min | ✓ |
 | $\mathrm{PODOSE}_{\mathrm{api}}$ | `PODOSE_api` | oral dose api (tablet) \[mg\] | $0$ | mg |  |
-| $\mathrm{Ka}_{\mathrm{dis\_api}}$ | `Ka_dis_api` | dissolution rate api \[1/hr\] | $1.08228543237278$ | 1/hr | ✓ |
-| $\mathrm{D50}_{\mathrm{dis\_api}}$ | `D50_dis_api` | undissolved amount of half the dissolution rate api \[mg\] | $9.09559808800995$ | mg | ✓ |
+| $\mathrm{Ka}_{\mathrm{dis\_api}}$ | `Ka_dis_api` | dissolution rate api \[1/hr\] | $1.02086517580183$ | 1/hr | ✓ |
+| $\mathrm{D50}_{\mathrm{dis\_api}}$ | `D50_dis_api` | undissolved amount of half the dissolution rate api \[mg\] | $9.50349809753644$ | mg | ✓ |
 | $\mathrm{SOLDOSE}_{\mathrm{api}}$ | `SOLDOSE_api` | oral dose api (solution) \[mg\] | $0$ | mg |  |
 | $\mathrm{Ka}_{\mathrm{sol\_api}}$ | `Ka_sol_api` | application rate api (solution) \[1/hr\] | $60$ | 1/hr | ✓ |
 | $w_{\mathrm{arm\_sk}}$ | `w_arm_sk` | weight of venous outflow of the skin in the arm vein | $0.7$ | \- | ✓ |
@@ -610,11 +615,11 @@ This model is distributed in the hope that it will be useful, but WITHOUT ANY WA
 | $\mathrm{LI}_{\mathrm{\_Cu\_ic\_api\_m7}}$ | `LI__Cu_ic_api_m7` | unbound concentration api\_m7 intracellular space liver \[mM\] |  | mmol/l |  |
 | $\mathrm{LI}_{\mathrm{\_f\_cyp3a4}}$ | `LI__f_cyp3a4` | activity CYP3A4 | $1$ | \- | ✓ |
 | $\mathrm{LI}_{\mathrm{\_f\_sult1a1}}$ | `LI__f_sult1a1` | activity SULT1A1 | $1$ | \- | ✓ |
-| $\mathrm{LI}_{\mathrm{\_API2M\_k}}$ | `LI__API2M_k` | clearance per volume API2M \[1/min\] | $0.0787734166916452$ | 1/min | ✓ |
-| $\mathrm{LI}_{\mathrm{\_M22M1\_k}}$ | `LI__M22M1_k` | clearance per volume M22M1 \[1/min\] | $0.00568318344918954$ | 1/min | ✓ |
-| $\mathrm{LI}_{\mathrm{\_M1EXBI\_k}}$ | `LI__M1EXBI_k` | clearance per volume M1EXBI \[1/min\] | $0.0372352214739955$ | 1/min | ✓ |
+| $\mathrm{LI}_{\mathrm{\_API2M\_k}}$ | `LI__API2M_k` | clearance per volume API2M \[1/min\] | $0.0764108922722716$ | 1/min | ✓ |
+| $\mathrm{LI}_{\mathrm{\_M22M1\_k}}$ | `LI__M22M1_k` | clearance per volume M22M1 \[1/min\] | $0.00573026769897382$ | 1/min | ✓ |
+| $\mathrm{LI}_{\mathrm{\_M1EXBI\_k}}$ | `LI__M1EXBI_k` | clearance per volume M1EXBI \[1/min\] | $0.0372602781714648$ | 1/min | ✓ |
 | $\mathrm{LI}_{\mathrm{\_M2EXBI\_k}}$ | `LI__M2EXBI_k` | clearance per volume M2EXBI \[1/min\] | $0.0369505577062053$ | 1/min | ✓ |
-| $\mathrm{LI}_{\mathrm{\_M7EXBI\_k}}$ | `LI__M7EXBI_k` | clearance per volume M7EXBI \[1/min\] | $0.132283842466316$ | 1/min | ✓ |
+| $\mathrm{LI}_{\mathrm{\_M7EXBI\_k}}$ | `LI__M7EXBI_k` | clearance per volume M7EXBI \[1/min\] | $0.132275525750413$ | 1/min | ✓ |
 | $\mathrm{Cout}_{\mathrm{ki\_api}}$ | `Cout_ki_api` | outflow plasma concentration api kidney \[mM\] |  | mmol/l |  |
 | $\mathrm{KI}_{\mathrm{\_PS\_api}}$ | `KI__PS_api` | exchange plasma and tissue api \[l/min\] |  | l/min | ✓ |
 | $\mathrm{KI}_{\mathrm{\_Cu\_ti\_api}}$ | `KI__Cu_ti_api` | unbound concentration api tissue kidney \[mM\] |  | mmol/l |  |
@@ -695,7 +700,7 @@ This model is distributed in the hope that it will be useful, but WITHOUT ANY WA
 | $\mathrm{Cout}_{\mathrm{si\_api\_m7}}$ | `Cout_si_api_m7` | outflow plasma concentration api\_m7 small intestine \[mM\] |  | mmol/l |  |
 | $\mathrm{GU}_{\mathrm{\_f\_abcb1}}$ | `GU__f_abcb1` | activity ABCB1 | $1$ | \- | ✓ |
 | $\mathrm{GU}_{\mathrm{\_w\_uniform\_du}}$ | `GU__w_uniform_du` | share uniform mucosa duodenum |  | \- | ✓ |
-| $\mathrm{GU}_{\mathrm{\_APISEC\_k}}$ | `GU__APISEC_k` | clearance per volume APISEC \[1/min\] | $0.269457165189852$ | 1/min | ✓ |
+| $\mathrm{GU}_{\mathrm{\_APISEC\_k}}$ | `GU__APISEC_k` | clearance per volume APISEC \[1/min\] | $0.305388862882908$ | 1/min | ✓ |
 | $\mathrm{GU}_{\mathrm{\_w\_uniform\_jej1}}$ | `GU__w_uniform_jej1` | share uniform mucosa upper jejunum |  | \- | ✓ |
 | $\mathrm{GU}_{\mathrm{\_w\_uniform\_jej2}}$ | `GU__w_uniform_jej2` | share uniform mucosa lower jejunum |  | \- | ✓ |
 | $\mathrm{GU}_{\mathrm{\_w\_uniform\_ile1}}$ | `GU__w_uniform_ile1` | share uniform mucosa upper ileum |  | \- | ✓ |
@@ -751,11 +756,11 @@ This model is distributed in the hope that it will be useful, but WITHOUT ANY WA
 | $\mathrm{Cout}_{\mathrm{go\_api\_m7}}$ | `Cout_go_api_m7` | outflow plasma concentration api\_m7 gonads \[mM\] |  | mmol/l |  |
 | $\mathrm{COAG}_{\mathrm{\_INR\_ref}}$ | `COAG__INR_ref` | INR reference | $1$ | \- | ✓ |
 | $\mathrm{COAG}_{\mathrm{\_PT\_ref}}$ | `COAG__PT_ref` | prothrombin time reference | $12.5$ | s | ✓ |
-| $\mathrm{COAG}_{\mathrm{\_aPTT\_ref}}$ | `COAG__aPTT_ref` | activated partial thromboplastin reference | $28.4$ | s | ✓ |
+| $\mathrm{COAG}_{\mathrm{\_aPTT\_ref}}$ | `COAG__aPTT_ref` | activated partial thromboplastin time reference | $28.4$ | s | ✓ |
 | $\mathrm{COAG}_{\mathrm{\_mPT\_ref}}$ | `COAG__mPT_ref` | modified prothrombin time reference | $53.4$ | s | ✓ |
 | $\mathrm{COAG}_{\mathrm{\_INR}}$ | `COAG__INR` | INR |  | \- |  |
 | $\mathrm{COAG}_{\mathrm{\_PT}}$ | `COAG__PT` | prothrombin time |  | s |  |
-| $\mathrm{COAG}_{\mathrm{\_aPTT}}$ | `COAG__aPTT` | activated partial thromboplastin |  | s |  |
+| $\mathrm{COAG}_{\mathrm{\_aPTT}}$ | `COAG__aPTT` | activated partial thromboplastin time |  | s |  |
 | $\mathrm{COAG}_{\mathrm{\_mPT}}$ | `COAG__mPT` | modified prothrombin time |  | s |  |
 | $\mathrm{COAG}_{\mathrm{\_antiXa\_activity}}$ | `COAG__antiXa_activity` | anti-FXa activity |  | 1/ml |  |
 | $\mathrm{COAG}_{\mathrm{\_antiXa\_activity\_gram}}$ | `COAG__antiXa_activity_gram` | anti-FXa activity (apixaban calibrated) |  | ng/ml |  |
@@ -765,27 +770,196 @@ This model is distributed in the hope that it will be useful, but WITHOUT ANY WA
 | $\mathrm{COAG}_{\mathrm{\_PT\_change}}$ | `COAG__PT_change` | prothrombin time change |  | s |  |
 | $\mathrm{COAG}_{\mathrm{\_PT\_ratio}}$ | `COAG__PT_ratio` | prothrombin time ratio |  | \- |  |
 | $\mathrm{COAG}_{\mathrm{\_PT\_relchange}}$ | `COAG__PT_relchange` | prothrombin time relative change |  | \- |  |
-| $\mathrm{COAG}_{\mathrm{\_aPTT\_change}}$ | `COAG__aPTT_change` | activated partial thromboplastin change |  | s |  |
-| $\mathrm{COAG}_{\mathrm{\_aPTT\_ratio}}$ | `COAG__aPTT_ratio` | activated partial thromboplastin ratio |  | \- |  |
-| $\mathrm{COAG}_{\mathrm{\_aPTT\_relchange}}$ | `COAG__aPTT_relchange` | activated partial thromboplastin relative change |  | \- |  |
+| $\mathrm{COAG}_{\mathrm{\_aPTT\_change}}$ | `COAG__aPTT_change` | activated partial thromboplastin time change |  | s |  |
+| $\mathrm{COAG}_{\mathrm{\_aPTT\_ratio}}$ | `COAG__aPTT_ratio` | activated partial thromboplastin time ratio |  | \- |  |
+| $\mathrm{COAG}_{\mathrm{\_aPTT\_relchange}}$ | `COAG__aPTT_relchange` | activated partial thromboplastin time relative change |  | \- |  |
 | $\mathrm{COAG}_{\mathrm{\_mPT\_change}}$ | `COAG__mPT_change` | modified prothrombin time change |  | s |  |
 | $\mathrm{COAG}_{\mathrm{\_mPT\_ratio}}$ | `COAG__mPT_ratio` | modified prothrombin time ratio |  | \- |  |
 | $\mathrm{COAG}_{\mathrm{\_mPT\_relchange}}$ | `COAG__mPT_relchange` | modified prothrombin time relative change |  | \- |  |
-| $\mathrm{COAG}_{\mathrm{\_slope\_api\_INR}}$ | `COAG__slope_api_INR` | relative increase of the INR per apixaban concentration | $485.385979198431$ | l/mmol | ✓ |
-| $\mathrm{COAG}_{\mathrm{\_slope\_api\_PT}}$ | `COAG__slope_api_PT` | relative increase of the prothrombin time per apixaban concentration | $974.831512812244$ | l/mmol | ✓ |
-| $\mathrm{COAG}_{\mathrm{\_Emax\_mPT}}$ | `COAG__Emax_mPT` | maximal relative increase of the modified prothrombin time | $6.05368718520111$ | \- | ✓ |
-| $\mathrm{COAG}_{\mathrm{\_EC50\_api\_mPT}}$ | `COAG__EC50_api_mPT` | apixaban concentration of the half-maximal effect on the modified prothrombin time | $0.00191219547173888$ | mmol/l | ✓ |
-| $\mathrm{COAG}_{\mathrm{\_Emax\_aPTT}}$ | `COAG__Emax_aPTT` | maximal relative increase of the activated partial thromboplastin | $0.359659187476217$ | \- | ✓ |
-| $\mathrm{COAG}_{\mathrm{\_EC50\_api\_aPTT}}$ | `COAG__EC50_api_aPTT` | apixaban concentration of the half-maximal effect on the activated partial thromboplastin | $0.000720649954915313$ | mmol/l | ✓ |
-| $\mathrm{COAG}_{\mathrm{\_antiXa\_slope}}$ | `COAG__antiXa_slope` | anti-FXa activity per apixaban concentration | $5429.38716208968$ | l/ml/mmol | ✓ |
-| $\mathrm{COAG}_{\mathrm{\_antiXa\_gram\_slope}}$ | `COAG__antiXa_gram_slope` | anti-FXa activity (apixaban calibrated) per apixaban concentration | $430016.929599535$ | ng·l/ml/mmol | ✓ |
+| $\mathrm{COAG}_{\mathrm{\_slope\_api\_INR}}$ | `COAG__slope_api_INR` | relative increase of the INR per apixaban concentration | $481.216203861704$ | l/mmol | ✓ |
+| $\mathrm{COAG}_{\mathrm{\_slope\_api\_PT}}$ | `COAG__slope_api_PT` | relative increase of the prothrombin time per apixaban concentration | $966.972847198413$ | l/mmol | ✓ |
+| $\mathrm{COAG}_{\mathrm{\_Emax\_mPT}}$ | `COAG__Emax_mPT` | maximal relative increase of the modified prothrombin time | $6.11996994196409$ | \- | ✓ |
+| $\mathrm{COAG}_{\mathrm{\_EC50\_api\_mPT}}$ | `COAG__EC50_api_mPT` | apixaban concentration of the half-maximal effect on the modified prothrombin time | $0.0019539221986815$ | mmol/l | ✓ |
+| $\mathrm{COAG}_{\mathrm{\_Emax\_aPTT}}$ | `COAG__Emax_aPTT` | maximal relative increase of the activated partial thromboplastin time | $0.363299367781369$ | \- | ✓ |
+| $\mathrm{COAG}_{\mathrm{\_EC50\_api\_aPTT}}$ | `COAG__EC50_api_aPTT` | apixaban concentration of the half-maximal effect on the activated partial thromboplastin time | $0.000740970894224179$ | mmol/l | ✓ |
+| $\mathrm{COAG}_{\mathrm{\_antiXa\_slope}}$ | `COAG__antiXa_slope` | anti-FXa activity per apixaban concentration | $5399.68222239465$ | l/ml/mmol | ✓ |
+| $\mathrm{COAG}_{\mathrm{\_antiXa\_gram\_slope}}$ | `COAG__antiXa_gram_slope` | anti-FXa activity (apixaban calibrated) per apixaban concentration | $427920.89198922$ | ng·l/ml/mmol | ✓ |
 
-## Initial assignments and assignment rules
+## Initial values and assignment rules
 
-The initial assignments set the values at $t = 0$:
+The model starts with these values at $t = 0$.
 
 $$
 \begin{aligned}
+\mathrm{Car}_{\mathrm{api}} &= 0 \\[1ex]
+\mathrm{Car}_{\mathrm{api\_m1}} &= 0 \\[1ex]
+\mathrm{Car}_{\mathrm{api\_m2}} &= 0 \\[1ex]
+\mathrm{Car}_{\mathrm{api\_m7}} &= 0 \\[1ex]
+\mathrm{Cve}_{\mathrm{api}} &= 0 \\[1ex]
+\mathrm{Cve}_{\mathrm{api\_m1}} &= 0 \\[1ex]
+\mathrm{Cve}_{\mathrm{api\_m2}} &= 0 \\[1ex]
+\mathrm{Cve}_{\mathrm{api\_m7}} &= 0 \\[1ex]
+\mathrm{Cpo}_{\mathrm{api}} &= 0 \\[1ex]
+\mathrm{Cpo}_{\mathrm{api\_m1}} &= 0 \\[1ex]
+\mathrm{Cpo}_{\mathrm{api\_m2}} &= 0 \\[1ex]
+\mathrm{Cpo}_{\mathrm{api\_m7}} &= 0 \\[1ex]
+\mathrm{Aurine}_{\mathrm{api}} &= 0 \\[1ex]
+\mathrm{Afeces}_{\mathrm{api}} &= 0 \\[1ex]
+\mathrm{Cbile}_{\mathrm{api}} &= 0 \\[1ex]
+\mathrm{Aurine}_{\mathrm{api\_m1}} &= 0 \\[1ex]
+\mathrm{Afeces}_{\mathrm{api\_m1}} &= 0 \\[1ex]
+\mathrm{Cbile}_{\mathrm{api\_m1}} &= 0 \\[1ex]
+\mathrm{Afeces}_{\mathrm{api\_m2}} &= 0 \\[1ex]
+\mathrm{Cbile}_{\mathrm{api\_m2}} &= 0 \\[1ex]
+\mathrm{Aurine}_{\mathrm{api\_m7}} &= 0 \\[1ex]
+\mathrm{Afeces}_{\mathrm{api\_m7}} &= 0 \\[1ex]
+\mathrm{Cbile}_{\mathrm{api\_m7}} &= 0 \\[1ex]
+\mathrm{LU}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{LU}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{LU}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{LU}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{LU}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{HE}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{HE}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{HE}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{HE}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{HE}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{BR}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{BR}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{BR}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{BR}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{BR}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cis\_api\_m1}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cic\_api\_m1}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cis\_api\_m2}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cic\_api\_m2}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cis\_api\_m7}} &= 0 \\[1ex]
+\mathrm{LI}_{\mathrm{\_Cic\_api\_m7}} &= 0 \\[1ex]
+\mathrm{KI}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{KI}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{KI}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{KI}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{KI}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{ST}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{ST}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{ST}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{ST}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{ST}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_du\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_jej1\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_jej2\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_ile1\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_ile2\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_cae\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_asc\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_tra\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_des\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_sig\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cmu\_rec\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_st\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_du\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_jej1\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_jej2\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_ile1\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_ile2\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_cae\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_asc\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_tra\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_des\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_sig\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_rec\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_du\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_jej1\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_jej2\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_ile1\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_ile2\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_cae\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_asc\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_tra\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_des\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_sig\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Asolid\_rec\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_st\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_du\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_jej1\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_jej2\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_ile1\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_ile2\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_cae\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_asc\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_tra\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_des\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_sig\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_rec\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_st\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_du\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_jej1\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_jej2\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_ile1\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_ile2\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_cae\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_asc\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_tra\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_des\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_sig\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_rec\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_st\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_du\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_jej1\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_jej2\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_ile1\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_ile2\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_cae\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_asc\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_tra\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_des\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_sig\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Clumen\_rec\_api\_m7}} &= 0 \\[1ex]
+\mathrm{SP}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{SP}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{SP}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{SP}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{SP}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{PA}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{PA}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{PA}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{PA}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{PA}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{MU}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{MU}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{MU}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{MU}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{MU}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{SK}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{SK}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{SK}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{SK}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{SK}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{AD}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{AD}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{AD}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{AD}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{AD}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{BO}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{BO}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{BO}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{BO}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{BO}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
+\mathrm{GO}_{\mathrm{\_Cpl\_api}} &= 0 \\[1ex]
+\mathrm{GO}_{\mathrm{\_Cti\_api}} &= 0 \\[1ex]
+\mathrm{GO}_{\mathrm{\_Cpl\_api\_m1}} &= 0 \\[1ex]
+\mathrm{GO}_{\mathrm{\_Cpl\_api\_m2}} &= 0 \\[1ex]
+\mathrm{GO}_{\mathrm{\_Cpl\_api\_m7}} &= 0 \\[1ex]
 \mathrm{BSA}_{\mathrm{ref}} &= 0.007184 \cdot \mathopen{}\left(\frac{\mathrm{BW}_{\mathrm{ref}}}{1}\right)^{0.425} \cdot \mathopen{}\left(\frac{\mathrm{HEIGHT}_{\mathrm{ref}}}{1}\right)^{0.725} \\[1ex]
 \mathrm{FFM}_{\mathrm{ref}} &= \frac{\mathrm{BW}_{\mathrm{ref}} \cdot 9270}{6680 + \frac{216 \cdot \frac{\mathrm{BW}_{\mathrm{ref}}}{1}}{\mathopen{}\left(\frac{\mathrm{HEIGHT}_{\mathrm{ref}}}{100}\right)^{2}}} \cdot \mathrm{fage}_{\mathrm{FFM}} \\[1ex]
 \mathrm{HCT}_{\mathrm{ref}} &= 0.43 \cdot \mathrm{fage}_{\mathrm{HCT}} \\[1ex]
@@ -914,6 +1088,10 @@ f_{\mathrm{shunt}} &= \mathrm{fcp}_{\mathrm{shunt}} \\[1ex]
 \mathrm{fhf}_{\mathrm{liver\_flow}} &= \begin{cases} 1 & \text{if } \mathrm{HF}_{\mathrm{severity}} \leq 0 \\ 1 - 0.1272 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 0\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 1 \\ 0.8728 - 0.1272 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 1\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 2 \\ 0.7456 - 0.2189 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 2\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 3 \\ 0.5267 - 0.0604999999999999 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 3\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 4 \\ 0.4662 & \text{otherwise} \end{cases} \\[1ex]
 \mathrm{fhf}_{\mathrm{kidney\_flow}} &= \begin{cases} 1 & \text{if } \mathrm{HF}_{\mathrm{severity}} \leq 0 \\ 1 - 0.1208 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 0\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 1 \\ 0.8792 - 0.1208 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 1\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 2 \\ 0.7584 - 0.2092 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 2\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 3 \\ 0.5492 + 0.0806 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 3\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 4 \\ 0.6298 & \text{otherwise} \end{cases} \\[1ex]
 \mathrm{fhf}_{\mathrm{peripheral\_flow}} &= \begin{cases} 1 & \text{if } \mathrm{HF}_{\mathrm{severity}} \leq 0 \\ 1 - 0.1756 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 0\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 1 \\ 0.8244 - 0.1756 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 1\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 2 \\ 0.6488 - 0.0779000000000001 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 2\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 3 \\ 0.5709 - 0.1055 \cdot \mathopen{}\left(\mathrm{HF}_{\mathrm{severity}} - 3\right) & \text{if } \mathrm{HF}_{\mathrm{severity}} < 4 \\ 0.4654 & \text{otherwise} \end{cases} \\[1ex]
+\mathrm{fca}_{\mathrm{albumin}} &= \begin{cases} 1 & \text{if } \mathrm{CA}_{\mathrm{severity}} \leq 0 \\ 1 - 0.2 \cdot \mathopen{}\left(\mathrm{CA}_{\mathrm{severity}} - 0\right) & \text{if } \mathrm{CA}_{\mathrm{severity}} < 1 \\ 0.8 & \text{otherwise} \end{cases} \\[1ex]
+\mathrm{fca}_{\mathrm{agp}} &= \begin{cases} 1 & \text{if } \mathrm{CA}_{\mathrm{severity}} \leq 0 \\ 1 + 0.77 \cdot \mathopen{}\left(\mathrm{CA}_{\mathrm{severity}} - 0\right) & \text{if } \mathrm{CA}_{\mathrm{severity}} < 1 \\ 1.77 & \text{otherwise} \end{cases} \\[1ex]
+\mathrm{fca}_{\mathrm{hematocrit}} &= \begin{cases} 1 & \text{if } \mathrm{CA}_{\mathrm{severity}} \leq 0 \\ 1 - 0.1 \cdot \mathopen{}\left(\mathrm{CA}_{\mathrm{severity}} - 0\right) & \text{if } \mathrm{CA}_{\mathrm{severity}} < 1 \\ 0.9 & \text{otherwise} \end{cases} \\[1ex]
+\mathrm{fca}_{\mathrm{li\_cyp3a4}} &= \begin{cases} 1 & \text{if } \mathrm{CA}_{\mathrm{severity}} \leq 0 \\ 1 - 0.3 \cdot \mathopen{}\left(\mathrm{CA}_{\mathrm{severity}} - 0\right) & \text{if } \mathrm{CA}_{\mathrm{severity}} < 1 \\ 0.7 & \text{otherwise} \end{cases} \\[1ex]
 \mathrm{fimp}_{\mathrm{Qhe}} &= \mathrm{fcp}_{\mathrm{rest\_flow}} \\[1ex]
 \mathrm{Qhe} &= \mathrm{fQhe} \cdot \mathrm{CO}_{\mathrm{base}} \cdot \mathrm{fimp}_{\mathrm{Qhe}} \\[1ex]
 \mathrm{fimp}_{\mathrm{Qbr}} &= 1 \\[1ex]
@@ -954,7 +1132,7 @@ f_{\mathrm{shunt}} &= \mathrm{fcp}_{\mathrm{shunt}} \\[1ex]
 \mathrm{fimp}_{\mathrm{GFR}} &= \mathrm{fcp}_{\mathrm{gfr}} \cdot \mathrm{fhf}_{\mathrm{kidney\_flow}} \\[1ex]
 \mathrm{GFR}_{\mathrm{base}} &= \frac{\mathrm{GFR}_{\mathrm{ref}} \cdot \mathrm{BSA}}{1.88918819606715} \cdot \mathrm{fage}_{\mathrm{GFR}} \cdot \mathrm{fimp}_{\mathrm{GFR}} \\[1ex]
 \mathrm{GFR} &= \mathrm{GFR}_{\mathrm{base}} \cdot f_{\mathrm{renal\_function}} \\[1ex]
-\mathrm{fimp}_{\mathrm{HCT}} &= \mathrm{fcp}_{\mathrm{hematocrit}} \cdot \mathrm{fckd}_{\mathrm{hematocrit}} \\[1ex]
+\mathrm{fimp}_{\mathrm{HCT}} &= \mathrm{fcp}_{\mathrm{hematocrit}} \cdot \mathrm{fckd}_{\mathrm{hematocrit}} \cdot \mathrm{fca}_{\mathrm{hematocrit}} \\[1ex]
 \mathrm{HCT} &= \mathrm{HCT}_{\mathrm{ref}} \cdot \mathrm{fimp}_{\mathrm{HCT}} \\[1ex]
 \mathrm{Var}_{\mathrm{pl}} &= \mathrm{Var} \cdot \mathopen{}\left(1 - \mathrm{HCT}\right) \\[1ex]
 \mathrm{Var}_{\mathrm{bc}} &= \mathrm{Var} \cdot \mathrm{HCT} \\[1ex]
@@ -990,12 +1168,12 @@ f_{\mathrm{vas\_ad}} &= \frac{0.05 \cdot \mathrm{Vblood}}{\mathrm{Vad}} \\[1ex]
 \mathrm{AD}_{\mathrm{\_Vpl}} &= \mathrm{Vad} \cdot f_{\mathrm{vas\_ad}} \cdot \mathopen{}\left(1 - \mathrm{HCT}\right) \\[1ex]
 \mathrm{AD}_{\mathrm{\_Vti}} &= \mathrm{Vad} \cdot \mathopen{}\left(1 - f_{\mathrm{vas\_ad}}\right) \\[1ex]
 f_{\mathrm{int\_ad}} &= 0.140013237615193 \cdot \mathopen{}\left(1 - f_{\mathrm{vas\_ad}}\right) \\[1ex]
-\mathrm{fimp}_{\mathrm{albumin}} &= \mathrm{fcp}_{\mathrm{albumin}} \\[1ex]
-\mathrm{fimp}_{\mathrm{agp}} &= \mathrm{fcp}_{\mathrm{agp}} \\[1ex]
+\mathrm{fimp}_{\mathrm{albumin}} &= \mathrm{fcp}_{\mathrm{albumin}} \cdot \mathrm{fca}_{\mathrm{albumin}} \\[1ex]
+\mathrm{fimp}_{\mathrm{agp}} &= \mathrm{fcp}_{\mathrm{agp}} \cdot \mathrm{fca}_{\mathrm{agp}} \\[1ex]
 \mathrm{fimp}_{\mathrm{plasma\_protein}} &= \mathrm{fckd}_{\mathrm{plasma\_protein}} \\[1ex]
 \mathrm{fimp}_{\mathrm{t\_stomach}} &= \mathrm{fckd}_{\mathrm{gastric\_emptying\_time}} \\[1ex]
 \mathrm{fimp}_{\mathrm{t\_si}} &= \mathrm{fckd}_{\mathrm{si\_transit\_time}} \\[1ex]
-\mathrm{fimp}_{\mathrm{li\_cyp3a4}} &= \mathrm{fcp}_{\mathrm{cyp3a4}} \cdot \mathopen{}\left(1 + \mathrm{CKD}_{\mathrm{hepatic}} \cdot \mathopen{}\left(\mathrm{fckd}_{\mathrm{cyp3a4}} - 1\right)\right) \\[1ex]
+\mathrm{fimp}_{\mathrm{li\_cyp3a4}} &= \mathrm{fcp}_{\mathrm{cyp3a4}} \cdot \mathopen{}\left(1 + \mathrm{CKD}_{\mathrm{hepatic}} \cdot \mathopen{}\left(\mathrm{fckd}_{\mathrm{cyp3a4}} - 1\right)\right) \cdot \mathrm{fca}_{\mathrm{li\_cyp3a4}} \\[1ex]
 \mathrm{fu}_{\mathrm{api}} &= \frac{1}{1 + \frac{\mathrm{fimp}_{\mathrm{albumin}} \cdot \mathopen{}\left(1 - \mathrm{fu}_{\mathrm{ref\_api}}\right)}{\mathrm{fu}_{\mathrm{ref\_api}}}} \\[1ex]
 \mathrm{BP}_{\mathrm{api}} &= 1 - \mathrm{HCT} \\[1ex]
 \mathrm{fu}_{\mathrm{api\_m1}} &= \mathrm{fu}_{\mathrm{ref\_api\_m1}} \\[1ex]
@@ -1004,6 +1182,9 @@ f_{\mathrm{int\_ad}} &= 0.140013237615193 \cdot \mathopen{}\left(1 - f_{\mathrm{
 \mathrm{BP}_{\mathrm{api\_m2}} &= 1 - \mathrm{HCT} \\[1ex]
 \mathrm{fu}_{\mathrm{api\_m7}} &= \mathrm{fu}_{\mathrm{ref\_api\_m7}} \\[1ex]
 \mathrm{BP}_{\mathrm{api\_m7}} &= 1 - \mathrm{HCT} \\[1ex]
+\mathrm{IVDOSE}_{\mathrm{api}} &= 0 \\[1ex]
+\mathrm{PODOSE}_{\mathrm{api}} &= 0 \\[1ex]
+\mathrm{SOLDOSE}_{\mathrm{api}} &= 0 \\[1ex]
 \mathrm{LU}_{\mathrm{\_PS\_api}} &= \frac{\mathrm{ftissue}_{\mathrm{api}} \cdot \mathrm{Vlu} \cdot \mathopen{}\left(1 - f_{\mathrm{vas\_lu}}\right)}{\mathrm{Vti}_{\mathrm{total\_ref\_api}}} \\[1ex]
 \mathrm{HE}_{\mathrm{\_PS\_api}} &= \frac{\mathrm{ftissue}_{\mathrm{api}} \cdot \mathrm{Vhe} \cdot \mathopen{}\left(1 - f_{\mathrm{vas\_he}}\right)}{\mathrm{Vti}_{\mathrm{total\_ref\_api}}} \\[1ex]
 \mathrm{BR}_{\mathrm{\_PS\_api}} &= \frac{\mathrm{ftissue}_{\mathrm{api}} \cdot \mathrm{Vbr} \cdot \mathopen{}\left(1 - f_{\mathrm{vas\_br}}\right)}{\mathrm{Vti}_{\mathrm{total\_ref\_api}}} \\[1ex]
@@ -1052,6 +1233,8 @@ f_{\mathrm{int\_ad}} &= 0.140013237615193 \cdot \mathopen{}\left(1 - f_{\mathrm{
 \mathrm{GU}_{\mathrm{\_w\_uniform\_ile1}} &= \frac{\mathrm{GU}_{\mathrm{\_Vmu\_ile1}}}{\mathrm{GU}_{\mathrm{\_Vmu\_du}} + \mathrm{GU}_{\mathrm{\_Vmu\_jej1}} + \mathrm{GU}_{\mathrm{\_Vmu\_jej2}} + \mathrm{GU}_{\mathrm{\_Vmu\_ile1}} + \mathrm{GU}_{\mathrm{\_Vmu\_ile2}}} \\[1ex]
 \mathrm{GU}_{\mathrm{\_w\_uniform\_ile2}} &= \frac{\mathrm{GU}_{\mathrm{\_Vmu\_ile2}}}{\mathrm{GU}_{\mathrm{\_Vmu\_du}} + \mathrm{GU}_{\mathrm{\_Vmu\_jej1}} + \mathrm{GU}_{\mathrm{\_Vmu\_jej2}} + \mathrm{GU}_{\mathrm{\_Vmu\_ile1}} + \mathrm{GU}_{\mathrm{\_Vmu\_ile2}}} \\[1ex]
 T_{\mathrm{st\_eff}} &= \mathopen{}\left(\mathrm{GU}_{\mathrm{\_T\_st}} + \mathrm{FED} \cdot \mathopen{}\left(\mathrm{GU}_{\mathrm{\_T\_st\_fed}} - \mathrm{GU}_{\mathrm{\_T\_st}}\right)\right) \cdot \mathrm{fimp}_{\mathrm{t\_stomach}} \\[1ex]
+\mathrm{GU}_{\mathrm{\_Aabs\_api}} &= 0 \\[1ex]
+\mathrm{GU}_{\mathrm{\_Aapp\_api}} &= 0 \\[1ex]
 \mathrm{SP}_{\mathrm{\_PS\_api}} &= \frac{\mathrm{ftissue}_{\mathrm{api}} \cdot \mathrm{Vsp} \cdot \mathopen{}\left(1 - f_{\mathrm{vas\_sp}}\right)}{\mathrm{Vti}_{\mathrm{total\_ref\_api}}} \\[1ex]
 \mathrm{PA}_{\mathrm{\_PS\_api}} &= \frac{\mathrm{ftissue}_{\mathrm{api}} \cdot \mathrm{Vpa} \cdot \mathopen{}\left(1 - f_{\mathrm{vas\_pa}}\right)}{\mathrm{Vti}_{\mathrm{total\_ref\_api}}} \\[1ex]
 \mathrm{MU}_{\mathrm{\_PS\_api}} &= \frac{\mathrm{ftissue}_{\mathrm{api}} \cdot \mathrm{Vmu} \cdot \mathopen{}\left(1 - f_{\mathrm{vas\_mu}}\right)}{\mathrm{Vti}_{\mathrm{total\_ref\_api}}} \\[1ex]

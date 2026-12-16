@@ -1,0 +1,2808 @@
+{
+ "contract": "figurereadouts/1",
+ "model": "apixaban_body",
+ "keys": {
+  "lu": {
+   "label": "lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_api]",
+     "label": "apixaban, lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cti_api]",
+     "label": "apixaban, lung tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ti_api",
+     "label": "apixaban, lung tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:api": {
+   "label": "apixaban, lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_api]",
+     "label": "apixaban, lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LU__Cti_api]",
+     "label": "apixaban, lung tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LU__Cu_ti_api",
+     "label": "apixaban, lung tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lu/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), lung",
+   "readouts": [
+    {
+     "id": "[LU__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), lung plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he": {
+   "label": "heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_api]",
+     "label": "apixaban, heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cti_api]",
+     "label": "apixaban, heart tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ti_api",
+     "label": "apixaban, heart tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:api": {
+   "label": "apixaban, heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_api]",
+     "label": "apixaban, heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[HE__Cti_api]",
+     "label": "apixaban, heart tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "HE__Cu_ti_api",
+     "label": "apixaban, heart tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "he/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), heart",
+   "readouts": [
+    {
+     "id": "[HE__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), heart plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br": {
+   "label": "brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_api]",
+     "label": "apixaban, brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cti_api]",
+     "label": "apixaban, brain tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ti_api",
+     "label": "apixaban, brain tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:api": {
+   "label": "apixaban, brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_api]",
+     "label": "apixaban, brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BR__Cti_api]",
+     "label": "apixaban, brain tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BR__Cu_ti_api",
+     "label": "apixaban, brain tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "br/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), brain",
+   "readouts": [
+    {
+     "id": "[BR__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), brain plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li": {
+   "label": "liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_api]",
+     "label": "apixaban, liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cti_api]",
+     "label": "apixaban, liver tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ti_api",
+     "label": "apixaban, liver tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_api_m2]",
+     "label": "O-demethyl apixaban (M2), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_api_m2]",
+     "label": "O-demethyl apixaban (M2), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_api_m2",
+     "label": "O-demethyl apixaban (M2), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_api_m2",
+     "label": "O-demethyl apixaban (M2), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_api_m7]",
+     "label": "hydroxy apixaban (M7), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_api_m7]",
+     "label": "hydroxy apixaban (M7), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_api_m7",
+     "label": "hydroxy apixaban (M7), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_api_m7",
+     "label": "hydroxy apixaban (M7), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:api": {
+   "label": "apixaban, liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_api]",
+     "label": "apixaban, liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cti_api]",
+     "label": "apixaban, liver tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ti_api",
+     "label": "apixaban, liver tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_api_m2]",
+     "label": "O-demethyl apixaban (M2), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_api_m2]",
+     "label": "O-demethyl apixaban (M2), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_api_m2",
+     "label": "O-demethyl apixaban (M2), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_api_m2",
+     "label": "O-demethyl apixaban (M2), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), liver",
+   "readouts": [
+    {
+     "id": "[LI__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), liver plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cis_api_m7]",
+     "label": "hydroxy apixaban (M7), liver interstitium",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[LI__Cic_api_m7]",
+     "label": "hydroxy apixaban (M7), liver cells",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_is_api_m7",
+     "label": "hydroxy apixaban (M7), liver interstitium unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "LI__Cu_ic_api_m7",
+     "label": "hydroxy apixaban (M7), liver cells unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "li/txt:MET: API2M: api -> api_m2, api_m7 by CYP3A4 (first order)": {
+   "label": "API2M, liver",
+   "readouts": [
+    {
+     "id": "LI__API2M",
+     "label": "API2M, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:MET: M22M1: api_m2 -> api_m1 by SULT1A1 (first order)": {
+   "label": "M22M1, liver",
+   "readouts": [
+    {
+     "id": "LI__M22M1",
+     "label": "M22M1, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:TRA: M1EXBI: api_m1 cell -> bile (first order)": {
+   "label": "M1EXBI, liver",
+   "readouts": [
+    {
+     "id": "LI__M1EXBI",
+     "label": "M1EXBI, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:TRA: M2EXBI: api_m2 cell -> bile (first order)": {
+   "label": "M2EXBI, liver",
+   "readouts": [
+    {
+     "id": "LI__M2EXBI",
+     "label": "M2EXBI, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "li/txt:TRA: M7EXBI: api_m7 cell -> bile (first order)": {
+   "label": "M7EXBI, liver",
+   "readouts": [
+    {
+     "id": "LI__M7EXBI",
+     "label": "M7EXBI, liver flux",
+     "unit": "mmole/min",
+     "kind": "flux"
+    }
+   ]
+  },
+  "ki": {
+   "label": "kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_api]",
+     "label": "apixaban, kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cti_api]",
+     "label": "apixaban, kidney tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ti_api",
+     "label": "apixaban, kidney tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:api": {
+   "label": "apixaban, kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_api]",
+     "label": "apixaban, kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[KI__Cti_api]",
+     "label": "apixaban, kidney tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "KI__Cu_ti_api",
+     "label": "apixaban, kidney tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), kidney",
+   "readouts": [
+    {
+     "id": "[KI__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), kidney plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ki/txt:URI: filtered into the urine: api, api_m1, api_m7": {
+   "label": "kidney",
+   "readouts": []
+  },
+  "st": {
+   "label": "stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_api]",
+     "label": "apixaban, stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cti_api]",
+     "label": "apixaban, stomach tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ti_api",
+     "label": "apixaban, stomach tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:api": {
+   "label": "apixaban, stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_api]",
+     "label": "apixaban, stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[ST__Cti_api]",
+     "label": "apixaban, stomach tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "ST__Cu_ti_api",
+     "label": "apixaban, stomach tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "st/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), stomach",
+   "readouts": [
+    {
+     "id": "[ST__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), stomach plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si": {
+   "label": "small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_api]",
+     "label": "apixaban, small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GU__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:api": {
+   "label": "apixaban, small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_api]",
+     "label": "apixaban, small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), small intestine",
+   "readouts": [
+    {
+     "id": "[GU__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), small intestine plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "si/txt:TRA: APISEC: api cell -> lumen by ABCB1 (first order)": {
+   "label": "APISEC, small intestine",
+   "readouts": []
+  },
+  "la": {
+   "label": "large intestine",
+   "readouts": []
+  },
+  "la/sub:api": {
+   "label": "apixaban, large intestine",
+   "readouts": []
+  },
+  "la/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), large intestine",
+   "readouts": []
+  },
+  "la/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), large intestine",
+   "readouts": []
+  },
+  "la/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), large intestine",
+   "readouts": []
+  },
+  "sp": {
+   "label": "spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_api]",
+     "label": "apixaban, spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cti_api]",
+     "label": "apixaban, spleen tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ti_api",
+     "label": "apixaban, spleen tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:api": {
+   "label": "apixaban, spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_api]",
+     "label": "apixaban, spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SP__Cti_api]",
+     "label": "apixaban, spleen tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SP__Cu_ti_api",
+     "label": "apixaban, spleen tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sp/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), spleen",
+   "readouts": [
+    {
+     "id": "[SP__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), spleen plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa": {
+   "label": "pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_api]",
+     "label": "apixaban, pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cti_api]",
+     "label": "apixaban, pancreas tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ti_api",
+     "label": "apixaban, pancreas tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:api": {
+   "label": "apixaban, pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_api]",
+     "label": "apixaban, pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[PA__Cti_api]",
+     "label": "apixaban, pancreas tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "PA__Cu_ti_api",
+     "label": "apixaban, pancreas tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "pa/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), pancreas",
+   "readouts": [
+    {
+     "id": "[PA__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), pancreas plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu": {
+   "label": "muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_api]",
+     "label": "apixaban, muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cti_api]",
+     "label": "apixaban, muscle tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ti_api",
+     "label": "apixaban, muscle tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:api": {
+   "label": "apixaban, muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_api]",
+     "label": "apixaban, muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[MU__Cti_api]",
+     "label": "apixaban, muscle tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "MU__Cu_ti_api",
+     "label": "apixaban, muscle tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "mu/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), muscle",
+   "readouts": [
+    {
+     "id": "[MU__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), muscle plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk": {
+   "label": "skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_api]",
+     "label": "apixaban, skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cti_api]",
+     "label": "apixaban, skin tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ti_api",
+     "label": "apixaban, skin tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:api": {
+   "label": "apixaban, skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_api]",
+     "label": "apixaban, skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[SK__Cti_api]",
+     "label": "apixaban, skin tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "SK__Cu_ti_api",
+     "label": "apixaban, skin tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sk/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), skin",
+   "readouts": [
+    {
+     "id": "[SK__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), skin plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad": {
+   "label": "adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_api]",
+     "label": "apixaban, adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cti_api]",
+     "label": "apixaban, adipose tissue tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ti_api",
+     "label": "apixaban, adipose tissue tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:api": {
+   "label": "apixaban, adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_api]",
+     "label": "apixaban, adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[AD__Cti_api]",
+     "label": "apixaban, adipose tissue tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "AD__Cu_ti_api",
+     "label": "apixaban, adipose tissue tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "ad/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), adipose tissue",
+   "readouts": [
+    {
+     "id": "[AD__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), adipose tissue plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo": {
+   "label": "bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_api]",
+     "label": "apixaban, bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cti_api]",
+     "label": "apixaban, bone tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ti_api",
+     "label": "apixaban, bone tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:api": {
+   "label": "apixaban, bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_api]",
+     "label": "apixaban, bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[BO__Cti_api]",
+     "label": "apixaban, bone tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "BO__Cu_ti_api",
+     "label": "apixaban, bone tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "bo/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), bone",
+   "readouts": [
+    {
+     "id": "[BO__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), bone plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go": {
+   "label": "gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_api]",
+     "label": "apixaban, gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cti_api]",
+     "label": "apixaban, gonads tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ti_api",
+     "label": "apixaban, gonads tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:api": {
+   "label": "apixaban, gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_api]",
+     "label": "apixaban, gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "[GO__Cti_api]",
+     "label": "apixaban, gonads tissue",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "GO__Cu_ti_api",
+     "label": "apixaban, gonads tissue unbound",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_api_m1]",
+     "label": "O-demethyl apixaban sulfate (M1), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_api_m2]",
+     "label": "O-demethyl apixaban (M2), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "go/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), gonads",
+   "readouts": [
+    {
+     "id": "[GO__Cpl_api_m7]",
+     "label": "hydroxy apixaban (M7), gonads plasma",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood": {
+   "label": "blood sample",
+   "readouts": [
+    {
+     "id": "Carm_api",
+     "label": "apixaban, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api",
+     "label": "apixaban, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api",
+     "label": "apixaban, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_api_m2",
+     "label": "O-demethyl apixaban (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m2",
+     "label": "O-demethyl apixaban (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m2",
+     "label": "O-demethyl apixaban (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_api_m7",
+     "label": "hydroxy apixaban (M7), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m7",
+     "label": "hydroxy apixaban (M7), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m7",
+     "label": "hydroxy apixaban (M7), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:api": {
+   "label": "apixaban, blood sample",
+   "readouts": [
+    {
+     "id": "Carm_api",
+     "label": "apixaban, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api",
+     "label": "apixaban, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api",
+     "label": "apixaban, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), blood sample",
+   "readouts": [
+    {
+     "id": "Carm_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), blood sample",
+   "readouts": [
+    {
+     "id": "Carm_api_m2",
+     "label": "O-demethyl apixaban (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m2",
+     "label": "O-demethyl apixaban (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m2",
+     "label": "O-demethyl apixaban (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), blood sample",
+   "readouts": [
+    {
+     "id": "Carm_api_m7",
+     "label": "hydroxy apixaban (M7), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m7",
+     "label": "hydroxy apixaban (M7), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m7",
+     "label": "hydroxy apixaban (M7), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "blood/txt:OBS: arm vein: the observer Carm of every substance": {
+   "label": "blood sample",
+   "readouts": [
+    {
+     "id": "Carm_api",
+     "label": "apixaban, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api",
+     "label": "apixaban, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api",
+     "label": "apixaban, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_api_m2",
+     "label": "O-demethyl apixaban (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m2",
+     "label": "O-demethyl apixaban (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m2",
+     "label": "O-demethyl apixaban (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_api_m7",
+     "label": "hydroxy apixaban (M7), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m7",
+     "label": "hydroxy apixaban (M7), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m7",
+     "label": "hydroxy apixaban (M7), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sample": {
+   "label": "blood sample",
+   "readouts": [
+    {
+     "id": "Carm_api",
+     "label": "apixaban, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api",
+     "label": "apixaban, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api",
+     "label": "apixaban, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_api_m2",
+     "label": "O-demethyl apixaban (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m2",
+     "label": "O-demethyl apixaban (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m2",
+     "label": "O-demethyl apixaban (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_api_m7",
+     "label": "hydroxy apixaban (M7), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m7",
+     "label": "hydroxy apixaban (M7), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m7",
+     "label": "hydroxy apixaban (M7), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:api": {
+   "label": "apixaban",
+   "readouts": [
+    {
+     "id": "Carm_api",
+     "label": "apixaban, plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api",
+     "label": "apixaban, unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api",
+     "label": "apixaban, blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1)",
+   "readouts": [
+    {
+     "id": "Carm_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:api_m2": {
+   "label": "O-demethyl apixaban (M2)",
+   "readouts": [
+    {
+     "id": "Carm_api_m2",
+     "label": "O-demethyl apixaban (M2), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m2",
+     "label": "O-demethyl apixaban (M2), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m2",
+     "label": "O-demethyl apixaban (M2), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "sub:api_m7": {
+   "label": "hydroxy apixaban (M7)",
+   "readouts": [
+    {
+     "id": "Carm_api_m7",
+     "label": "hydroxy apixaban (M7), plasma (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_free_api_m7",
+     "label": "hydroxy apixaban (M7), unbound (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    },
+    {
+     "id": "Carm_blood_api_m7",
+     "label": "hydroxy apixaban (M7), blood (sample)",
+     "unit": "mmole/liter",
+     "kind": "concentration"
+    }
+   ]
+  },
+  "lumen": {
+   "label": "intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_api",
+     "label": "apixaban, stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_api",
+     "label": "apixaban, duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_api",
+     "label": "apixaban, upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_api",
+     "label": "apixaban, lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_api",
+     "label": "apixaban, upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_api",
+     "label": "apixaban, lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_api",
+     "label": "apixaban, caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_api",
+     "label": "apixaban, ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_api",
+     "label": "apixaban, transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_api",
+     "label": "apixaban, descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_api",
+     "label": "apixaban, sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_api",
+     "label": "apixaban, rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_st_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_st_api_m2",
+     "label": "O-demethyl apixaban (M2), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_api_m2",
+     "label": "O-demethyl apixaban (M2), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_api_m2",
+     "label": "O-demethyl apixaban (M2), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_api_m2",
+     "label": "O-demethyl apixaban (M2), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_api_m2",
+     "label": "O-demethyl apixaban (M2), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_api_m2",
+     "label": "O-demethyl apixaban (M2), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_api_m2",
+     "label": "O-demethyl apixaban (M2), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_api_m2",
+     "label": "O-demethyl apixaban (M2), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_api_m2",
+     "label": "O-demethyl apixaban (M2), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_api_m2",
+     "label": "O-demethyl apixaban (M2), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_api_m2",
+     "label": "O-demethyl apixaban (M2), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_api_m2",
+     "label": "O-demethyl apixaban (M2), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_st_api_m7",
+     "label": "hydroxy apixaban (M7), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_api_m7",
+     "label": "hydroxy apixaban (M7), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_api_m7",
+     "label": "hydroxy apixaban (M7), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_api_m7",
+     "label": "hydroxy apixaban (M7), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_api_m7",
+     "label": "hydroxy apixaban (M7), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_api_m7",
+     "label": "hydroxy apixaban (M7), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_api_m7",
+     "label": "hydroxy apixaban (M7), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_api_m7",
+     "label": "hydroxy apixaban (M7), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_api_m7",
+     "label": "hydroxy apixaban (M7), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_api_m7",
+     "label": "hydroxy apixaban (M7), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_api_m7",
+     "label": "hydroxy apixaban (M7), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_api_m7",
+     "label": "hydroxy apixaban (M7), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:api": {
+   "label": "apixaban, intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_api",
+     "label": "apixaban, stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_api",
+     "label": "apixaban, duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_api",
+     "label": "apixaban, upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_api",
+     "label": "apixaban, lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_api",
+     "label": "apixaban, upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_api",
+     "label": "apixaban, lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_api",
+     "label": "apixaban, caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_api",
+     "label": "apixaban, ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_api",
+     "label": "apixaban, transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_api",
+     "label": "apixaban, descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_api",
+     "label": "apixaban, sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_api",
+     "label": "apixaban, rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_api_m2",
+     "label": "O-demethyl apixaban (M2), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_api_m2",
+     "label": "O-demethyl apixaban (M2), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_api_m2",
+     "label": "O-demethyl apixaban (M2), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_api_m2",
+     "label": "O-demethyl apixaban (M2), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_api_m2",
+     "label": "O-demethyl apixaban (M2), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_api_m2",
+     "label": "O-demethyl apixaban (M2), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_api_m2",
+     "label": "O-demethyl apixaban (M2), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_api_m2",
+     "label": "O-demethyl apixaban (M2), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_api_m2",
+     "label": "O-demethyl apixaban (M2), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_api_m2",
+     "label": "O-demethyl apixaban (M2), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_api_m2",
+     "label": "O-demethyl apixaban (M2), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_api_m2",
+     "label": "O-demethyl apixaban (M2), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), intestinal lumen",
+   "readouts": [
+    {
+     "id": "GU__Clumen_st_api_m7",
+     "label": "hydroxy apixaban (M7), stomach amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_du_api_m7",
+     "label": "hydroxy apixaban (M7), duodenum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej1_api_m7",
+     "label": "hydroxy apixaban (M7), upper jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_jej2_api_m7",
+     "label": "hydroxy apixaban (M7), lower jejunum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile1_api_m7",
+     "label": "hydroxy apixaban (M7), upper ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_ile2_api_m7",
+     "label": "hydroxy apixaban (M7), lower ileum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_cae_api_m7",
+     "label": "hydroxy apixaban (M7), caecum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_asc_api_m7",
+     "label": "hydroxy apixaban (M7), ascending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_tra_api_m7",
+     "label": "hydroxy apixaban (M7), transverse colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_des_api_m7",
+     "label": "hydroxy apixaban (M7), descending colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_sig_api_m7",
+     "label": "hydroxy apixaban (M7), sigmoid colon amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "GU__Clumen_rec_api_m7",
+     "label": "hydroxy apixaban (M7), rectum amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "lumen/txt:ORL: tablet api (dose-dependent dissolution)": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:ORL: solution api": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:ABS: into the intestinal wall: api (fraction absorbed, colon factor, factor of ile2)": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:BIL: bile into du: api_m1, api_m2, api_m7": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "lumen/txt:FEC: from the last segment: api, api_m1, api_m2, api_m7": {
+   "label": "intestinal lumen",
+   "readouts": []
+  },
+  "urine": {
+   "label": "urine",
+   "readouts": [
+    {
+     "id": "Aurine_api",
+     "label": "apixaban, urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_api",
+     "label": "apixaban, urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    },
+    {
+     "id": "Aurine_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    },
+    {
+     "id": "Aurine_api_m7",
+     "label": "hydroxy apixaban (M7), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_api_m7",
+     "label": "hydroxy apixaban (M7), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "urine/sub:api": {
+   "label": "apixaban, urine",
+   "readouts": [
+    {
+     "id": "Aurine_api",
+     "label": "apixaban, urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_api",
+     "label": "apixaban, urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "urine/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), urine",
+   "readouts": [
+    {
+     "id": "Aurine_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "urine/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), urine",
+   "readouts": [
+    {
+     "id": "Aurine_api_m7",
+     "label": "hydroxy apixaban (M7), urine amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rurine_api_m7",
+     "label": "hydroxy apixaban (M7), urine rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "feces": {
+   "label": "feces",
+   "readouts": [
+    {
+     "id": "Afeces_api",
+     "label": "apixaban, feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rfeces_api",
+     "label": "apixaban, feces rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    },
+    {
+     "id": "Afeces_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Afeces_api_m2",
+     "label": "O-demethyl apixaban (M2), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Afeces_api_m7",
+     "label": "hydroxy apixaban (M7), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "feces/sub:api": {
+   "label": "apixaban, feces",
+   "readouts": [
+    {
+     "id": "Afeces_api",
+     "label": "apixaban, feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    },
+    {
+     "id": "Rfeces_api",
+     "label": "apixaban, feces rate",
+     "unit": "mmole/min",
+     "kind": "rate"
+    }
+   ]
+  },
+  "feces/sub:api_m1": {
+   "label": "O-demethyl apixaban sulfate (M1), feces",
+   "readouts": [
+    {
+     "id": "Afeces_api_m1",
+     "label": "O-demethyl apixaban sulfate (M1), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "feces/sub:api_m2": {
+   "label": "O-demethyl apixaban (M2), feces",
+   "readouts": [
+    {
+     "id": "Afeces_api_m2",
+     "label": "O-demethyl apixaban (M2), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "feces/sub:api_m7": {
+   "label": "hydroxy apixaban (M7), feces",
+   "readouts": [
+    {
+     "id": "Afeces_api_m7",
+     "label": "hydroxy apixaban (M7), feces amount",
+     "unit": "mmole",
+     "kind": "amount"
+    }
+   ]
+  },
+  "iv": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "route:iv": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "iv/txt:IV: api into the venous blood": {
+   "label": "intravenous dose",
+   "readouts": []
+  },
+  "route:oral": {
+   "label": "oral dose",
+   "readouts": []
+  },
+  "bladder": {
+   "label": "bladder",
+   "readouts": []
+  },
+  "gallbladder": {
+   "label": "gallbladder",
+   "readouts": []
+  },
+  "uterus": {
+   "label": "uterus",
+   "readouts": []
+  }
+ }
+}

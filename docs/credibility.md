@@ -59,7 +59,7 @@ Beyond the metadata: the training data of the fits PK and PD in healthy adults: 
 
 | Acceptance criterion | Value | Limit | Met |
 | --- | --- | --- | --- |
-| `within_2fold` | 85.52 | >= 70 | yes |
+| `within_2fold` | 85.97 | >= 70 | yes |
 
 Inputs, the simulated covariates of the subjects and the doses of 158 of the 158 decisive mappings against the ones their studies report:
 
@@ -73,8 +73,8 @@ Inputs, the simulated covariates of the subjects and the doses of 158 of the 158
 
 | Verification | Factor | Points | Largest difference | Result |
 | --- | --- | --- | --- | --- |
-| tolerances | `discretization_error` | 1427 | 9.4e-06 | passed |
-| second integration method | `numerical_solver_error` | 1427 | 2.3e-05 | passed |
+| tolerances | `discretization_error` | 1427 | 8.8e-06 | passed |
+| second integration method | `numerical_solver_error` | 1427 | 2.2e-05 | passed |
 | setup of the simulations | `use_error` | 1427 |  | passed |
 
 ## dose: Repeated oral doses in healthy adults
@@ -101,7 +101,7 @@ Beyond the metadata: repeated tablets of 2.5 to 25 mg twice daily and 10 and 25 
 
 | Acceptance criterion | Value | Limit | Met |
 | --- | --- | --- | --- |
-| `within_2fold` | 87.68 | >= 70 | yes |
+| `within_2fold` | 89.1 | >= 70 | yes |
 
 Temporal validation: no decisive study was collected after its fit (4 collected before).
 
@@ -115,8 +115,8 @@ Inputs, the simulated covariates of the subjects and the doses of 9 of the 9 dec
 
 | Verification | Factor | Points | Largest difference | Result |
 | --- | --- | --- | --- | --- |
-| tolerances | `discretization_error` | 217 | 4.8e-06 | passed |
-| second integration method | `numerical_solver_error` | 217 | 6.4e-06 | passed |
+| tolerances | `discretization_error` | 217 | 4.7e-06 | passed |
+| second integration method | `numerical_solver_error` | 217 | 6.3e-06 | passed |
 | setup of the simulations | `use_error` | 217 |  | passed |
 
 ## renal: Renal function, age and body weight
@@ -144,8 +144,8 @@ Beyond the metadata: a single oral tablet of 5 to 20 mg, simulated with the crea
 
 | Acceptance criterion | Value | Limit | Met |
 | --- | --- | --- | --- |
-| `within_2fold` | 73.06 | >= 80 | no |
-| `GMFE` | 1.794 | <= 1.5 | no |
+| `within_2fold` | 74.61 | >= 80 | no |
+| `GMFE` | 1.757 | <= 1.5 | no |
 
 Temporal validation: no decisive study was collected after its fit (4 collected before).
 
@@ -159,7 +159,7 @@ Inputs, the simulated covariates of the subjects and the doses of 35 of the 35 d
 
 | Verification | Factor | Points | Largest difference | Result |
 | --- | --- | --- | --- | --- |
-| tolerances | `discretization_error` | 219 | 5.3e-06 | passed |
+| tolerances | `discretization_error` | 219 | 5.5e-06 | passed |
 | second integration method | `numerical_solver_error` | 219 | 1.6e-05 | passed |
 | setup of the simulations | `use_error` | 219 |  | passed |
 
@@ -202,7 +202,7 @@ Beyond the metadata: single doses of apixaban (the 25 µg microdose to 10 mg ora
 | Acceptance criterion | Value | Limit | Met |
 | --- | --- | --- | --- |
 | `within_2fold` | 84.62 | >= 80 | yes |
-| `GMFE` | 1.421 | <= 1.5 | yes |
+| `GMFE` | 1.404 | <= 1.5 | yes |
 
 Temporal validation: no decisive study was collected after its fit (12 collected before).
 
@@ -218,8 +218,8 @@ Inputs, the simulated covariates of the subjects and the doses of 23 of the 23 d
 
 | Verification | Factor | Points | Largest difference | Result |
 | --- | --- | --- | --- | --- |
-| tolerances | `discretization_error` | 223 | 2.2e-05 | passed |
-| second integration method | `numerical_solver_error` | 223 | 2.9e-05 | passed |
+| tolerances | `discretization_error` | 223 | 1.9e-05 | passed |
+| second integration method | `numerical_solver_error` | 223 | 2.5e-05 | passed |
 | setup of the simulations | `use_error` | 223 |  | passed |
 
 ## coagulation: Clotting times in healthy adults
@@ -265,8 +265,8 @@ Inputs, the simulated covariates of the subjects and the doses of 22 of the 22 d
 
 | Verification | Factor | Points | Largest difference | Result |
 | --- | --- | --- | --- | --- |
-| tolerances | `discretization_error` | 352 | 1.7e-07 | passed |
-| second integration method | `numerical_solver_error` | 352 | 3e-07 | passed |
+| tolerances | `discretization_error` | 352 | 1.8e-07 | passed |
+| second integration method | `numerical_solver_error` | 352 | 3.1e-07 | passed |
 | setup of the simulations | `use_error` | 352 |  | passed |
 
 ## antixa: Anti-factor Xa activity in healthy adults
@@ -309,8 +309,8 @@ Inputs, the simulated covariates of the subjects and the doses of 5 of the 5 dec
 
 | Verification | Factor | Points | Largest difference | Result |
 | --- | --- | --- | --- | --- |
-| tolerances | `discretization_error` | 65 | 4.7e-06 | passed |
-| second integration method | `numerical_solver_error` | 65 | 1.7e-05 | passed |
+| tolerances | `discretization_error` | 65 | 3.6e-06 | passed |
+| second integration method | `numerical_solver_error` | 65 | 1.6e-05 | passed |
 | setup of the simulations | `use_error` | 65 |  | passed |
 
 ## Study data
@@ -362,11 +362,10 @@ The variants of the model are checked without data, the same for every context o
 | Check | Factor | Cases | Largest deviation | Result |
 | --- | --- | --- | --- | --- |
 | dose states of the model | `use_error` | 2 |  | passed |
-| mass balance | `numerical_code_verification` | 10 | 6.4e-15 | passed |
-| non-negativity | `numerical_code_verification` | 340 | 6.5e-31 | passed |
+| mass balance | `numerical_code_verification` | 10 | 4.6e-15 | passed |
+| non-negativity | `numerical_code_verification` | 340 | 1.3e-32 | passed |
 | zero dose | `numerical_code_verification` | 340 | 0 | passed |
 | steady state | `numerical_code_verification` | 332 | 0 | passed |
 | superposition | `numerical_code_verification` | 8 | 0.0011 | passed |
-| second simulator | `numerical_code_verification` |  |  | not applicable: AMICI is not installed, install sbmlsim with the extra 'amici'. |
-| plausibility of the values | `use_error` | 1509 |  | passed |
+| plausibility of the values | `use_error` | 1519 |  | passed |
 | rebuild | `software_quality_assurance` | 10 |  | passed |

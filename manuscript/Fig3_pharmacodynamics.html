@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figure 3: the dose dependency of the pharmacodynamics of apixaban</title>
+<style>
+body { font-family: sans-serif; max-width: 1500px; margin: 2em auto; padding: 0 1em;
+  line-height: 1.5; color: #1f2328; }
+nav a { margin-right: 1em; }
+figure { margin: 1em 0 3em; }
+figure img, figure svg { width: 100%; height: auto; background: #fff; }
+/* the script of the figures draws an interactive SVG in place of the image */
+figure[data-hydrated] > img { display: none !important; }
+figcaption { color: #59636e; font-size: 0.95em; margin-top: 0.5em; }
+figcaption p { margin: 0.4em 0; }
+.source { color: #59636e; }
+</style>
+<script src="figures.js" defer></script>
+</head>
+<body>
+<nav><a href="index.html">all figures</a> <a href="Fig3_pharmacodynamics.svg">SVG</a> <a href="Fig3_pharmacodynamics.png">PNG</a> <a href="Fig3_pharmacodynamics.json">JSON</a></nav>
+<h1>Figure 3: the dose dependency of the pharmacodynamics of apixaban</h1>
+<p class="source">The figures of the results of Myshkina M, Babaeva M, Nguyen LC, Bedón S, Metternich J, Elias M, König M. An Open and Reproducible Digital Twin for Personalised Anticoagulant Therapy: Modelling Apixaban Pharmacokinetics and Pharmacodynamics. Preprints.org 2026, 202605.0249 v1, <a href="https://www.preprints.org/manuscript/202605.0249/v1">doi:10.20944/preprints202605.0249.v1</a>, drawn with the current model.</p>
+<figure data-figure="Fig3_pharmacodynamics" data-figure-spec-src="Fig3_pharmacodynamics.spec.js"><img src="Fig3_pharmacodynamics.svg" alt="Figure 3: the dose dependency of the pharmacodynamics of apixaban" width="3024" height="1800"><figcaption><p>A: the maximal INR, PT, mPT and aPTT relative to their baselines and the maximal anti-factor Xa activity after a single oral dose (a tablet, fasted) of 0.5 to 50 mg (5 mg the default), with the means of the studies at their doses (Frost2013a, Frost2014 and Wang2016, error bars the SD). B: the pharmacodynamics of the studies, the simulations (lines) with their data (markers): Frost2013, INR, aPTT and mPT after single oral doses of 0.5 to 50 mg; Frost2018, the relative changes of mPT, aPTT and INR after 2.5 to 50 mg in Japanese and Caucasian men; Frost2013a, INR, aPTT and mPT during 10 and 25 mg once daily and 2.5 to 25 mg twice daily for 7 days; Frost2021, mPT after intravenous doses of 0.5 to 5 mg and after 5 mg intravenous against oral, and the anti-factor Xa activity in IU/ml and in ng/ml.</p><p>Differences to the preprint: the model is the current one (the coagulation model with the INR and the PT linear in the concentration and the mPT and the aPTT Emax models, the PD fit of 2026-12-09 on the PK fit of the same day); the dose is scanned up to 50 mg (the preprint scanned up to 100 mg); panel A shows the maximal mPT ratio as well; the relative changes of INR, mPT and aPTT against the plasma concentration of Frost2013 are not shown, the individual data of that figure are not part of the curated data of the model.</p></figcaption></figure>
+</body>
+</html>
